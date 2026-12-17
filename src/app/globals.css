@@ -356,19 +356,30 @@ body {
 }
 
 .section-dots {
+  /* Centered, but below the headline on short screens, so the dots don't cover its last letter. */
+  top: max(50%, 11.75rem + 0.193 * var(--sheet-width));
   background: var(--nav-bg);
   right: calc(max(var(--sheet-margin), 50% - 800px) + 7px);
 }
 
-/* Hero: everything in the stage is sized in em, relative to the headline. */
+/* Hero: the name and portrait are one composition, sized in em. The em follows the hero's own
+   width, so the row fills 97% of it and looks the same on every screen. */
+.hero {
+  container-type: inline-size;
+}
+
 .hero-stage {
-  font-size: calc(0.34 * var(--sheet-width));
+  font-size: 15.33cqw;
+  padding-top: 0.22em;
+  height: 2.5em;
 }
 
 .hero-name {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: center;
+  column-gap: 0.95em;
+  /* JERSON is the wider word: this nudge keeps the portrait from hiding more of N than of C. */
+  padding-right: 0.1em;
   font-size: 1em;
   white-space: nowrap;
 }
@@ -380,10 +391,12 @@ body {
 }
 
 .hero-portrait {
-  position: relative;
-  width: 2.5em;
+  position: absolute;
+  top: -0.12em;
+  left: 50%;
+  width: 2.9em;
   aspect-ratio: 1;
-  margin: -0.6em auto -0.65em;
+  translate: -50% 0;
   mask-image:
     linear-gradient(to bottom, #000 var(--fade-from, 55%), transparent var(--fade-to, 94%)),
     linear-gradient(to right, transparent 1%, #000 22%, #000 78%, transparent 99%);
@@ -400,41 +413,15 @@ body {
   background: radial-gradient(closest-side, var(--hero-glow), transparent);
 }
 
-@media (width >= 48rem) {
+/* Large screens: the text block rises over the bottom of the portrait, so all of it fits one
+   screen. On short ones the portrait fades out sooner. */
+@media (width >= 64rem) {
   .hero-stage {
-    font-size: clamp(5rem, min(0.146 * var(--sheet-width), 28svh), 26rem);
-    padding-top: 0.22em;
-    /* Leave room below for the text block and strip, so all of it fits one screen. */
-    height: clamp(1.42em, 100svh - 29.75rem, 2.3em);
-  }
-
-  /* Equal outer columns keep the gap on the portrait's center line. */
-  .hero-name {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 0.95em;
-  }
-
-  .hero-name span:first-child {
-    justify-self: end;
-  }
-
-  .hero-name span:last-child {
-    justify-self: start;
-  }
-
-  .hero-portrait {
-    position: absolute;
-    top: -0.12em;
-    left: 50%;
-    width: 2.9em;
-    margin: 0;
-    translate: -50% 0;
+    height: clamp(1.65em, 100svh - 29.75rem, 2.3em);
   }
 }
 
-/* Short screens: the text block rises over the portrait, so fade it out sooner. */
-@media (width >= 48rem) and (height < 50rem) {
+@media (width >= 64rem) and (height < 50rem) {
   .hero-portrait {
     --fade-from: 44%;
     --fade-to: 76%;
@@ -444,14 +431,6 @@ body {
 /* Keep the red tint behind the name, so it doesn't tint the letters. */
 .light .hero-glow {
   z-index: -1;
-}
-
-/* The dark shirt has to clear the dark text that follows it on phones. */
-@media (width < 48rem) {
-  .light .hero-portrait {
-    --fade-from: 48%;
-    --fade-to: 78%;
-  }
 }
 
 .glow {

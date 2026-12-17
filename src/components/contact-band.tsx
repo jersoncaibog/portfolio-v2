@@ -12,17 +12,14 @@ export function ContactBand({ phoneHref, location }: { phoneHref: string; locati
     <div className="relative isolate overflow-clip border-t border-line">
       <div className="wrap grid gap-12 pt-14 pb-10 sm:pt-20 md:grid-cols-2 md:items-center lg:grid-cols-[4fr_4fr_minmax(0,5fr)] lg:gap-10 lg:py-20">
         <div className="reveal flex flex-col items-start">
-          <div className="relative">
-            <h2 className="display text-[clamp(4rem,20vw,7rem)] md:text-[clamp(5rem,8.4vw,8rem)]">
-              {profile.name.split(" ").map((part, i) => (
-                <span key={part}>
-                  {i > 0 && " "}
-                  <span className="block">{part}</span>
-                </span>
-              ))}
-            </h2>
-            <Sparkle className="absolute top-1 left-full ml-3 size-6 text-red lg:size-7" />
-          </div>
+          <h2 className="display text-[clamp(4rem,20vw,7rem)] md:text-[clamp(5rem,8.4vw,8rem)]">
+            {profile.name.split(" ").map((part, i) => (
+              <span key={part}>
+                {i > 0 && " "}
+                <span className="block">{part}</span>
+              </span>
+            ))}
+          </h2>
           <p className="mt-4 text-sm text-muted">{profile.title}</p>
           <a
             href={mailHref}
@@ -82,14 +79,6 @@ function Laptop() {
         <div aria-hidden="true" className="laptop-reflection" />
       </div>
     </div>
-  );
-}
-
-function Sparkle({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M12 0c.9 7.2 4.8 11.1 12 12-7.2.9-11.1 4.8-12 12-.9-7.2-4.8-11.1-12-12C7.2 11.1 11.1 7.2 12 0Z" />
-    </svg>
   );
 }
 

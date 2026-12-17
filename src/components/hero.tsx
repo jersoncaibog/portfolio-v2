@@ -46,7 +46,7 @@ export function Hero({ githubLogin, phoneHref, location, contributions }: HeroPr
   const education = profile.education[0];
 
   return (
-    <section id="about" className="relative isolate flex flex-col overflow-hidden lg:min-h-[calc(100svh-4.625rem)]">
+    <section id="about" className="hero relative isolate flex flex-col overflow-hidden lg:min-h-[calc(100svh-4.625rem)]">
       <p className="wrap rise pt-3 text-[13px] text-muted">{profile.title}</p>
 
       {/* Headline and portrait share one font size, so their overlap holds at any width. */}
@@ -62,7 +62,7 @@ export function Hero({ githubLogin, phoneHref, location, contributions }: HeroPr
               alt={profile.name}
               fill
               preload
-              sizes="(min-width: 768px) 43vw, 85vw"
+              sizes="45vw"
               className="fade object-cover"
             />
           ) : (
