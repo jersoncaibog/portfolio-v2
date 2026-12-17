@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeftIcon } from "@/components/icons";
 import { ProjectList } from "@/components/project-list";
-import { Card } from "@/components/ui";
+import { ThemeToggle } from "@/components/theme";
+import { Band, FooterLine, NavBar } from "@/components/ui";
 import { profile, work } from "@/lib/profile";
 
 export const metadata: Metadata = {
@@ -12,28 +13,32 @@ export const metadata: Metadata = {
 
 export default function Projects() {
   return (
-    <main className="mx-auto grid w-full max-w-192 grid-cols-12 gap-3 px-3 py-3 sm:px-6 sm:py-6">
-      <Card className="col-span-12 flex flex-col gap-2.5">
-        <Link href="/" className="inline-flex items-center gap-1.5 self-start py-1 font-mono text-[13px] text-subtle hover:text-fg">
-          <ArrowLeftIcon size={14} />
+    <>
+      <NavBar>
+        <Link href="/" className="label group inline-flex items-center gap-2 py-1 text-muted transition-colors hover:text-fg">
+          <ArrowLeftIcon size={16} className="text-red-text transition-transform group-hover:-translate-x-1" />
           home
         </Link>
-        <div className="flex items-baseline justify-between gap-4">
-          <h1 className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">All projects</h1>
-          <span className="font-mono text-[13px] text-subtle">{work.length} projects</span>
-        </div>
-      </Card>
+        <ThemeToggle />
+      </NavBar>
+      <main>
+        <section>
+          <div className="wrap pt-8 pb-10 sm:pt-14 sm:pb-14">
+            <div className="rise flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+              <h1 className="display text-[clamp(3.5rem,13vw,10rem)]">All projects</h1>
+              <span className="label pb-3 text-[12px] text-red-text">{work.length} projects</span>
+            </div>
+          </div>
+        </section>
 
-      <Card className="col-span-12 flex flex-col p-3.5 sm:p-6">
-        <ProjectList items={work} />
-      </Card>
+        <Band className="flex flex-col">
+          <ProjectList items={work} />
+        </Band>
+      </main>
 
-      <footer className="col-span-12 flex flex-wrap justify-between gap-2 px-1 py-2.5 font-mono text-xs text-faint">
-        <span>
-          © {new Date().getFullYear()} {profile.name}
-        </span>
-        <span>Built with Next.js · Hosted on Vercel</span>
+      <footer>
+        <FooterLine />
       </footer>
-    </main>
+    </>
   );
 }

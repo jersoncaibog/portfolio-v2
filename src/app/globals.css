@@ -1,46 +1,593 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg: #0c0b11;
-  --color-surface: #13121a;
-  --color-surface-2: #18161f;
-  --color-inset: #100e15;
-  --color-line: #26232f;
-  --color-line-soft: #201d27;
-  --color-line-chip: #2c2936;
-  --color-line-strong: #332f3d;
-  --color-fg: #eeedf3;
-  --color-fg-2: #d7d4de;
-  --color-fg-3: #cbc8d4;
-  --color-muted: #aca8b7;
-  --color-subtle: #9d98ab;
-  --color-faint: #7d788c;
-  --color-accent: #a78bfa;
+/* Palette. Dark is the default; .light below overrides it. Change these to recolor the site. */
+:root {
+  color-scheme: dark;
+
+  --bg: #0a0a0a;
+  --surface: #101010;
+  --surface-subtle: #171717;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --fg-strong: #fff;
+  --foreground: #f5f5f5;
+  --fg-2: #d0d0d0;
+  --muted: #a3a3a3;
+  --subtle: #8f8f8f;
+
+  --red: #d71920;
+  --red-deep: #7a0c10;
+  /* Lighter red for small text: --red alone is below 4.5:1 on --bg. */
+  --red-text: #f2444a;
+  --on-red: #fff;
+  --red-hover: color-mix(in srgb, var(--red) 85%, black);
+
+  /* The glass sheet that holds the page. A dark tint: more white here would lower text contrast. */
+  --sheet-bg: rgba(10, 8, 9, 0.83);
+  --sheet-border: rgba(255, 255, 255, 0.14);
+  --sheet-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  --sheet-solid: rgba(15, 15, 17, 0.97);
+  --sheet-margin: 24px;
+  --sheet-radius: 36px;
+  --sheet-width: min(100vw - 2 * var(--sheet-margin), 1600px);
+  /* Fill of the sticky nav once content scrolls under it, and of the section dots. */
+  --nav-bg: rgba(20, 15, 16, 0.98);
+
+  /* Backdrop behind the sheet. */
+  --blob-1: rgba(215, 25, 32, 0.4);
+  --blob-2: rgba(122, 12, 16, 0.5);
+  --blob-3: rgba(255, 106, 61, 0.15);
+  --blob-4: rgba(122, 12, 16, 0.5);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Flat fill for cards and chips on the sheet. Never add a backdrop-filter to them. */
+  --card: rgba(255, 255, 255, 0.04);
+  --overlay: color-mix(in srgb, var(--bg) 85%, transparent);
+  --row-hover: color-mix(in srgb, var(--red-deep) 40%, transparent);
+  --timeline: color-mix(in srgb, var(--red) 60%, transparent);
+  --contact-divider: color-mix(in srgb, var(--red) 25%, transparent);
+  --dot: rgba(255, 255, 255, 0.3);
+  --glow: color-mix(in srgb, var(--red) 34%, transparent);
+  --hero-glow: rgba(255, 255, 255, 0.1);
+
+  /* GitHub panel: a see-through red tint, with the contribution graph in white tones. */
+  --panel: linear-gradient(160deg, rgba(152, 16, 26, 0.75), rgba(122, 12, 16, 0.6) 45%, rgba(53, 6, 10, 0.6));
+  --panel-border: transparent;
+  --panel-fg: var(--on-red);
+  --panel-index: var(--on-red);
+  --graph-0: rgba(0, 0, 0, 0.3);
+  --graph-1: rgba(255, 255, 255, 0.3);
+  --graph-2: rgba(255, 255, 255, 0.5);
+  --graph-3: rgba(255, 255, 255, 0.75);
+  --graph-4: #fff;
+  --graph-label: rgba(255, 255, 255, 0.85);
+}
+
+.light {
+  color-scheme: light;
+
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-subtle: #ecebe7;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: var(--border);
+
+  --fg-strong: var(--foreground);
+  --foreground: #0a0a0a;
+  --fg-2: #333;
+  --muted: #5c5c5c;
+  --subtle: var(--muted);
+
+  /* Darker red for small text and icons on the light background. */
+  --red-text: #b8141a;
+  --red-tint: rgba(215, 25, 32, 0.08);
+
+  --sheet-bg: rgba(255, 255, 255, 0.55);
+  --sheet-border: rgba(255, 255, 255, 0.7);
+  --sheet-shadow: 0 24px 80px rgba(120, 40, 40, 0.14);
+  --sheet-solid: rgba(255, 255, 255, 0.92);
+  --nav-bg: rgba(252, 248, 246, 0.98);
+
+  --blob-1: rgba(215, 25, 32, 0.2);
+  --blob-2: rgba(255, 177, 153, 0.4);
+  --blob-3: rgba(240, 150, 170, 0.22);
+  --blob-4: rgba(255, 177, 153, 0.4);
+
+  --card: rgba(255, 255, 255, 0.5);
+  --overlay: color-mix(in srgb, var(--surface) 85%, transparent);
+  --row-hover: var(--surface-subtle);
+  --timeline: var(--border);
+  --contact-divider: var(--border);
+  --dot: rgba(0, 0, 0, 0.45);
+  --glow: var(--red-tint);
+  --hero-glow: var(--red-tint);
+
+  /* GitHub panel: a light card, so the red activity levels show up on it. */
+  --panel: var(--card);
+  --panel-border: var(--border);
+  --panel-fg: var(--foreground);
+  --panel-index: var(--red-text);
+  --graph-0: var(--surface-subtle);
+  --graph-1: rgba(215, 25, 32, 0.15);
+  --graph-2: rgba(215, 25, 32, 0.4);
+  --graph-3: rgba(215, 25, 32, 0.7);
+  --graph-4: var(--red);
+  --graph-label: var(--muted);
 }
 
 @theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-subtle);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg-strong: var(--fg-strong);
+  --color-fg: var(--foreground);
+  --color-fg-2: var(--fg-2);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-red: var(--red);
+  --color-red-deep: var(--red-deep);
+  --color-red-text: var(--red-text);
+  --color-on-red: var(--on-red);
+  --color-red-hover: var(--red-hover);
+  --color-card: var(--card);
+  --color-overlay: var(--overlay);
+  --color-row-hover: var(--row-hover);
+  --color-timeline: var(--timeline);
+  --color-contact-divider: var(--contact-divider);
+  --color-panel-fg: var(--panel-fg);
+  --color-panel-index: var(--panel-index);
+  --color-dot: var(--dot);
+  --color-graph-0: var(--graph-0);
+  --color-graph-1: var(--graph-1);
+  --color-graph-2: var(--graph-2);
+  --color-graph-3: var(--graph-3);
+  --color-graph-4: var(--graph-4);
+  --color-graph-label: var(--graph-label);
+
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-anton);
 }
 
-:root {
-  color-scheme: dark;
+/* Clears the sticky nav when jumping to a section. */
+html {
+  scroll-padding-top: 4.625rem;
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-fg);
+  background: var(--bg);
+  color: var(--foreground);
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-accent) 40%, transparent);
+  background: var(--red);
+  color: var(--on-red);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--red-text);
+  outline-offset: 3px;
+}
+
+.lucide {
+  stroke-width: 1.5;
+}
+
+/* Page gutter shared by every band. */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Huge condensed headings. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+/* Small uppercase metadata. */
+@utility label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Backdrop: blurred color blobs and grain, fixed behind the sheet. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  opacity: 0.04;
+}
+
+.blob {
+  position: absolute;
+  width: 50vw;
+  height: 60vh;
+  border-radius: 50%;
+  filter: blur(110px);
+}
+
+.blob-1 {
+  top: -14vh;
+  left: -12vw;
+  background: var(--blob-1);
+}
+
+.blob-2 {
+  top: 22vh;
+  right: -16vw;
+  background: var(--blob-2);
+}
+
+.blob-3 {
+  bottom: -18vh;
+  left: -10vw;
+  width: 42vw;
+  background: var(--blob-3);
+}
+
+.blob-4 {
+  right: 4vw;
+  bottom: -30vh;
+  width: 46vw;
+  background: var(--blob-4);
+}
+
+/* The sheet: one frosted pane around every page. overflow must be clip: hidden would break the
+   sticky nav and the .reveal scroll timelines. */
+.sheet {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  width: calc(100% - 2 * var(--sheet-margin));
+  max-width: 1600px;
+  min-height: calc(100svh - 32px);
+  margin: 16px auto;
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--sheet-radius);
+  box-shadow: var(--sheet-shadow);
+}
+
+/* The only backdrop-filter on the page. It is on a pseudo-element because the filter would
+   otherwise make the sheet the containing block of the fixed section dots. */
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.sheet::before {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent min(26rem, 55vw)),
+    var(--sheet-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  /* Literal values: older Safari ignores var() in the prefixed property. */
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+}
+
+.sheet::after {
+  background: var(--grain);
+  opacity: 0.03;
+}
+
+@media (width < 64rem) {
+  :root {
+    --sheet-margin: 16px;
+    --sheet-radius: 28px;
+  }
+}
+
+@media (width < 48rem) {
+  :root {
+    --sheet-margin: 8px;
+    --sheet-radius: 20px;
+  }
+
+  .sheet::before {
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+
+  .blob {
+    width: 60vw;
+  }
+
+  .blob-3,
+  .blob-4 {
+    display: none;
+  }
+}
+
+/* No blur available, or transparency not wanted: a nearly solid sheet. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  .light {
+    --sheet-bg: var(--sheet-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  .light {
+    --sheet-bg: var(--sheet-solid);
+  }
+
+  .sheet::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Sticky nav: see-through at the top of the page, filled once content scrolls under it. */
+.nav-bar {
+  background: var(--nav-bg);
+}
+
+@supports (animation-timeline: scroll()) {
+  .nav-bar {
+    animation: nav-fill linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 5rem;
+  }
+}
+
+.section-dots {
+  background: var(--nav-bg);
+  right: calc(max(var(--sheet-margin), 50% - 800px) + 7px);
+}
+
+/* Hero: everything in the stage is sized in em, relative to the headline. */
+.hero-stage {
+  font-size: calc(0.34 * var(--sheet-width));
+}
+
+.hero-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1em;
+  white-space: nowrap;
+}
+
+.hero-name span {
+  background: linear-gradient(to bottom, var(--red) 25%, var(--red-deep) 90%);
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-portrait {
+  position: relative;
+  width: 2.5em;
+  aspect-ratio: 1;
+  margin: -0.6em auto -0.65em;
+  mask-image:
+    linear-gradient(to bottom, #000 var(--fade-from, 55%), transparent var(--fade-to, 94%)),
+    linear-gradient(to right, transparent 1%, #000 22%, #000 78%, transparent 99%);
+  mask-composite: intersect;
+}
+
+.hero-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.7em;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, var(--hero-glow), transparent);
+}
+
+@media (width >= 48rem) {
+  .hero-stage {
+    font-size: clamp(5rem, min(0.146 * var(--sheet-width), 28svh), 26rem);
+    padding-top: 0.22em;
+    /* Leave room below for the text block and strip, so all of it fits one screen. */
+    height: clamp(1.42em, 100svh - 29.75rem, 2.3em);
+  }
+
+  /* Equal outer columns keep the gap on the portrait's center line. */
+  .hero-name {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 0.95em;
+  }
+
+  .hero-name span:first-child {
+    justify-self: end;
+  }
+
+  .hero-name span:last-child {
+    justify-self: start;
+  }
+
+  .hero-portrait {
+    position: absolute;
+    top: -0.12em;
+    left: 50%;
+    width: 2.9em;
+    margin: 0;
+    translate: -50% 0;
+  }
+}
+
+/* Short screens: the text block rises over the portrait, so fade it out sooner. */
+@media (width >= 48rem) and (height < 50rem) {
+  .hero-portrait {
+    --fade-from: 44%;
+    --fade-to: 76%;
+  }
+}
+
+/* Keep the red tint behind the name, so it doesn't tint the letters. */
+.light .hero-glow {
+  z-index: -1;
+}
+
+/* The dark shirt has to clear the dark text that follows it on phones. */
+@media (width < 48rem) {
+  .light .hero-portrait {
+    --fade-from: 48%;
+    --fade-to: 78%;
+  }
+}
+
+.glow {
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+
+/* Laptop in the contact band. A physical object, so it stays dark in both themes. */
+.laptop {
+  perspective: 1400px;
+}
+
+.laptop-body {
+  transform: rotateX(4deg) rotateY(-12deg);
+}
+
+.laptop-lid {
+  padding: 1.6% 1.6% 2.2%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 0;
+  border-radius: 1rem 1rem 0 0;
+  background: linear-gradient(160deg, #262626, #0d0d0d 40%);
+}
+
+.laptop-screen {
+  background: #0a0a0a;
+}
+
+.laptop-glare {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 32%, transparent 33%);
+}
+
+.laptop-base {
+  position: relative;
+  width: 112%;
+  margin-left: -6%;
+  aspect-ratio: 46 / 1;
+  border-radius: 0.15rem 0.15rem 1rem 1rem;
+  background: linear-gradient(to bottom, #8a8a8a, #4a4a4a 18%, #2b2b2b 60%, #121212);
+}
+
+/* Thumb notch */
+.laptop-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14%;
+  height: 42%;
+  translate: -50% 0;
+  border-radius: 0 0 0.5rem 0.5rem;
+  background: linear-gradient(to bottom, #161616, #3a3a3a);
+}
+
+.laptop-reflection {
+  width: 100%;
+  margin-left: 0;
+  aspect-ratio: 16 / 1;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), transparent);
+  filter: blur(6px);
+}
+
+/* Out of flow on desktop, so only the laptop itself is centered in the row. */
+@media (width >= 64rem) {
+  .laptop-reflection {
+    position: absolute;
+    top: 100%;
+  }
+}
+
+.github-panel {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--panel-border);
 }
 
 .placeholder-stripes {
-  background: repeating-linear-gradient(135deg, #16141c 0 10px, #1a1720 10px 20px);
+  background: repeating-linear-gradient(135deg, var(--surface) 0 10px, var(--surface-subtle) 10px 20px);
+}
+
+/* Motion is opt-in, so reduced-motion users and older browsers get static content. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .blob {
+    animation: drift 34s ease-in-out infinite alternate;
+  }
+
+  .blob-2,
+  .blob-4 {
+    animation-duration: 40s;
+    animation-direction: alternate-reverse;
+  }
+
+  .fade {
+    animation: fade 1.2s ease-out both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(6vw, 5vh) scale(1.08);
+  }
+}
+
+@keyframes nav-fill {
+  from {
+    background: transparent;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
 }

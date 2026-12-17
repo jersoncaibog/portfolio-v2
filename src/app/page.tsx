@@ -1,207 +1,203 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, ArrowUpRightIcon, FileDownIcon, GitHubIcon, ImagesIcon, LinkedInIcon, MailIcon, PhoneIcon } from "@/components/icons";
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  BriefcaseIcon,
+  GraduationCapIcon,
+  ImagesIcon,
+} from "@/components/icons";
+import { ContactBand } from "@/components/contact-band";
 import { ContributionGraph } from "@/components/contributions";
+import { Hero, TopNav } from "@/components/hero";
+import { SectionDots } from "@/components/section-dots";
 import { TechIcon } from "@/components/tech-icon";
-import { ButtonLink, Card, Chip, ImagePlaceholder, MetaBadges, SectionLabel } from "@/components/ui";
+import { Band, Chip, cx, FooterLine, ImagePlaceholder, MetaBadges, SectionHeader } from "@/components/ui";
 import { getContributions } from "@/lib/github";
 import { featuredWork, formatDuration, formatRange, profile, timeline } from "@/lib/profile";
 
 // Re-render daily so "Now" durations stay current.
 export const revalidate = 86400;
 
+const sections = [
+  { id: "about", label: "About" },
+  { id: "work", label: "Selected work" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience & education" },
+  { id: "github", label: "Github" },
+];
+
+const external = { target: "_blank", rel: "noreferrer" };
+
 export default async function Home() {
   const { contact, links } = profile;
   const githubLogin = new URL(links.github).pathname.split("/").filter(Boolean)[0];
   const contributions = await getContributions(githubLogin);
   const phoneHref = `tel:${contact.phone.replace(/\s/g, "")}`;
+  const location = profile.location.replace(", Metro Manila", "");
+  const education = profile.education[0];
 
-  return (
-    <main className="mx-auto flex w-full max-w-192 flex-col gap-3 px-3 py-3 sm:px-6 sm:py-6">
-      {/* Hero */}
-      <Card className="flex flex-col gap-5 md:flex-row md:flex-wrap md:items-center md:gap-6">
-        <div className="flex min-w-0 flex-1 items-center gap-4 md:gap-6">
-          {profile.photo ? (
-            <div className="size-17 shrink-0 overflow-hidden rounded-lg border border-line-strong bg-surface-2 md:size-28">
-              <Image
-                src={profile.photo}
-                alt={profile.name}
-                width={224}
-                height={224}
-                priority
-                className="size-full object-cover"
-              />
-            </div>
-          ) : (
-            <ImagePlaceholder label={profile.initials} className="size-17 shrink-0 rounded-lg md:size-28" />
-          )}
-          <div className="flex min-w-0 flex-col gap-1.5 md:gap-2">
-            <h1 className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">{profile.name}</h1>
-            <p className="text-sm text-subtle md:text-[15px]">
-              {profile.title} <span className="text-line-strong">/</span> {profile.location.replace(", Metro Manila", "")}
-            </p>
-            <div className="hidden flex-wrap gap-x-5 gap-y-1 pt-0.5 font-mono text-[13px] md:flex">
-              <ContactLinks email={contact.email} phone={contact.phone} phoneHref={phoneHref} />
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-0.5 font-mono text-[13px] md:hidden">
-          <ContactLinks email={contact.email} phone={contact.phone} phoneHref={phoneHref} />
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:self-end">
-          <ButtonLink href={links.github} target="_blank" rel="noreferrer">
-            <GitHubIcon className="hidden sm:block" /> GitHub
-          </ButtonLink>
-          <ButtonLink href={links.linkedin} target="_blank" rel="noreferrer">
-            <LinkedInIcon className="hidden sm:block" /> LinkedIn
-          </ButtonLink>
-          {links.resume && (
-            <ButtonLink href={links.resume} target="_blank" rel="noreferrer">
-              <FileDownIcon className="hidden sm:block" /> Resume
-            </ButtonLink>
-          )}
-        </div>
-      </Card>
-
-      {/* About */}
-      <Card id="about" className="flex flex-col gap-3.5">
-        <SectionLabel index="01">About</SectionLabel>
-        <p className="text-sm leading-relaxed text-fg-2 md:text-[15px]">{profile.about}</p>
-        <p className="font-mono text-xs text-subtle">
-          BS Information Technology, Cum Laude · Eastern Samar State University, {profile.education[0].end}
-        </p>
-      </Card>
-
-      {/* Skills */}
-      <Card id="skills" className="flex flex-col gap-3.5">
-        <SectionLabel index="02">Skills</SectionLabel>
-        <ul className="flex flex-wrap gap-1.5">
-          {profile.featuredSkills.map((skill) => (
-            <li key={skill}>
-              <Chip icon={<TechIcon name={skill} className="shrink-0 text-subtle" />}>{skill}</Chip>
-            </li>
-          ))}
-        </ul>
-      </Card>
-
-      {/* Experience */}
-      <Card id="experience" className="flex flex-col">
-        <SectionLabel index="03" className="mb-2.5">
-          Experience &amp; education
-        </SectionLabel>
-        <ol>
-          {timeline.map((item) => (
-            <li
-              key={`${item.title}-${item.start}`}
-              className="flex flex-col gap-1.5 border-t border-line-soft py-3.5 sm:grid sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-4"
-            >
-              <p className="flex gap-1.5 font-mono text-[11px] sm:flex-col sm:gap-1 sm:text-xs">
-                <span className="text-subtle">{formatRange(item.start, item.end)}</span>
-                <span className="text-subtle sm:hidden">·</span>
-                <span className="text-accent">{formatDuration(item.start, item.end)}</span>
-              </p>
-              <div className="flex flex-col gap-1.5">
-                <h3 className="text-sm font-semibold">
-                  {item.title} <span className="font-normal text-subtle">· {item.org}</span>
-                </h3>
-                <p className="text-[13px] leading-relaxed text-muted sm:text-sm">{item.blurb}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Card>
-
-      {/* Work */}
-      <Card id="work" className="flex flex-col gap-4 p-3.5 sm:p-6">
-        <div className="flex items-center justify-between gap-3 px-1 sm:px-0">
-          <SectionLabel index="04">Selected work</SectionLabel>
-          <Link href="/projects" className="group inline-flex items-center gap-1.5 py-2 text-sm font-medium text-fg-3 hover:text-white">
-            All projects
-            <ArrowRightIcon size={15} className="text-accent transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-        <ul className="grid grid-cols-2 gap-2 sm:gap-3">
-          {featuredWork.map((item) => {
-            const cover = item.images[0];
-            return (
-              <li key={item.slug}>
-                <Link
-                  href={`/work/${item.slug}`}
-                  className="group flex h-full flex-col gap-3 rounded-lg border border-line bg-inset p-1.5 pb-3 transition-colors hover:border-accent/50 sm:p-2.5 sm:pb-3.5"
-                >
-                  <div className="relative aspect-4/3 overflow-hidden rounded-[5px] sm:aspect-16/10">
-                    {cover ? (
-                      <Image
-                        src={cover.src}
-                        alt={cover.alt}
-                        fill
-                        sizes="(min-width: 1024px) 370px, 50vw"
-                        className="border border-line object-cover"
-                      />
-                    ) : (
-                      <ImagePlaceholder label="screenshot" className="size-full rounded-[5px]" />
-                    )}
-                    {item.images.length > 1 && (
-                      <span className="absolute right-2 bottom-2 flex items-center gap-1.5 rounded-[5px] border border-line-strong bg-bg/85 px-1.5 py-0.5 font-mono text-[11px] text-fg-3">
-                        <ImagesIcon size={12} />
-                        {item.images.length}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-col gap-1 px-1">
-                    <h3 className="text-[13px] leading-snug font-semibold group-hover:text-white sm:text-sm">{item.name}</h3>
-                    <p className="font-mono text-[10px] text-subtle sm:text-xs">{item.cardStack.join(" · ")}</p>
-                    <div className="pt-1">
-                      <MetaBadges year={item.year} org={item.org} />
-                    </div>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </Card>
-
-      {/* GitHub */}
-      {contributions && (
-        <Card id="github" className="flex flex-col gap-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <SectionLabel index="05">Github</SectionLabel>
-            <a
-              href={links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-1.5 font-mono text-xs text-subtle hover:text-fg sm:text-[13px]"
-            >
-              @{githubLogin}
-              <ArrowUpRightIcon size={13} className="text-accent" />
-            </a>
-          </div>
-          <ContributionGraph calendar={contributions} />
-        </Card>
-      )}
-
-      <footer className="flex flex-wrap justify-between gap-2 px-1 py-2.5 font-mono text-xs text-faint">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span>Built with Next.js · Hosted on Vercel</span>
-      </footer>
-    </main>
-  );
-}
-
-function ContactLinks({ email, phone, phoneHref }: { email: string; phone: string; phoneHref: string }) {
   return (
     <>
-      <a href={`mailto:${email}`} className="flex items-center gap-2 py-1.5 text-fg-3 hover:text-white md:py-1">
-        <MailIcon size={14} className="text-accent" />
-        {email}
-      </a>
-      <a href={phoneHref} className="flex items-center gap-2 py-1.5 text-fg-3 hover:text-white md:py-1">
-        <PhoneIcon size={14} className="text-accent" />
-        {phone}
-      </a>
+      <TopNav />
+      <SectionDots sections={contributions ? sections : sections.filter((s) => s.id !== "github")} />
+      <main>
+        <Hero
+          githubLogin={githubLogin}
+          phoneHref={phoneHref}
+          location={location}
+          contributions={contributions?.total ?? null}
+        />
+
+        {/* Work */}
+        <Band id="work" className="flex flex-col gap-8 sm:gap-10">
+          <SectionHeader
+            index="02"
+            action={
+              <Link href="/projects" className="label group inline-flex items-center gap-2 py-2 text-fg transition-colors hover:text-red-text">
+                All projects
+                <ArrowRightIcon size={16} className="text-red-text transition-transform group-hover:translate-x-1" />
+              </Link>
+            }
+          >
+            Selected work
+          </SectionHeader>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:gap-5 lg:grid-cols-3">
+            {featuredWork.map((item, i) => {
+              const cover = item.images[0];
+              return (
+                <li key={item.slug} className="reveal">
+                  <Link href={`/work/${item.slug}`} className="group flex h-full flex-col gap-4 rounded-2xl border border-line bg-card p-3 pb-4">
+                    <div className="relative aspect-16/10 overflow-hidden rounded-[10px] border border-line-strong bg-surface transition-[border-color,box-shadow] duration-300 group-hover:border-red group-hover:shadow-[0_0_28px_-6px_var(--red)]">
+                      {cover ? (
+                        <Image
+                          src={cover.src}
+                          alt={cover.alt}
+                          fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
+                        />
+                      ) : (
+                        <ImagePlaceholder label="screenshot" className="size-full" />
+                      )}
+                      {item.images.length > 1 && (
+                        <span className="label absolute right-2.5 bottom-2.5 flex items-center gap-1.5 rounded-[3px] border border-line-strong bg-overlay px-2 py-1 text-fg-2">
+                          <ImagesIcon size={12} />
+                          {item.images.length}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-start gap-4 px-1.5">
+                      <span className="display text-[26px] text-red-text">{String(i + 1).padStart(2, "0")}</span>
+                      <div className="flex min-w-0 flex-1 flex-col gap-2 pt-1">
+                        <h3 className="text-[15px] leading-snug font-semibold text-fg">{item.name}</h3>
+                        <p className="label text-muted">{item.cardStack.join(" · ")}</p>
+                        <MetaBadges year={item.year} org={item.org} />
+                      </div>
+                      <ArrowUpRightIcon
+                        size={20}
+                        className="mt-1 shrink-0 text-muted transition-[color,translate] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-red-text"
+                      />
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Band>
+
+        {/* Skills, experience, GitHub */}
+        <div className="border-t border-line">
+          <div
+            className={cx(
+              "wrap grid gap-12 py-12 sm:py-16 lg:grid-cols-[4fr_5fr] lg:gap-x-0",
+              contributions && "xl:grid-cols-[4fr_5fr_5fr]",
+            )}
+          >
+            <section id="skills" className="reveal flex flex-col gap-7 lg:pr-10">
+              <SectionHeader index="03">Skills</SectionHeader>
+              <ul className="flex flex-wrap gap-2">
+                {profile.featuredSkills.map((skill) => (
+                  <li key={skill}>
+                    <Chip icon={<TechIcon name={skill} className="shrink-0 text-red-text" />}>{skill}</Chip>
+                  </li>
+                ))}
+              </ul>
+              {/* One sentence laid out as a row; its separators are kept for screen readers. */}
+              <p className="flex items-start justify-between gap-6 border-t border-line-strong pt-5">
+                <span className="flex flex-col gap-1">
+                  <span className="text-sm font-semibold">BS Information Technology, Cum Laude</span>
+                  <span className="sr-only"> · </span>
+                  <span className="text-[13px] text-muted">Eastern Samar State University</span>
+                </span>
+                <span className="sr-only">, </span>
+                <span className="display text-[22px] text-red-text">{education.end}</span>
+              </p>
+            </section>
+
+            <section id="experience" className="reveal flex flex-col gap-7 lg:border-l lg:border-line lg:pl-10 xl:pr-10">
+              <SectionHeader index="04">Experience &amp; education</SectionHeader>
+              <ol className="flex flex-col">
+                {timeline.map((item, i) => {
+                  const Icon = i < profile.experience.length ? BriefcaseIcon : GraduationCapIcon;
+                  return (
+                    <li key={`${item.title}-${item.start}`} className="group relative flex gap-5 pb-4 last:pb-0">
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-11 bottom-0 left-[21.5px] w-px bg-timeline group-last:hidden"
+                      />
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-red text-red-text">
+                        <Icon size={18} />
+                      </span>
+                      <div className="flex min-w-0 flex-1 flex-col gap-2 rounded-2xl border border-line bg-card p-4">
+                        <p className="label flex flex-wrap gap-x-2 text-subtle">
+                          <span>{formatRange(item.start, item.end)}</span>
+                          <span>·</span>
+                          <span className="text-fg-2">{formatDuration(item.start, item.end)}</span>
+                        </p>
+                        <div className="flex gap-3">
+                          <span className="display text-[20px] leading-[1.2] text-red-text">{String(i + 1).padStart(2, "0")}</span>
+                          <h3 className="text-sm leading-6 font-semibold tracking-[0.04em] text-red-text uppercase">
+                            {item.title} <span className="font-normal text-muted">· {item.org}</span>
+                          </h3>
+                        </div>
+                        <p className="text-sm leading-relaxed text-muted">{item.blurb}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+
+            {contributions && (
+              <section
+                id="github"
+                className="github-panel reveal flex flex-col justify-between gap-10 rounded-2xl p-6 sm:p-8 lg:col-span-2 xl:col-span-1"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <h2 className="label text-[12px] text-panel-fg">
+                    <span className="text-panel-index">05</span> / Github
+                  </h2>
+                  <a
+                    href={links.github}
+                    {...external}
+                    className="inline-flex items-center gap-1.5 py-1 text-sm text-panel-fg underline-offset-4 hover:underline focus-visible:outline-panel-fg"
+                  >
+                    @{githubLogin}
+                    <ArrowUpRightIcon size={15} />
+                  </a>
+                </div>
+                <ContributionGraph calendar={contributions} />
+              </section>
+            )}
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <ContactBand phoneHref={phoneHref} location={location} />
+        <FooterLine />
+      </footer>
     </>
   );
 }

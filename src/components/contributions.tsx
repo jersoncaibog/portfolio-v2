@@ -1,13 +1,13 @@
 import type { ContributionCalendar, ContributionLevel } from "@/lib/github";
 import { cx } from "./ui";
 
-// Empty days use the chip surface; active days step up through the accent.
+// Dark: white tones on the red panel. Light: red tones on a white card. See --graph-* in globals.css.
 const LEVEL_CLASS: Record<ContributionLevel, string> = {
-  0: "bg-surface-2",
-  1: "bg-accent/25",
-  2: "bg-accent/50",
-  3: "bg-accent/75",
-  4: "bg-accent",
+  0: "bg-graph-0",
+  1: "bg-graph-1",
+  2: "bg-graph-2",
+  3: "bg-graph-3",
+  4: "bg-graph-4",
 };
 
 // Phones only show the most recent weeks so the cells stay readable.
@@ -29,8 +29,8 @@ export function ContributionGraph({ calendar }: { calendar: ContributionCalendar
   const { weeks } = calendar;
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="grid grid-flow-col auto-cols-fr gap-0.5 sm:gap-[3px]">
+    <div className="flex flex-1 flex-col justify-between gap-8">
+      <div className="grid grid-flow-col auto-cols-fr gap-0.5 sm:gap-[3px] xl:gap-0.5">
         {weeks.map((week, i) => {
           const month = Number(week[0].date.slice(5, 7)) - 1;
           const prevMonth = i > 0 ? Number(weeks[i - 1][0].date.slice(5, 7)) - 1 : -1;
@@ -39,8 +39,8 @@ export function ContributionGraph({ calendar }: { calendar: ContributionCalendar
           const mobileHidden = i < weeks.length - MOBILE_WEEKS;
 
           return (
-            <div key={week[0].date} className={cx("flex min-w-0 flex-col gap-0.5 sm:gap-[3px]", mobileHidden && "hidden sm:flex")}>
-              <span className="h-3.5 overflow-visible font-mono text-[10px] leading-none whitespace-nowrap text-subtle">
+            <div key={week[0].date} className={cx("flex min-w-0 flex-col gap-0.5 sm:gap-[3px] xl:gap-0.5", mobileHidden && "hidden sm:flex")}>
+              <span className="h-3.5 overflow-visible text-[10px] leading-none whitespace-nowrap text-graph-label">
                 {showMonth ? MONTHS[month] : ""}
               </span>
               {Array.from({ length: 7 }, (_, weekday) => {
@@ -49,7 +49,7 @@ export function ContributionGraph({ calendar }: { calendar: ContributionCalendar
                   <span
                     key={weekday}
                     title={formatDay(day.date, day.count)}
-                    className={cx("aspect-square rounded-[2px]", LEVEL_CLASS[day.level])}
+                    className={cx("aspect-square rounded-[1px]", LEVEL_CLASS[day.level])}
                   />
                 ) : (
                   <span key={weekday} className="aspect-square" />
@@ -60,8 +60,8 @@ export function ContributionGraph({ calendar }: { calendar: ContributionCalendar
         })}
       </div>
 
-      <p className="font-mono text-[10px] text-subtle sm:text-[11px]">
-        <span className="text-fg-3">{calendar.total.toLocaleString("en-US")}</span> contributions in the last year
+      <p className="label text-panel-fg">
+        <span className="display block text-[clamp(4rem,14vw,6rem)] tracking-normal xl:text-[clamp(4rem,6.5vw,6rem)]">{calendar.total.toLocaleString("en-US")}</span> contributions in the last year
       </p>
     </div>
   );

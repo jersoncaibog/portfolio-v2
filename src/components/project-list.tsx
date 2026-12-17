@@ -27,11 +27,12 @@ function ProjectListView({ items, sort }: { items: Work[]; sort: Sort }) {
 
   return (
     <>
-      <div className="mb-2 flex items-center justify-between gap-3 px-1 sm:px-0">
+      <div className="mb-4 flex items-center justify-between gap-4 sm:gap-6">
         <SectionLabel>Projects</SectionLabel>
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] text-subtle sm:text-xs">Sort</span>
-          <div className="flex rounded-md border border-line-chip bg-inset p-0.5">
+        <span aria-hidden="true" className="h-px flex-1 bg-line-strong" />
+        <div className="flex items-center gap-3">
+          <span className="label text-subtle">Sort</span>
+          <div className="flex rounded-[3px] border border-line-strong p-0.5">
             {SORTS.map((option) => (
               <Link
                 key={option.value}
@@ -40,8 +41,8 @@ function ProjectListView({ items, sort }: { items: Work[]; sort: Sort }) {
                 scroll={false}
                 aria-current={sort === option.value ? "true" : undefined}
                 className={cx(
-                  "rounded-[5px] px-2.5 py-1 font-mono text-[11px] transition-colors sm:text-xs",
-                  sort === option.value ? "bg-surface-2 text-fg" : "text-subtle hover:text-fg",
+                  "label rounded-[2px] px-3 py-1.5 transition-colors",
+                  sort === option.value ? "bg-red text-on-red" : "text-muted hover:text-fg",
                 )}
               >
                 {option.label}
@@ -50,29 +51,29 @@ function ProjectListView({ items, sort }: { items: Work[]; sort: Sort }) {
           </div>
         </div>
       </div>
-      <ul>
+      <ul className="flex flex-col gap-4">
         {sortWork(items, sort).map((item) => {
           const cover = item.images[0];
           return (
-            <li key={item.slug} className="border-t border-line-soft first:border-t-0">
+            <li key={item.slug} className="reveal">
               <Link
                 href={`/work/${item.slug}${query}`}
-                className="group grid grid-cols-[96px_minmax(0,1fr)] items-center gap-4 rounded-lg px-1 py-3.5 transition-colors hover:bg-surface-2 sm:grid-cols-[200px_minmax(0,1fr)_auto] sm:gap-6 sm:px-2"
+                className="group grid grid-cols-[112px_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-line bg-card p-3 sm:grid-cols-[220px_minmax(0,1fr)_auto] sm:gap-7 sm:p-4 sm:pr-6 lg:grid-cols-[300px_minmax(0,1fr)_auto]"
               >
-                <div className="relative aspect-16/10 overflow-hidden rounded-[5px]">
+                <div className="relative aspect-16/10 overflow-hidden rounded-[10px] border border-line-strong bg-surface transition-[border-color,box-shadow] duration-300 group-hover:border-red group-hover:shadow-[0_0_28px_-6px_var(--red)]">
                   {cover ? (
                     <Image
                       src={cover.src}
                       alt={cover.alt}
                       fill
-                      sizes="(min-width: 640px) 200px, 96px"
-                      className="border border-line object-cover"
+                      sizes="(min-width: 1024px) 300px, (min-width: 640px) 220px, 112px"
+                      className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
                     />
                   ) : (
-                    <ImagePlaceholder className="size-full rounded-[5px]" />
+                    <ImagePlaceholder className="size-full" />
                   )}
                   {item.images.length > 1 && (
-                    <span className="absolute right-1.5 bottom-1.5 flex items-center gap-1 rounded-[4px] border border-line-strong bg-bg/85 px-1 font-mono text-[10px] text-fg-3">
+                    <span className="absolute right-1.5 bottom-1.5 flex items-center gap-1 rounded-[3px] border border-line-strong bg-overlay px-1.5 py-0.5 text-[10px] text-fg-2">
                       <ImagesIcon size={10} />
                       {item.images.length}
                     </span>
@@ -80,16 +81,14 @@ function ProjectListView({ items, sort }: { items: Work[]; sort: Sort }) {
                 </div>
 
                 <div className="flex min-w-0 flex-col gap-1.5 sm:gap-2">
-                  <h2 className="text-sm font-semibold group-hover:text-white sm:text-[15px]">{item.name}</h2>
-                  <p className="hidden text-sm leading-relaxed text-muted sm:block">{item.summary}</p>
-                  <p className="font-mono text-[11px] text-subtle sm:text-xs">{item.cardStack.join(" · ")}</p>
-                  <div className="pt-1">
-                    <MetaBadges year={item.year} org={item.org} />
-                  </div>
+                  <h2 className="text-[15px] leading-snug font-semibold transition-colors group-hover:text-red-text sm:text-lg">{item.name}</h2>
+                  <p className="hidden max-w-[70ch] text-sm leading-relaxed text-muted sm:block">{item.summary}</p>
+                  <p className="label text-muted">{item.cardStack.join(" · ")}</p>
+                  <MetaBadges year={item.year} org={item.org} />
                 </div>
 
                 <div className="hidden items-center sm:flex">
-                  <ArrowRightIcon size={18} className="text-accent transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRightIcon size={22} className="text-red-text transition-transform group-hover:translate-x-1" />
                 </div>
               </Link>
             </li>
