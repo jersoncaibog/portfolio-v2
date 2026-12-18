@@ -8,7 +8,7 @@ export function ContactBand({ phoneHref, location }: { phoneHref: string; locati
   const mailHref = `mailto:${contact.email}`;
 
   return (
-    // overflow-clip, not hidden: hidden would make this the scroller that .reveal tracks.
+    // overflow-clip, not hidden, so the band does not become a scroll container.
     <div className="relative isolate overflow-clip border-t border-line">
       <div className="wrap grid gap-12 pt-14 pb-10 sm:pt-20 md:grid-cols-2 md:items-center lg:grid-cols-[4fr_4fr_minmax(0,5fr)] lg:gap-10 lg:py-20">
         <div className="reveal flex flex-col items-start">
@@ -30,7 +30,7 @@ export function ContactBand({ phoneHref, location }: { phoneHref: string; locati
           </a>
         </div>
 
-        <ul className="reveal flex flex-col divide-y divide-contact-divider">
+        <ul className="reveal-group flex flex-col divide-y divide-contact-divider">
           <ContactRow href={mailHref} icon={<MailIcon size={18} />}>
             {contact.email}
           </ContactRow>
@@ -60,7 +60,7 @@ export function ContactBand({ phoneHref, location }: { phoneHref: string; locati
 // Retake it when the hero changes.
 function Laptop() {
   return (
-    <div className="laptop relative">
+    <div className="laptop loop relative">
       <div aria-hidden="true" className="glow absolute -inset-x-[18%] -inset-y-[28%]" />
       <div className="laptop-body relative">
         <div className="laptop-lid">
@@ -88,7 +88,7 @@ function ContactRow({ href, icon, newTab, children }: { href?: string; icon: Rea
       <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-red text-red-text transition-colors group-hover:bg-red group-hover:text-on-red">
         {icon}
       </span>
-      <span className="min-w-0 break-words">{children}</span>
+      <span className="min-w-0 break-words transition-[translate] duration-300 ease-(--ease-out) group-hover:translate-x-1">{children}</span>
     </>
   );
   return (

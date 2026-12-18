@@ -4,6 +4,12 @@
 :root {
   color-scheme: dark;
 
+  /* Motion: one easing and three durations for every effect. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 150ms;
+  --dur-hover: 300ms;
+  --dur-enter: 700ms;
+
   --bg: #0a0a0a;
   --surface: #101010;
   --surface-subtle: #171717;
@@ -220,6 +226,8 @@ body {
 
 .blob {
   position: absolute;
+  /* Mouse parallax on desktop (motion.tsx sets --mx and --my on .backdrop, from -1 to 1). */
+  translate: calc(var(--mx, 0) * var(--depth, 8px)) calc(var(--my, 0) * var(--depth, 8px));
   width: 50vw;
   height: 60vh;
   border-radius: 50%;
@@ -233,12 +241,14 @@ body {
 }
 
 .blob-2 {
+  --depth: -12px;
   top: 22vh;
   right: -16vw;
   background: var(--blob-2);
 }
 
 .blob-3 {
+  --depth: 14px;
   bottom: -18vh;
   left: -10vw;
   width: 42vw;
@@ -246,6 +256,7 @@ body {
 }
 
 .blob-4 {
+  --depth: -6px;
   right: 4vw;
   bottom: -30vh;
   width: 46vw;
@@ -253,7 +264,7 @@ body {
 }
 
 /* The sheet: one frosted pane around every page. overflow must be clip: hidden would break the
-   sticky nav and the .reveal scroll timelines. */
+   sticky nav. It never moves or fades: it holds the backdrop-filter, so its content animates. */
 .sheet {
   position: relative;
   isolation: isolate;
@@ -437,13 +448,59 @@ body {
   background: radial-gradient(closest-side, var(--glow), transparent);
 }
 
+/* Hero feature strip, below lg: an endless drifting loop (see feature-carousel.tsx). Cards are
+   sized against the page content width, so they look the same with or without the loop. */
+@media (width < 64rem) {
+  .feature-marquee {
+    --edge: clamp(1.25rem, 4vw, 3.5rem);
+    container-type: inline-size;
+    overscroll-behavior-x: contain;
+    mask-image: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+  }
+
+  .feature-marquee li {
+    width: calc(0.78 * 100cqw);
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  .feature-marquee li {
+    width: calc(0.42 * 100cqw);
+  }
+}
+
+/* The loop runs edge to edge, so the cards pass under the fades. */
+@media (width < 64rem) and (prefers-reduced-motion: no-preference) {
+  .feature-marquee {
+    padding-inline: 0;
+  }
+
+  .feature-marquee li {
+    width: calc(0.78 * (100cqw - 2 * var(--edge)));
+  }
+}
+
+@media (48rem <= width < 64rem) and (prefers-reduced-motion: no-preference) {
+  .feature-marquee li {
+    width: calc(0.42 * (100cqw - 2 * var(--edge)));
+  }
+}
+
+/* Desktop shows one static row, and reduced motion a plain swipe row: no copy in either. */
+@media (width >= 64rem), (prefers-reduced-motion: reduce) {
+  .feature-marquee-copy {
+    display: none;
+  }
+}
+
 /* Laptop in the contact band. A physical object, so it stays dark in both themes. */
 .laptop {
   perspective: 1400px;
 }
 
+/* motion.tsx eases --tilt-x and --tilt-y toward the cursor on desktop, up to 4deg. */
 .laptop-body {
-  transform: rotateX(4deg) rotateY(-12deg);
+  transform: rotateX(calc(4deg + var(--tilt-x, 0deg))) rotateY(calc(-12deg + var(--tilt-y, 0deg)));
 }
 
 .laptop-lid {
@@ -509,12 +566,266 @@ body {
   background: repeating-linear-gradient(135deg, var(--surface) 0 10px, var(--surface-subtle) 10px 20px);
 }
 
-/* Motion is opt-in, so reduced-motion users and older browsers get static content. */
+/* ---------- Motion ----------
+   Only transform-like properties (translate, scale) and opacity move. Everything is visible
+   without JS: scroll reveals hide only what motion.tsx marked as pending, and the entrances end
+   visible. Reduced motion keeps short fades at most. */
+
+.page {
+  display: contents;
+}
+
+/* First load: the sheet's content rises in. Later navigations (template.tsx): a shorter fade. */
 @media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .page-load > :is(header, main, footer) {
+    animation: rise-16 600ms var(--ease-out) backwards;
   }
 
+  .page-route > :is(header, main, footer) {
+    animation: rise-8 250ms var(--ease-out) backwards;
+  }
+
+  .hero-name > span {
+    animation: slide-in 800ms var(--ease-out) backwards;
+  }
+
+  .hero-name > span:first-child {
+    --from: -40px;
+  }
+
+  .hero-name > span:last-child {
+    --from: 40px;
+    animation-delay: 100ms;
+  }
+
+  .hero-portrait {
+    animation: portrait-in 800ms var(--ease-out) 350ms backwards;
+  }
+
+  /* Role label, about block, location and stats, 80ms apart. */
+  .hero-in {
+    animation: rise-16 600ms var(--ease-out) calc(300ms + var(--i, 0) * 80ms) backwards;
+  }
+
+  .hero-glow {
+    animation: glow-pulse 3s ease-in-out infinite alternate;
+  }
+
+  .laptop {
+    animation: float 3s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.page-load, .page-route) > :is(header, main, footer),
+  .hero-portrait {
+    animation: fade 250ms var(--ease-out) backwards;
+  }
+}
+
+/* Infinite loops stop while off screen (motion.tsx). */
+.loop[data-offscreen] {
+  animation-play-state: paused;
+}
+
+/* Desktop parallax: over the first 300px of scroll the name lags (about 0.9x) and the portrait
+   leads (about 1.05x). Moves only, so nothing reflows. */
+@supports (animation-timeline: scroll()) {
+  @media (width >= 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero-name {
+      animation: parallax-name linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 300px;
+    }
+
+    .hero-portrait {
+      animation:
+        portrait-in 800ms var(--ease-out) 350ms backwards,
+        parallax-portrait linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 300px;
+    }
+  }
+}
+
+/* Scroll reveals: once, when 15% is in view. Groups stagger their children 60ms apart, up to
+   600ms. */
+.reveal[data-reveal],
+.reveal-group[data-reveal] > * {
+  transition:
+    opacity 600ms var(--ease-out),
+    translate 600ms var(--ease-out);
+}
+
+.reveal-group[data-reveal] > * {
+  transition-delay: calc(min(var(--i, 0), 10) * 60ms);
+}
+
+.reveal[data-reveal="pending"],
+.reveal-group[data-reveal="pending"] > * {
+  opacity: 0;
+  translate: 0 24px;
+}
+
+/* Timeline: each segment draws down from its node, and each node fills as the line reaches it. */
+.timeline-line {
+  transform-origin: top;
+}
+
+.timeline-node {
+  transition:
+    background-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out);
+}
+
+.timeline[data-reveal] .timeline-line {
+  transition: scale 350ms linear calc(var(--i, 0) * 350ms);
+}
+
+.timeline[data-reveal] .timeline-node {
+  transition-delay: calc(var(--i, 0) * 350ms);
+}
+
+.timeline[data-reveal="pending"] .timeline-line {
+  scale: 1 0;
+}
+
+.timeline:not([data-reveal="pending"]) .timeline-node {
+  background-color: var(--red);
+  color: var(--on-red);
+}
+
+/* Scroll progress along the top of the sticky nav. Browsers without scroll timelines get it
+   from motion.tsx. */
+.scroll-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--red);
+  transform-origin: left;
+  scale: 0 1;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Cards: lift, a brighter border and a red glow that fades in (the glow's shadow never changes,
+   only its opacity). */
+.card {
+  position: relative;
+  transition:
+    translate var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 32px -8px var(--red);
+  opacity: 0;
+  transition: opacity var(--dur-hover) var(--ease-out);
+  pointer-events: none;
+}
+
+/* Buttons: a glow that fades in, and on the red one a light sweep. */
+.btn-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 24px -2px color-mix(in srgb, var(--red) 45%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-hover) var(--ease-out);
+  pointer-events: none;
+}
+
+.sweep {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+  translate: -100% 0;
+}
+
+/* Nav links: an underline that grows from the left. */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale var(--dur-hover) var(--ease-out);
+}
+
+.nav-link:focus-visible::after {
+  scale: 1 1;
+}
+
+/* Pointer devices only: touch screens would keep hover states stuck after a tap. */
+@media (hover: hover) {
+  .card:hover {
+    translate: 0 -4px;
+    border-color: var(--border-strong);
+  }
+
+  .card:hover::after,
+  .btn-glow:hover::after {
+    opacity: 1;
+  }
+
+  .nav-link:hover::after {
+    scale: 1 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-sweep:hover .sweep::before {
+    translate: 100% 0;
+    transition: translate 700ms var(--ease-out);
+  }
+}
+
+/* Keyboard focus: the ring settles out from the element. */
+@media (prefers-reduced-motion: no-preference) {
+  :focus-visible {
+    animation: focus-ring var(--dur-micro) var(--ease-out);
+  }
+}
+
+/* Theme switch: the main surfaces and text cross-fade (theme.tsx adds the class for 400ms). */
+.theme-switching :is(body, .nav-bar, .section-dots, .github-panel, .bg-card, .bg-surface),
+.theme-switching .sheet::before,
+.theme-switching :is(.text-fg, .text-fg-strong, .text-fg-2, .text-muted, .text-subtle, .border-line, .border-line-strong) {
+  transition:
+    background-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
   .blob {
     animation: drift 34s ease-in-out infinite alternate;
   }
@@ -524,18 +835,6 @@ body {
     animation-duration: 40s;
     animation-direction: alternate-reverse;
   }
-
-  .fade {
-    animation: fade 1.2s ease-out both;
-  }
-
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -543,13 +842,75 @@ body {
   ::before,
   ::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 
-@keyframes rise {
+@keyframes rise-16 {
   from {
     opacity: 0;
-    translate: 0 24px;
+    translate: 0 16px;
+  }
+}
+
+@keyframes rise-8 {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    translate: var(--from) 0;
+  }
+}
+
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes parallax-name {
+  to {
+    translate: 0 28px;
+  }
+}
+
+@keyframes parallax-portrait {
+  from {
+    translate: -50% 0;
+  }
+
+  to {
+    translate: -50% -14px;
+  }
+}
+
+@keyframes glow-pulse {
+  from {
+    opacity: 0.6;
+  }
+}
+
+@keyframes float {
+  to {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes progress {
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes focus-ring {
+  from {
+    outline-offset: 0;
   }
 }
 

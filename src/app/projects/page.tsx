@@ -24,7 +24,7 @@ export default function Projects() {
       <main>
         <section>
           <div className="wrap pt-8 pb-10 sm:pt-14 sm:pb-14">
-            <div className="rise flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
               <h1 className="display text-[clamp(3.5rem,13vw,10rem)]">All projects</h1>
               <span className="label pb-3 text-[12px] text-red-text">{work.length} projects</span>
             </div>

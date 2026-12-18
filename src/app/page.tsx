@@ -56,26 +56,26 @@ export default async function Home() {
             action={
               <Link href="/projects" className="label group inline-flex items-center gap-2 py-2 text-fg transition-colors hover:text-red-text">
                 All projects
-                <ArrowRightIcon size={16} className="text-red-text transition-transform group-hover:translate-x-1" />
+                <ArrowRightIcon size={16} className="text-red-text transition-[translate] duration-300 ease-(--ease-out) group-hover:translate-x-[3px]" />
               </Link>
             }
           >
             Selected work
           </SectionHeader>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:gap-5 lg:grid-cols-3">
+          <ul className="reveal-group grid gap-4 sm:grid-cols-2 lg:gap-5 lg:grid-cols-3">
             {featuredWork.map((item, i) => {
               const cover = item.images[0];
               return (
-                <li key={item.slug} className="reveal">
-                  <Link href={`/work/${item.slug}`} className="group flex h-full flex-col gap-4 rounded-2xl border border-line bg-card p-3 pb-4">
-                    <div className="relative aspect-16/10 overflow-hidden rounded-[10px] border border-line-strong bg-surface transition-[border-color,box-shadow] duration-300 group-hover:border-red group-hover:shadow-[0_0_28px_-6px_var(--red)]">
+                <li key={item.slug}>
+                  <Link href={`/work/${item.slug}`} className="card group flex h-full flex-col gap-4 rounded-2xl border border-line bg-card p-3 pb-4">
+                    <div className="relative aspect-16/10 overflow-hidden rounded-[10px] border border-line-strong bg-surface transition-colors duration-300 ease-(--ease-out) group-hover:border-red">
                       {cover ? (
                         <Image
                           src={cover.src}
                           alt={cover.alt}
                           fill
                           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                          className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
+                          className="object-cover transition-transform duration-500 ease-(--ease-out) motion-safe:group-hover:scale-[1.04]"
                         />
                       ) : (
                         <ImagePlaceholder label="screenshot" className="size-full" />
@@ -114,9 +114,9 @@ export default async function Home() {
               contributions && "xl:grid-cols-[4fr_5fr_5fr]",
             )}
           >
-            <section id="skills" className="reveal flex flex-col gap-7 lg:pr-10">
+            <section id="skills" className="flex flex-col gap-7 lg:pr-10">
               <SectionHeader index="03">Skills</SectionHeader>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="reveal-group flex flex-wrap gap-2">
                 {profile.featuredSkills.map((skill) => (
                   <li key={skill}>
                     <Chip icon={<TechIcon name={skill} className="shrink-0 text-red-text" />}>{skill}</Chip>
@@ -124,7 +124,7 @@ export default async function Home() {
                 ))}
               </ul>
               {/* One sentence laid out as a row; its separators are kept for screen readers. */}
-              <p className="flex items-start justify-between gap-6 border-t border-line-strong pt-5">
+              <p className="reveal flex items-start justify-between gap-6 border-t border-line-strong pt-5">
                 <span className="flex flex-col gap-1">
                   <span className="text-sm font-semibold">BS Information Technology, Cum Laude</span>
                   <span className="sr-only"> · </span>
@@ -135,18 +135,18 @@ export default async function Home() {
               </p>
             </section>
 
-            <section id="experience" className="reveal flex flex-col gap-7 lg:border-l lg:border-line lg:pl-10 xl:pr-10">
+            <section id="experience" className="flex flex-col gap-7 lg:border-l lg:border-line lg:pl-10 xl:pr-10">
               <SectionHeader index="04">Experience &amp; education</SectionHeader>
-              <ol className="flex flex-col">
+              <ol className="reveal-group timeline flex flex-col">
                 {timeline.map((item, i) => {
                   const Icon = i < profile.experience.length ? BriefcaseIcon : GraduationCapIcon;
                   return (
                     <li key={`${item.title}-${item.start}`} className="group relative flex gap-5 pb-4 last:pb-0">
                       <span
                         aria-hidden="true"
-                        className="absolute top-11 bottom-0 left-[21.5px] w-px bg-timeline group-last:hidden"
+                        className="timeline-line absolute top-11 bottom-0 left-[21.5px] w-px bg-timeline group-last:hidden"
                       />
-                      <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-red text-red-text">
+                      <span className="timeline-node flex size-11 shrink-0 items-center justify-center rounded-full border border-red text-red-text">
                         <Icon size={18} />
                       </span>
                       <div className="flex min-w-0 flex-1 flex-col gap-2 rounded-2xl border border-line bg-card p-4">
@@ -181,10 +181,13 @@ export default async function Home() {
                   <a
                     href={links.github}
                     {...external}
-                    className="inline-flex items-center gap-1.5 py-1 text-sm text-panel-fg underline-offset-4 hover:underline focus-visible:outline-panel-fg"
+                    className="group inline-flex items-center gap-1.5 py-1 text-sm text-panel-fg underline-offset-4 hover:underline focus-visible:outline-panel-fg"
                   >
                     @{githubLogin}
-                    <ArrowUpRightIcon size={15} />
+                    <ArrowUpRightIcon
+                      size={15}
+                      className="transition-[translate] duration-300 ease-(--ease-out) group-hover:translate-x-[3px] group-hover:-translate-y-[3px]"
+                    />
                   </a>
                 </div>
                 <ContributionGraph calendar={contributions} />

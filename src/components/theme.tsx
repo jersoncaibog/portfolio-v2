@@ -37,14 +37,20 @@ function ThemeColor() {
 
 export function ThemeToggle() {
   const { theme, mounted, setTheme } = useCurrentTheme();
-  const icon = "absolute transition-[opacity,rotate,scale] duration-200";
+  const icon = "absolute transition-[opacity,rotate,scale] duration-300 ease-(--ease-out)";
   const shown = "rotate-0 scale-100 opacity-100";
 
   return (
     <button
       type="button"
       aria-label="Toggle theme"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={() => {
+        // Lets the main surfaces cross-fade to the new colors (see .theme-switching).
+        const root = document.documentElement;
+        root.classList.add("theme-switching");
+        window.setTimeout(() => root.classList.remove("theme-switching"), 400);
+        setTheme(theme === "dark" ? "light" : "dark");
+      }}
       className="relative flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-muted transition-colors hover:text-red-text"
     >
       {mounted && (

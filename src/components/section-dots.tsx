@@ -63,8 +63,8 @@ export function SectionDots({ sections }: { sections: Section[] }) {
         >
           <span
             className={cx(
-              "size-1.5 rounded-full transition-[background-color,box-shadow]",
-              active === id ? "bg-fg-strong shadow-[0_0_0_3px_var(--bg),0_0_0_4px_var(--red)]" : "bg-dot group-hover:bg-red",
+              "size-1.5 rounded-full transition-[background-color,scale] duration-300 ease-(--ease-out)",
+              active === id ? "scale-125 bg-fg-strong shadow-[0_0_0_3px_var(--bg),0_0_0_4px_var(--red)]" : "bg-dot group-hover:bg-red",
             )}
           />
         </a>

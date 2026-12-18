@@ -29,7 +29,7 @@ function ProjectListView({ items, sort }: { items: Work[]; sort: Sort }) {
     <>
       <div className="mb-4 flex items-center justify-between gap-4 sm:gap-6">
         <SectionLabel>Projects</SectionLabel>
-        <span aria-hidden="true" className="h-px flex-1 bg-line-strong" />
+        <span aria-hidden="true" className="hidden h-px flex-1 bg-line-strong sm:block" />
         <div className="flex items-center gap-3">
           <span className="label text-subtle">Sort</span>
           <div className="flex rounded-[3px] border border-line-strong p-0.5">
@@ -58,16 +58,16 @@ function ProjectListView({ items, sort }: { items: Work[]; sort: Sort }) {
             <li key={item.slug} className="reveal">
               <Link
                 href={`/work/${item.slug}${query}`}
-                className="group grid grid-cols-[112px_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-line bg-card p-3 sm:grid-cols-[220px_minmax(0,1fr)_auto] sm:gap-7 sm:p-4 sm:pr-6 lg:grid-cols-[300px_minmax(0,1fr)_auto]"
+                className="card group grid grid-cols-[112px_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-line bg-card p-3 sm:grid-cols-[220px_minmax(0,1fr)_auto] sm:gap-7 sm:p-4 sm:pr-6 lg:grid-cols-[300px_minmax(0,1fr)_auto]"
               >
-                <div className="relative aspect-16/10 overflow-hidden rounded-[10px] border border-line-strong bg-surface transition-[border-color,box-shadow] duration-300 group-hover:border-red group-hover:shadow-[0_0_28px_-6px_var(--red)]">
+                <div className="relative aspect-16/10 overflow-hidden rounded-[10px] border border-line-strong bg-surface transition-colors duration-300 ease-(--ease-out) group-hover:border-red">
                   {cover ? (
                     <Image
                       src={cover.src}
                       alt={cover.alt}
                       fill
                       sizes="(min-width: 1024px) 300px, (min-width: 640px) 220px, 112px"
-                      className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
+                      className="object-cover transition-transform duration-500 ease-(--ease-out) motion-safe:group-hover:scale-[1.04]"
                     />
                   ) : (
                     <ImagePlaceholder className="size-full" />

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Geist } from "next/font/google";
+import { Motion } from "@/components/motion";
 import { ThemeProvider } from "@/components/theme";
 import { profile } from "@/lib/profile";
 import "./globals.css";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <span className="blob blob-4" />
         </div>
         <ThemeProvider>
+          <Motion />
           <div className="sheet">{children}</div>
         </ThemeProvider>
       </body>

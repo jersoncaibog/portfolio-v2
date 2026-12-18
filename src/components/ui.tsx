@@ -9,6 +9,7 @@ export function cx(...classes: (string | false | null | undefined)[]) {
 export function NavBar({ children }: { children: ReactNode }) {
   return (
     <header className="nav-bar sticky top-0 z-40 border-b border-line">
+      <span aria-hidden="true" className="scroll-progress" />
       <div className="wrap flex h-14 items-center justify-between gap-4 text-[13px] sm:gap-6">{children}</div>
     </header>
   );
@@ -33,12 +34,12 @@ export function SectionLabel({ index, children, className }: { index?: string; c
   );
 }
 
-// Label on the left, a thin line, and an optional action on the right.
+// Label on the left, a thin line (from sm up), and an optional action on the right.
 export function SectionHeader({ index, children, action }: { index?: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex items-center gap-4 sm:gap-6">
+    <div className="reveal flex items-center justify-between gap-4 sm:gap-6">
       <SectionLabel index={index}>{children}</SectionLabel>
-      <span aria-hidden="true" className="h-px flex-1 bg-line-strong" />
+      <span aria-hidden="true" className="hidden h-px flex-1 bg-line-strong sm:block" />
       {action}
     </div>
   );
@@ -46,7 +47,7 @@ export function SectionHeader({ index, children, action }: { index?: string; chi
 
 export function Chip({ children, icon }: { children: ReactNode; icon?: ReactNode }) {
   return (
-    <span className="label inline-flex items-center gap-2 rounded-[6px] border border-line-strong bg-card px-2.5 py-1.5 tracking-[0.06em] text-fg-2 transition-colors hover:border-red">
+    <span className="label inline-flex items-center gap-2 rounded-[6px] border border-line-strong bg-card px-2.5 py-1.5 tracking-[0.06em] text-fg-2 transition-[border-color,translate] duration-300 ease-(--ease-out) hover:-translate-y-0.5 hover:border-red">
       {icon}
       {children}
     </span>

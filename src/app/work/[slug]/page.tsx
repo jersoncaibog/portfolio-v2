@@ -36,7 +36,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         {/* Header */}
         <section>
           <div className="wrap pt-8 pb-10 sm:pt-14 sm:pb-14">
-            <div className="rise flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+            <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
               <div className="flex min-w-0 flex-col gap-5">
                 <h1 className="display max-w-[18ch] text-[clamp(2.5rem,7vw,6rem)] text-balance break-words">{item.title}</h1>
                 <p className="max-w-[60ch] text-[15px] leading-relaxed text-muted sm:text-base">{item.summary}</p>
@@ -77,7 +77,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
             {item.year && <Detail label="Year">{item.year}</Detail>}
             <div className="flex flex-col gap-3 py-5">
               <span className="label text-red-text">STACK</span>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="reveal-group flex flex-wrap gap-2">
                 {item.stack.map((tech) => (
                   <li key={tech}>
                     <Chip>{tech}</Chip>
@@ -91,9 +91,9 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         {/* Numbers */}
         {item.stats.length > 0 && (
           <Band>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-8 md:auto-cols-fr md:grid-flow-col md:grid-cols-none">
+            <ul className="reveal-group grid grid-cols-2 gap-x-6 gap-y-8 md:auto-cols-fr md:grid-flow-col md:grid-cols-none">
               {item.stats.map((stat) => (
-                <li key={stat.label} className="reveal flex flex-col gap-2 border-l border-red pl-5">
+                <li key={stat.label} className="flex flex-col gap-2 border-l border-red pl-5">
                   <span className="display text-[clamp(2.25rem,5vw,4rem)] text-red-text">{stat.value}</span>
                   <span className="label text-fg-2">{stat.label}</span>
                 </li>
@@ -105,9 +105,9 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         {/* What I built */}
         <Band className="flex flex-col gap-8">
           <SectionHeader>What I built</SectionHeader>
-          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
+          <ul className="reveal-group grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
             {item.points.map((point) => (
-              <li key={point.label} className="reveal flex flex-col gap-2.5">
+              <li key={point.label} className="flex flex-col gap-2.5">
                 <h3 className="text-sm font-semibold tracking-[0.04em] text-red-text uppercase">{point.label}</h3>
                 <p className="text-sm leading-relaxed text-muted">{point.text}</p>
               </li>

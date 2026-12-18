@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { profile } from "@/lib/profile";
+import { FeatureCarousel } from "./feature-carousel";
 import { AwardIcon, GitHubIcon, GraduationCapIcon, LinkedInIcon, MailIcon, MapPinIcon } from "./icons";
 import { ThemeToggle } from "./theme";
 import { ImagePlaceholder, NavBar, SectionLabel } from "./ui";
@@ -9,7 +10,7 @@ const external = { target: "_blank", rel: "noreferrer" };
 
 export function TopNav() {
   const { links } = profile;
-  const navLink = "py-2 text-muted transition-colors hover:text-red-text";
+  const navLink = "nav-link py-2 text-muted transition-colors hover:text-red-text";
 
   return (
     <NavBar>
@@ -47,12 +48,12 @@ export function Hero({ githubLogin, phoneHref, location, contributions }: HeroPr
 
   return (
     <section id="about" className="hero relative isolate flex flex-col overflow-hidden lg:min-h-[calc(100svh-4.625rem)]">
-      <p className="wrap rise pt-3 text-[13px] text-muted">{profile.title}</p>
+      <p className="wrap hero-in pt-3 text-[13px] text-muted">{profile.title}</p>
 
       {/* Headline and portrait share one font size, so their overlap holds at any width. */}
       <div className="hero-stage relative -z-10">
-        <div aria-hidden="true" className="hero-glow" />
-        <h1 className="display rise hero-name">
+        <div aria-hidden="true" className="hero-glow loop" />
+        <h1 className="display hero-name">
           <span>{firstName}</span> <span>{rest.join(" ")}</span>
         </h1>
         <div className="hero-portrait">
@@ -63,7 +64,7 @@ export function Hero({ githubLogin, phoneHref, location, contributions }: HeroPr
               fill
               preload
               sizes="45vw"
-              className="fade object-cover"
+              className="object-cover"
             />
           ) : (
             <ImagePlaceholder label={profile.initials} className="size-full" />
@@ -71,26 +72,29 @@ export function Hero({ githubLogin, phoneHref, location, contributions }: HeroPr
         </div>
       </div>
 
-      <div className="wrap rise mt-auto flex flex-col gap-10 pb-10 md:flex-row md:items-end md:justify-between">
+      <div className="wrap mt-auto flex flex-col gap-10 pb-10 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-4 md:max-w-[40rem] md:basis-3/5">
-          <SectionLabel index="01">About</SectionLabel>
-          <p className="text-2xl font-semibold tracking-tight sm:text-[28px]">{profile.title}</p>
-          <p className="text-sm leading-relaxed text-muted">{profile.about}</p>
-          <div className="flex flex-wrap gap-3 pt-2">
+          <SectionLabel index="01" className="hero-in [--i:1]">
+            About
+          </SectionLabel>
+          <p className="hero-in text-2xl font-semibold [--i:2] tracking-tight sm:text-[28px]">{profile.title}</p>
+          <p className="hero-in text-sm leading-relaxed text-muted [--i:3]">{profile.about}</p>
+          <div className="hero-in flex flex-wrap gap-3 pt-2 [--i:4]">
             <a
               href={links.github}
               {...external}
-              className="inline-flex h-11 items-center gap-2.5 rounded-full bg-red px-6 text-sm font-medium text-on-red transition-[background-color,border-color,color,box-shadow] duration-200 hover:bg-red-hover hover:shadow-[0_0_24px_-2px_color-mix(in_srgb,var(--red)_45%,transparent)]"
+              className="btn-glow btn-sweep relative isolate inline-flex h-11 items-center gap-2.5 rounded-full bg-red px-6 text-sm font-medium text-on-red transition-[background-color,scale] duration-300 ease-(--ease-out) hover:scale-[1.02] hover:bg-red-hover active:scale-[0.98]"
             >
+              <span aria-hidden="true" className="sweep" />
               <GitHubIcon size={16} />
               GitHub
             </a>
             <a
               href={links.linkedin}
               {...external}
-              className="group inline-flex h-11 items-center gap-3 rounded-full border border-red/60 pr-6 pl-1.5 text-sm font-medium text-fg-strong transition-[background-color,border-color,color,box-shadow] duration-200 hover:border-red hover:shadow-[0_0_24px_-2px_color-mix(in_srgb,var(--red)_45%,transparent)]"
+              className="btn-glow group relative isolate inline-flex h-11 items-center gap-3 rounded-full border border-red/60 pr-6 pl-1.5 text-sm font-medium text-fg-strong transition-[border-color] duration-300 ease-(--ease-out) hover:border-red"
             >
-              <span className="flex size-8 items-center justify-center rounded-full border border-red text-red-text transition-[background-color,border-color,color,box-shadow] duration-200 group-hover:bg-red group-hover:text-on-red">
+              <span className="flex size-8 items-center justify-center rounded-full border border-red text-red-text transition-colors duration-300 ease-(--ease-out) group-hover:bg-red group-hover:text-on-red">
                 <LinkedInIcon size={14} />
               </span>
               LinkedIn
@@ -99,12 +103,12 @@ export function Hero({ githubLogin, phoneHref, location, contributions }: HeroPr
         </div>
 
         <div className="flex flex-col gap-4 md:items-end md:text-right">
-          <p className="flex items-center gap-2 text-[13px] text-fg-2">
+          <p className="hero-in flex items-center gap-2 text-[13px] text-fg-2 [--i:5]">
             <MapPinIcon size={15} className="text-red-text" />
             {location}
           </p>
           {contributions !== null && (
-            <p className="text-[13px] text-muted">
+            <p className="hero-in text-[13px] text-muted [--i:6]">
               <span className="display block text-5xl text-fg">{contributions.toLocaleString("en-US")}</span> contributions in the
               last year
             </p>
@@ -112,9 +116,9 @@ export function Hero({ githubLogin, phoneHref, location, contributions }: HeroPr
         </div>
       </div>
 
-      {/* Scrolls sideways when the items don't fit */}
+      {/* An endless drifting loop on phones and tablets. On desktop it scrolls sideways if the items don't fit. */}
       <div className="border-t border-line">
-        <ul className="wrap flex justify-between gap-3 overflow-x-auto py-4 [scrollbar-width:none]">
+        <FeatureCarousel label="Contact and education">
           <Feature
             icon={<MailIcon size={18} />}
             title={
@@ -139,7 +143,7 @@ export function Hero({ githubLogin, phoneHref, location, contributions }: HeroPr
           <Feature icon={<GraduationCapIcon size={18} />} title={education.short.degree}>
             {education.end}
           </Feature>
-        </ul>
+        </FeatureCarousel>
       </div>
     </section>
   );
