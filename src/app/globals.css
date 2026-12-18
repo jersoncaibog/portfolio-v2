@@ -649,7 +649,7 @@ body {
 }
 
 /* Scroll reveals: once, when 15% is in view. Groups stagger their children 60ms apart, up to
-   600ms. */
+   600ms. Hidden only under .js-reveal, which motion.tsx sets once its observer is attached. */
 .reveal[data-reveal],
 .reveal-group[data-reveal] > * {
   transition:
@@ -661,8 +661,8 @@ body {
   transition-delay: calc(min(var(--i, 0), 10) * 60ms);
 }
 
-.reveal[data-reveal="pending"],
-.reveal-group[data-reveal="pending"] > * {
+.js-reveal .reveal[data-reveal="pending"],
+.js-reveal .reveal-group[data-reveal="pending"] > * {
   opacity: 0;
   translate: 0 24px;
 }
@@ -686,11 +686,11 @@ body {
   transition-delay: calc(var(--i, 0) * 350ms);
 }
 
-.timeline[data-reveal="pending"] .timeline-line {
+.js-reveal .timeline[data-reveal="pending"] .timeline-line {
   scale: 1 0;
 }
 
-.timeline:not([data-reveal="pending"]) .timeline-node {
+.timeline-node:not(.js-reveal .timeline[data-reveal="pending"] *) {
   background-color: var(--red);
   color: var(--on-red);
 }

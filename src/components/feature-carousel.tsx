@@ -22,7 +22,9 @@ export function FeatureCarousel({ label, children }: { label: string; children: 
     copy.querySelectorAll("a").forEach((link) => link.setAttribute("tabindex", "-1"));
 
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    let onScreen = false;
+    // Without observer support, treat it as always on screen.
+    const canObserve = "IntersectionObserver" in window;
+    let onScreen = !canObserve;
     let held = 0; // touches, hover and focus currently holding it
     let resumeTimer: number | undefined;
     let frame: number | undefined;
@@ -135,11 +137,14 @@ export function FeatureCarousel({ label, children }: { label: string; children: 
       release();
     };
 
-    const observer = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      sync();
-    });
-    observer.observe(scroller);
+    const observer = canObserve
+      ? new IntersectionObserver(([entry]) => {
+          onScreen = entry.isIntersecting;
+          sync();
+        })
+      : null;
+    observer?.observe(scroller);
+    sync();
 
     const resize = () => {
       if (!loopWidth()) {
@@ -166,7 +171,7 @@ export function FeatureCarousel({ label, children }: { label: string; children: 
     return () => {
       stop();
       window.clearTimeout(resumeTimer);
-      observer.disconnect();
+      observer?.disconnect();
       scroller.removeEventListener("scroll", onScroll);
       scroller.removeEventListener("pointerdown", onPointerDown);
       scroller.removeEventListener("touchstart", onPointerDown);
