@@ -707,7 +707,7 @@ html .next-error-h1 {
   translate: -100% 0;
 }
 
-/* Nav links: an underline that grows from the left. */
+/* Nav links: an underline that grows from the left, and stays red under the current one. */
 .nav-link {
   position: relative;
 }
@@ -715,7 +715,7 @@ html .next-error-h1 {
 .nav-link::after {
   content: "";
   position: absolute;
-  inset: auto 0 4px;
+  inset: auto 0 8px;
   height: 1px;
   background: currentColor;
   transform-origin: left;
@@ -723,8 +723,23 @@ html .next-error-h1 {
   transition: scale var(--dur-hover) var(--ease-out);
 }
 
-.nav-link:focus-visible::after {
+.nav-link:focus-visible::after,
+.nav-link[aria-current]::after {
   scale: 1 1;
+}
+
+.nav-link[aria-current] {
+  color: var(--fg-strong);
+}
+
+.nav-link[aria-current]::after {
+  background: var(--red);
+}
+
+/* Sections that take focus from a nav link: no ring around the whole section. */
+section[tabindex="-1"]:focus,
+#contact:focus {
+  outline: none;
 }
 
 /* Pointer devices only: touch screens would keep hover states stuck after a tap. */

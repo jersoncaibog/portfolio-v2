@@ -3,26 +3,21 @@ import type { ReactNode } from "react";
 import { profile } from "@/lib/profile";
 import { FeatureCarousel } from "./feature-carousel";
 import { AwardIcon, GitHubIcon, GraduationCapIcon, LinkedInIcon, MailIcon, MapPinIcon } from "./icons";
+import { NavLinks } from "./nav-links";
 import { ImagePlaceholder, NavBar, SectionLabel } from "./ui";
 
 const external = { target: "_blank", rel: "noreferrer" };
 
 export function TopNav() {
   const { links } = profile;
-  const navLink = "nav-link py-2 text-muted transition-colors hover:text-red-text";
 
   return (
     <NavBar>
       <p className="font-medium">{profile.name}</p>
-      <nav className="flex items-center gap-4 sm:gap-6">
-        <a href={links.github} {...external} className={navLink}>
-          GitHub
-        </a>
-        <a href={links.linkedin} {...external} className={navLink}>
-          LinkedIn
-        </a>
+      <nav className="flex items-center gap-4 max-[359px]:gap-3 max-[359px]:text-xs sm:gap-6">
+        <NavLinks />
         {links.resume && (
-          <a href={links.resume} {...external} className={navLink}>
+          <a href={links.resume} {...external} className="nav-link flex h-11 items-center text-muted transition-colors hover:text-red-text">
             Resume
           </a>
         )}

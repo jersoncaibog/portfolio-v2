@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeftIcon } from "@/components/icons";
+import { NavLinks } from "@/components/nav-links";
 import { ProjectList } from "@/components/project-list";
 import { Band, FooterLine, NavBar } from "@/components/ui";
 import { profile, work } from "@/lib/profile";
@@ -18,6 +19,9 @@ export default function Projects() {
           <ArrowLeftIcon size={16} className="text-red-text transition-transform group-hover:-translate-x-1" />
           home
         </Link>
+        <nav className="flex items-center gap-4 max-[359px]:gap-3 max-[359px]:text-xs sm:gap-6">
+          <NavLinks />
+        </nav>
       </NavBar>
       <main>
         <section>

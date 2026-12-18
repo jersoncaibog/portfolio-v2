@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Gallery } from "@/components/gallery";
 import { BackLink, NextProjectLink } from "@/components/case-nav";
 import { ArrowRightIcon, ArrowUpRightIcon, FileTextIcon } from "@/components/icons";
+import { NavLinks } from "@/components/nav-links";
 import { Band, ButtonLink, Chip, FooterLine, NavBar, SectionHeader } from "@/components/ui";
 import { getNextWork, getWork, profile, work } from "@/lib/profile";
 
@@ -29,6 +30,9 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
     <>
       <NavBar>
         <BackLink />
+        <nav className="flex items-center gap-4 max-[359px]:gap-3 max-[359px]:text-xs sm:gap-6">
+          <NavLinks />
+        </nav>
       </NavBar>
       <main>
         {/* Header */}

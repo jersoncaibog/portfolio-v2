@@ -9,7 +9,7 @@ export function ContactBand({ phoneHref, location }: { phoneHref: string; locati
 
   return (
     // overflow-clip, not hidden, so the band does not become a scroll container.
-    <div className="relative isolate overflow-clip border-t border-line">
+    <div id="contact" className="relative isolate overflow-clip border-t border-line">
       <div className="wrap grid gap-12 pt-14 pb-10 sm:pt-20 md:grid-cols-2 md:items-center lg:grid-cols-[4fr_4fr_minmax(0,5fr)] lg:gap-10 lg:py-20">
         <div className="reveal flex flex-col items-start">
           <h2 className="display text-[clamp(4rem,20vw,7rem)] md:text-[clamp(5rem,8.4vw,8rem)]">
