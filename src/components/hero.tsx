@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { profile } from "@/lib/profile";
 import { FeatureCarousel } from "./feature-carousel";
 import { AwardIcon, GitHubIcon, GraduationCapIcon, LinkedInIcon, MailIcon, MapPinIcon } from "./icons";
-import { ThemeToggle } from "./theme";
 import { ImagePlaceholder, NavBar, SectionLabel } from "./ui";
 
 const external = { target: "_blank", rel: "noreferrer" };
@@ -27,7 +26,6 @@ export function TopNav() {
             Resume
           </a>
         )}
-        <ThemeToggle />
       </nav>
     </NavBar>
   );

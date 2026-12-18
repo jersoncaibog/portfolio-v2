@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Palette. Dark is the default; .light below overrides it. Change these to recolor the site. */
+/* Palette. Change these to recolor the site. */
 :root {
   color-scheme: dark;
 
@@ -59,67 +59,13 @@
 
   /* GitHub panel: a see-through red tint, with the contribution graph in white tones. */
   --panel: linear-gradient(160deg, rgba(152, 16, 26, 0.75), rgba(122, 12, 16, 0.6) 45%, rgba(53, 6, 10, 0.6));
-  --panel-border: transparent;
   --panel-fg: var(--on-red);
-  --panel-index: var(--on-red);
   --graph-0: rgba(0, 0, 0, 0.3);
   --graph-1: rgba(255, 255, 255, 0.3);
   --graph-2: rgba(255, 255, 255, 0.5);
   --graph-3: rgba(255, 255, 255, 0.75);
   --graph-4: #fff;
   --graph-label: rgba(255, 255, 255, 0.85);
-}
-
-.light {
-  color-scheme: light;
-
-  --bg: #f6f5f2;
-  --surface: #ffffff;
-  --surface-subtle: #ecebe7;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-strong: var(--border);
-
-  --fg-strong: var(--foreground);
-  --foreground: #0a0a0a;
-  --fg-2: #333;
-  --muted: #5c5c5c;
-  --subtle: var(--muted);
-
-  /* Darker red for small text and icons on the light background. */
-  --red-text: #b8141a;
-  --red-tint: rgba(215, 25, 32, 0.08);
-
-  --sheet-bg: rgba(255, 255, 255, 0.55);
-  --sheet-border: rgba(255, 255, 255, 0.7);
-  --sheet-shadow: 0 24px 80px rgba(120, 40, 40, 0.14);
-  --sheet-solid: rgba(255, 255, 255, 0.92);
-  --nav-bg: rgba(252, 248, 246, 0.98);
-
-  --blob-1: rgba(215, 25, 32, 0.2);
-  --blob-2: rgba(255, 177, 153, 0.4);
-  --blob-3: rgba(240, 150, 170, 0.22);
-  --blob-4: rgba(255, 177, 153, 0.4);
-
-  --card: rgba(255, 255, 255, 0.5);
-  --overlay: color-mix(in srgb, var(--surface) 85%, transparent);
-  --row-hover: var(--surface-subtle);
-  --timeline: var(--border);
-  --contact-divider: var(--border);
-  --dot: rgba(0, 0, 0, 0.45);
-  --glow: var(--red-tint);
-  --hero-glow: var(--red-tint);
-
-  /* GitHub panel: a light card, so the red activity levels show up on it. */
-  --panel: var(--card);
-  --panel-border: var(--border);
-  --panel-fg: var(--foreground);
-  --panel-index: var(--red-text);
-  --graph-0: var(--surface-subtle);
-  --graph-1: rgba(215, 25, 32, 0.15);
-  --graph-2: rgba(215, 25, 32, 0.4);
-  --graph-3: rgba(215, 25, 32, 0.7);
-  --graph-4: var(--red);
-  --graph-label: var(--muted);
 }
 
 @theme inline {
@@ -144,7 +90,6 @@
   --color-timeline: var(--timeline);
   --color-contact-divider: var(--contact-divider);
   --color-panel-fg: var(--panel-fg);
-  --color-panel-index: var(--panel-index);
   --color-dot: var(--dot);
   --color-graph-0: var(--graph-0);
   --color-graph-1: var(--graph-1);
@@ -162,9 +107,15 @@ html {
   scroll-padding-top: 4.625rem;
 }
 
-body {
+/* "html" outranks the built-in error pages (404), which follow the system setting and would turn
+   the page white. */
+html body {
   background: var(--bg);
   color: var(--foreground);
+}
+
+html .next-error-h1 {
+  border-right-color: var(--border-strong);
 }
 
 ::selection {
@@ -335,15 +286,13 @@ body {
 
 /* No blur available, or transparency not wanted: a nearly solid sheet. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root,
-  .light {
+  :root {
     --sheet-bg: var(--sheet-solid);
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  :root,
-  .light {
+  :root {
     --sheet-bg: var(--sheet-solid);
   }
 
@@ -439,11 +388,6 @@ body {
   }
 }
 
-/* Keep the red tint behind the name, so it doesn't tint the letters. */
-.light .hero-glow {
-  z-index: -1;
-}
-
 .glow {
   background: radial-gradient(closest-side, var(--glow), transparent);
 }
@@ -493,7 +437,7 @@ body {
   }
 }
 
-/* Laptop in the contact band. A physical object, so it stays dark in both themes. */
+/* Laptop in the contact band. */
 .laptop {
   perspective: 1400px;
 }
@@ -559,7 +503,6 @@ body {
 
 .github-panel {
   background: var(--panel);
-  box-shadow: inset 0 0 0 1px var(--panel-border);
 }
 
 .placeholder-stripes {
@@ -813,16 +756,6 @@ body {
   :focus-visible {
     animation: focus-ring var(--dur-micro) var(--ease-out);
   }
-}
-
-/* Theme switch: the main surfaces and text cross-fade (theme.tsx adds the class for 400ms). */
-.theme-switching :is(body, .nav-bar, .section-dots, .github-panel, .bg-card, .bg-surface),
-.theme-switching .sheet::before,
-.theme-switching :is(.text-fg, .text-fg-strong, .text-fg-2, .text-muted, .text-subtle, .border-line, .border-line-strong) {
-  transition:
-    background-color var(--dur-hover) var(--ease-out),
-    color var(--dur-hover) var(--ease-out),
-    border-color var(--dur-hover) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: no-preference) {

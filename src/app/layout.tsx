@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Geist } from "next/font/google";
 import { Motion } from "@/components/motion";
-import { ThemeProvider } from "@/components/theme";
 import { profile } from "@/lib/profile";
 import "./globals.css";
 
@@ -28,12 +27,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "dark",
+  // Match --bg in globals.css.
+  themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // next-themes sets the theme class before React hydrates.
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${anton.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${anton.variable} h-full antialiased`}>
       <body className="flow-root min-h-full bg-bg font-sans text-fg">
         <div aria-hidden="true" className="backdrop">
           <span className="blob blob-1" />
@@ -41,10 +41,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <span className="blob blob-3" />
           <span className="blob blob-4" />
         </div>
-        <ThemeProvider>
-          <Motion />
-          <div className="sheet">{children}</div>
-        </ThemeProvider>
+        <Motion />
+        <div className="sheet">{children}</div>
       </body>
     </html>
   );

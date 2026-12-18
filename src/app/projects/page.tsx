@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeftIcon } from "@/components/icons";
 import { ProjectList } from "@/components/project-list";
-import { ThemeToggle } from "@/components/theme";
 import { Band, FooterLine, NavBar } from "@/components/ui";
 import { profile, work } from "@/lib/profile";
 
@@ -19,7 +18,6 @@ export default function Projects() {
           <ArrowLeftIcon size={16} className="text-red-text transition-transform group-hover:-translate-x-1" />
           home
         </Link>
-        <ThemeToggle />
       </NavBar>
       <main>
         <section>

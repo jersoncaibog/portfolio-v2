@@ -176,7 +176,7 @@ export default async function Home() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                   <h2 className="label text-[12px] text-panel-fg">
-                    <span className="text-panel-index">05</span> / Github
+                    05 / Github
                   </h2>
                   <a
                     href={links.github}

@@ -1,7 +1,7 @@
 import type { ContributionCalendar, ContributionLevel } from "@/lib/github";
 import { cx } from "./ui";
 
-// Dark: white tones on the red panel. Light: red tones on a white card. See --graph-* in globals.css.
+// White tones on the red panel. See --graph-* in globals.css.
 const LEVEL_CLASS: Record<ContributionLevel, string> = {
   0: "bg-graph-0",
   1: "bg-graph-1",
