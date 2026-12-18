@@ -1,7 +1,7 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { profile } from "@/lib/profile";
 import { FeatureCarousel } from "./feature-carousel";
+import { HeroPortrait } from "./hero-portrait";
 import { AwardIcon, GitHubIcon, GraduationCapIcon, LinkedInIcon, MailIcon, MapPinIcon } from "./icons";
 import { NavLinks } from "./nav-links";
 import { ImagePlaceholder, NavBar, SectionLabel } from "./ui";
@@ -51,14 +51,7 @@ export function Hero({ githubLogin, phoneHref, location, contributions }: HeroPr
         </h1>
         <div className="hero-portrait">
           {profile.photo ? (
-            <Image
-              src={profile.photo}
-              alt={profile.name}
-              fill
-              preload
-              sizes="45vw"
-              className="object-cover"
-            />
+            <HeroPortrait src={profile.photo} alt={profile.name} />
           ) : (
             <ImagePlaceholder label={profile.initials} className="size-full" />
           )}

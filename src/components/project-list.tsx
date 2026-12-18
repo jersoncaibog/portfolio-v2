@@ -27,9 +27,8 @@ function ProjectListView({ items, sort }: { items: Work[]; sort: Sort }) {
 
   return (
     <>
-      <div className="mb-4 flex items-center justify-between gap-4 sm:gap-6">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <SectionLabel>Projects</SectionLabel>
-        <span aria-hidden="true" className="hidden h-px flex-1 bg-line-strong sm:block" />
         <div className="flex items-center gap-3">
           <span className="label text-subtle">Sort</span>
           <div className="flex rounded-[3px] border border-line-strong p-0.5">

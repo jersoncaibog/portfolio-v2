@@ -34,12 +34,11 @@ export function SectionLabel({ index, children, className }: { index?: string; c
   );
 }
 
-// Label on the left, a thin line (from sm up), and an optional action on the right.
+// Label on the left and an optional action on the far right.
 export function SectionHeader({ index, children, action }: { index?: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="reveal flex items-center justify-between gap-4 sm:gap-6">
+    <div className="reveal flex items-center justify-between gap-4">
       <SectionLabel index={index}>{children}</SectionLabel>
-      <span aria-hidden="true" className="hidden h-px flex-1 bg-line-strong sm:block" />
       {action}
     </div>
   );
