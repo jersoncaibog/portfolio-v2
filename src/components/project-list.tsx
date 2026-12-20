@@ -54,7 +54,8 @@ function ProjectListView({ items, sort }: { items: Work[]; sort: Sort }) {
         {sortWork(items, sort).map((item) => {
           const cover = item.images[0];
           return (
-            <li key={item.slug} className="reveal">
+            // motion.tsx may set data-reveal before this Suspense boundary hydrates.
+            <li key={item.slug} className="reveal" suppressHydrationWarning>
               <Link
                 href={`/work/${item.slug}${query}`}
                 className="card group grid grid-cols-[112px_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-line bg-card p-3 sm:grid-cols-[220px_minmax(0,1fr)_auto] sm:gap-7 sm:p-4 sm:pr-6 lg:grid-cols-[300px_minmax(0,1fr)_auto]"
