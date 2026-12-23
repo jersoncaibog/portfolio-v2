@@ -1,7 +1,7 @@
 {
   "name": "Jerson Caibog",
   "initials": "JC",
-  "title": "Software Engineer",
+  "title": "Full Stack Engineer",
   "location": "Makati City, Metro Manila, Philippines",
   "contact": {
     "email": "jersoncaibog1@gmail.com",
@@ -13,7 +13,7 @@
     "portfolio": null,
     "resume": null
   },
-  "summary": "Software Engineer with hands-on experience designing and delivering end-to-end web applications. Skilled in architecture, scalable system design, and frontend-to-backend integration, with expertise in database modeling, API development, and performance optimization. Proven ability to build production-ready, maintainable solutions and collaborate across cross-functional teams to deliver impactful, user-centric products.",
+  "summary": "Full Stack Engineer with hands-on experience designing and delivering end-to-end web applications. Skilled in architecture, scalable system design, and frontend-to-backend integration, with expertise in database modeling, API development, and performance optimization. Proven ability to build production-ready, maintainable solutions and collaborate across cross-functional teams to deliver impactful, user-centric products.",
   "experience": [
     {
       "role": "Full Stack Developer",
@@ -334,7 +334,7 @@
     "Sanity",
     "Claude Code"
   ],
-  "about": "Software Engineer with hands-on experience designing and delivering end-to-end web applications. Skilled in architecture, scalable system design, and frontend-to-backend integration, with expertise in database modeling, API development, and performance optimization.",
+  "about": "Full Stack Engineer with hands-on experience designing and delivering end-to-end web applications. Skilled in architecture, scalable system design, and frontend-to-backend integration, with expertise in database modeling, API development, and performance optimization.",
   "work": [
     {
       "slug": "affiliate-giveaway-platform",
