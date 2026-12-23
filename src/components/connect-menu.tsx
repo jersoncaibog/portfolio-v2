@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/lib/profile";
 import { ArrowUpRightIcon, ChevronRightIcon, FileTextIcon, GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from "./icons";
-import { BUTTON_SOLID, cx } from "./ui";
+import { BUTTON_SOLID, cx, order } from "./ui";
 
 const { email, phone } = profile.contact;
 const { github, linkedin } = profile.links;
@@ -75,8 +75,8 @@ export function ConnectMenu() {
           !open && "pointer-events-none opacity-0 motion-safe:-translate-y-1 motion-safe:scale-[0.98]",
         )}
       >
-        {OPTIONS.map(({ label, href, detail, Icon }) => (
-          <li key={label}>
+        {OPTIONS.map(({ label, href, detail, Icon }, i) => (
+          <li key={label} className={cx(open && "menu-row")} style={order(i)}>
             <a
               href={href}
               {...(detail ? {} : { target: "_blank", rel: "noreferrer" })}
