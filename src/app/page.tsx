@@ -102,20 +102,21 @@ export default function Home() {
               <Heading>Skills</Heading>
               <ul className="mt-6 grid grid-cols-6 gap-2 sm:grid-cols-9">
                 {profile.featuredSkills.map((skill, i) => (
-                  <li key={skill}>
+                  // Hover is tracked here, not on the tile, so it doesn't flicker as the tile lifts off the cursor.
+                  <li key={skill} className="group">
                     {/* Focusable so the name also shows on tap and with the keyboard. */}
                     <span
                       role="img"
                       aria-label={skill}
                       tabIndex={0}
                       style={{ "--brand": techColor(skill) } as CSSProperties}
-                      className="group relative flex aspect-square items-center justify-center rounded-lg border border-line text-subtle transition-colors hover:border-line-strong hover:text-(--brand) focus:border-line-strong focus:text-(--brand)"
+                      className="relative flex aspect-square items-center justify-center rounded-lg border border-line bg-surface text-subtle transition duration-200 ease-out group-focus-within:z-10 group-focus-within:border-line-strong group-focus-within:text-(--brand) group-focus-within:shadow-lg group-hover:z-10 group-hover:border-line-strong group-hover:text-(--brand) group-hover:shadow-lg motion-safe:group-focus-within:-translate-y-1 motion-safe:group-hover:-translate-y-1 shadow-black/8 dark:shadow-black/50"
                     >
                       <TechIcon name={skill} className="size-5 sm:size-6" />
                       <span
                         aria-hidden="true"
                         className={cx(
-                          "pointer-events-none absolute bottom-full z-10 mb-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-[13px] leading-none font-medium whitespace-nowrap text-fg opacity-0 shadow-lg shadow-black/5 transition duration-200 ease-out group-hover:opacity-100 group-focus:opacity-100 motion-safe:translate-y-1 motion-safe:group-hover:translate-y-0 motion-safe:group-focus:translate-y-0 dark:shadow-black/40",
+                          "pointer-events-none absolute bottom-full z-10 mb-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-[13px] leading-none font-medium whitespace-nowrap text-fg opacity-0 shadow-lg shadow-black/5 transition duration-200 ease-out group-hover:opacity-100 group-focus-within:opacity-100 motion-safe:translate-y-1 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-within:translate-y-0 dark:shadow-black/40",
                           // The last of the 6 phone columns lines up right, to stay on screen.
                           i % 6 === 5 && "max-sm:right-0",
                         )}
