@@ -19,9 +19,22 @@
       "role": "Full Stack Developer",
       "company": "Prostrive BV",
       "location": "Netherlands (Remote)",
-      "start": "2026-02",
+      "start": "2025-12",
       "end": null,
-      "highlights": [],
+      "highlights": [
+        {
+          "label": "API & Tools",
+          "text": "Integrated Cal.com and other APIs for seamless scheduling and data flow."
+        },
+        {
+          "label": "Full-stack Delivery",
+          "text": "Developed client platforms (VerzendNL, Lumatask) with React.js, Next.js, Tailwind CSS from architecture to deployment."
+        },
+        {
+          "label": "Collaboration",
+          "text": "Worked in Agile teams with designers and QA; implemented CI/CD and version control strategies."
+        }
+      ],
       "projects": [
         {
           "name": "Multi-Tenant Affiliate & Giveaway Platform",
@@ -84,29 +97,6 @@
         }
       ],
       "blurb": "Design and ship full-stack web applications end to end, from database schema and APIs to frontend and deployment. Remote, Netherlands."
-    },
-    {
-      "role": "Full Stack Developer Intern",
-      "company": "Prostrive BV",
-      "location": "Netherlands (Remote)",
-      "start": "2025-12",
-      "end": "2026-02",
-      "highlights": [
-        {
-          "label": "API & Tools",
-          "text": "Integrated Cal.com and other APIs for seamless scheduling and data flow."
-        },
-        {
-          "label": "Full-stack Delivery",
-          "text": "Developed client platforms (VerzendNL, Lumatask) with React.js, Next.js, Tailwind CSS from architecture to deployment."
-        },
-        {
-          "label": "Collaboration",
-          "text": "Worked in Agile teams with designers and QA; implemented CI/CD and version control strategies."
-        }
-      ],
-      "projects": [],
-      "blurb": "Built client web apps with React, Next.js and Tailwind CSS, integrated third-party APIs, and worked in an Agile team with designers and QA."
     }
   ],
   "projects": [
@@ -980,8 +970,8 @@
       "slug": "verzendnl",
       "name": "VerzendNL",
       "title": "VerzendNL",
-      "summary": "Client platform built during my internship at Prostrive, from architecture to deployment.",
-      "role": "Full Stack Developer Intern, Prostrive BV",
+      "summary": "Client platform built at Prostrive, from architecture to deployment.",
+      "role": "Full Stack Developer, Prostrive BV",
       "year": "2025",
       "stack": [
         "React",
@@ -1134,8 +1124,8 @@
       "slug": "lumatask",
       "name": "Lumatask",
       "title": "Lumatask",
-      "summary": "Client platform built during my internship at Prostrive, from architecture to deployment.",
-      "role": "Full Stack Developer Intern, Prostrive BV",
+      "summary": "Client platform built at Prostrive, from architecture to deployment.",
+      "role": "Full Stack Developer, Prostrive BV",
       "year": "2025",
       "stack": [
         "React",
