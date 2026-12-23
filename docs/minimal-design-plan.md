@@ -36,8 +36,7 @@ What exists today: 40 projects (6 featured), 2 roles, 1 degree, 18 featured skil
 
 ### Main buttons
 
-- Get in touch: opens an email
-- View projects: opens the project list
+- Connect: dropdown with email, phone, GitHub, LinkedIn, and resume once there is a file
 
 ## Design
 

@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { ConnectMenu } from "@/components/connect-menu";
 import { ArrowRightIcon } from "@/components/icons";
 import { PageShell } from "@/components/page-shell";
 import { Reveal } from "@/components/reveal";
 import { TechIcon, techColor } from "@/components/tech-icon";
-import { BUTTON_OUTLINE, BUTTON_SOLID, Heading, ImagePlaceholder, order, PAD, PANEL } from "@/components/ui";
+import { Heading, ImagePlaceholder, order, PAD, PANEL } from "@/components/ui";
 import { featuredWork, formatRange, profile, timeline } from "@/lib/profile";
 
 export default function Home() {
@@ -34,13 +35,8 @@ export default function Home() {
           <span className="block text-subtle">Building software end to end.</span>
         </p>
 
-        <div className="mt-7 flex flex-wrap gap-2.5">
-          <a href={`mailto:${contact.email}`} className={BUTTON_SOLID}>
-            Get in touch
-          </a>
-          <Link href="/projects" className={BUTTON_OUTLINE}>
-            View projects
-          </Link>
+        <div className="mt-7 flex">
+          <ConnectMenu />
         </div>
       </section>
 
