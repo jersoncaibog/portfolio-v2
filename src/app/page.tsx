@@ -6,7 +6,7 @@ import { ArrowRightIcon } from "@/components/icons";
 import { PageShell } from "@/components/page-shell";
 import { Reveal } from "@/components/reveal";
 import { TechIcon, techColor } from "@/components/tech-icon";
-import { Heading, ImagePlaceholder, order, PAD, PANEL } from "@/components/ui";
+import { cx, Heading, ImagePlaceholder, order, PAD, PANEL } from "@/components/ui";
 import { featuredWork, formatRange, profile, timeline } from "@/lib/profile";
 
 export default function Home() {
@@ -101,7 +101,7 @@ export default function Home() {
             <section id="skills" className={`${PAD} scroll-mt-4`}>
               <Heading>Skills</Heading>
               <ul className="mt-6 grid grid-cols-6 gap-2 sm:grid-cols-9">
-                {profile.featuredSkills.map((skill) => (
+                {profile.featuredSkills.map((skill, i) => (
                   <li key={skill}>
                     {/* Focusable so the name also shows on tap and with the keyboard. */}
                     <span
@@ -114,7 +114,11 @@ export default function Home() {
                       <TechIcon name={skill} className="size-5 sm:size-6" />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute bottom-full z-10 mb-2 rounded-md bg-fg px-2 py-1 text-xs whitespace-nowrap text-bg opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100"
+                        className={cx(
+                          "pointer-events-none absolute bottom-full z-10 mb-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-[13px] leading-none font-medium whitespace-nowrap text-fg opacity-0 shadow-lg shadow-black/5 transition duration-200 ease-out group-hover:opacity-100 group-focus:opacity-100 motion-safe:translate-y-1 motion-safe:group-hover:translate-y-0 motion-safe:group-focus:translate-y-0 dark:shadow-black/40",
+                          // The last of the 6 phone columns lines up right, to stay on screen.
+                          i % 6 === 5 && "max-sm:right-0",
+                        )}
                       >
                         {skill}
                       </span>
