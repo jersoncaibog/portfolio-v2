@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { AtlasVoice } from "@/components/atlas-voice";
 import { BottomBlur } from "@/components/bottom-blur";
 import { profile } from "@/lib/profile";
 import "./globals.css";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full bg-bg pb-28 font-sans text-fg sm:pb-36">
         {children}
         <BottomBlur />
+        <AtlasVoice email={profile.contact.email} />
       </body>
     </html>
   );

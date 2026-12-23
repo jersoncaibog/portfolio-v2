@@ -6,7 +6,7 @@ Personal portfolio site: profile, skills, experience and 40 projects with case s
 
 ## Stack
 
-- [Next.js 16](https://nextjs.org) (App Router, fully static) with React 19 and TypeScript
+- [Next.js 16](https://nextjs.org) (App Router, static pages plus one chat route) with React 19 and TypeScript
 - Tailwind CSS v4, with design tokens in `src/app/globals.css`
 - Geist and Geist Mono via `next/font`
 - [simple-icons](https://simpleicons.org) for the skill logos
@@ -46,6 +46,20 @@ Put project images in `public/work/<slug>/` as WebP (at most 1920px wide) and li
 ### Adding a project from another codebase
 
 [`docs/project-entry-prompt.md`](docs/project-entry-prompt.md) is a prompt for a Claude session opened in the project's own repository. It reads the codebase and saves a ready-made `work` entry to `~/portfolio-entries/<slug>.json`, which can then be added to `profile.json`.
+
+## ATLAS
+
+The icon at the bottom right opens ATLAS: a 3D character visitors talk to about Jerson, by voice only. Hearing uses the browser's own speech recognition, in English ([`src/lib/voice-session.ts`](src/lib/voice-session.ts)); browsers without it (Firefox) get a note and an email link. Speaking uses the real ATLAS's voice: [Phonon 31m](https://huggingface.co/gradium/phonon-31m-en) with the voice "Spencer" (Apache 2.0), run on the server in [`src/app/api/voice/route.ts`](src/app/api/voice/route.ts). [`scripts/get-voice.mjs`](scripts/get-voice.mjs) fetches its files (65 MB, not in git) before each build and dev start. If the voice is unavailable, the browser's own voice is used. The answers come from Claude Haiku 5.5 through [`src/app/api/chat/route.ts`](src/app/api/chat/route.ts), which knows only what is in `profile.json` (without the phone number and references). The instructions are in [`src/lib/atlas-prompt.ts`](src/lib/atlas-prompt.ts). It has no tools and no link to the real ATLAS.
+
+It needs an `ANTHROPIC_API_KEY`. The monthly cap is set on that key's workspace, not in the code:
+
+1. In the Claude Console, create a workspace for this site only.
+2. Under Spend limits, set that workspace's monthly spend limit to $10.
+3. Create an API key in that workspace. Add it to `.env.local` and to the Vercel project's environment variables.
+
+When the cap is reached, or without a key, ATLAS points visitors to email. Each visitor can ask 15 questions per 10 minutes.
+
+The fixed lines in [`src/lib/voice-lines.ts`](src/lib/voice-lines.ts) are recorded in `public/voice/`. After changing one, record it again with Phonon's Python package (`ptts`), voice Spencer, as `public/voice/<name>.mp3`.
 
 ## Development
 
