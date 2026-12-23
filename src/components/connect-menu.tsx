@@ -6,15 +6,21 @@ import { ArrowUpRightIcon, ChevronRightIcon, FileTextIcon, GitHubIcon, LinkedInI
 import { BUTTON_SOLID, cx } from "./ui";
 
 const { email, phone } = profile.contact;
-const { github, linkedin, resume } = profile.links;
+const { github, linkedin } = profile.links;
+const resume = profile.links.resume as string | null;
 
-// Rows without a link are left out, so Resume appears once links.resume is set in profile.json.
+// Until links.resume is set in profile.json, Resume opens an email asking for it.
 const OPTIONS = [
   { label: "Email", href: `mailto:${email}`, detail: email, Icon: MailIcon },
   { label: "Phone", href: `tel:${phone.replace(/\s/g, "")}`, detail: phone, Icon: PhoneIcon },
   { label: "GitHub", href: github, detail: null, Icon: GitHubIcon },
   { label: "LinkedIn", href: linkedin, detail: null, Icon: LinkedInIcon },
-  { label: "Resume", href: resume as string | null, detail: null, Icon: FileTextIcon },
+  {
+    label: "Resume",
+    href: resume ?? `mailto:${email}?subject=${encodeURIComponent("Resume request")}`,
+    detail: resume ? null : "On request",
+    Icon: FileTextIcon,
+  },
 ];
 
 export function ConnectMenu() {
@@ -69,25 +75,22 @@ export function ConnectMenu() {
           !open && "pointer-events-none opacity-0 motion-safe:-translate-y-1 motion-safe:scale-[0.98]",
         )}
       >
-        {OPTIONS.map(
-          ({ label, href, detail, Icon }) =>
-            href && (
-              <li key={label}>
-                <a
-                  href={href}
-                  {...(detail ? {} : { target: "_blank", rel: "noreferrer" })}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-surface-2"
-                >
-                  <Icon size={16} className="shrink-0 text-muted" />
-                  <span className="font-medium">{label}</span>
-                  <span className="ml-auto min-w-0 truncate text-[13px] text-subtle">
-                    {detail ?? <ArrowUpRightIcon size={14} />}
-                  </span>
-                </a>
-              </li>
-            ),
-        )}
+        {OPTIONS.map(({ label, href, detail, Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              {...(detail ? {} : { target: "_blank", rel: "noreferrer" })}
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-surface-2"
+            >
+              <Icon size={16} className="shrink-0 text-muted" />
+              <span className="font-medium">{label}</span>
+              <span className="ml-auto min-w-0 truncate text-[13px] text-subtle">
+                {detail ?? <ArrowUpRightIcon size={14} />}
+              </span>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   );
