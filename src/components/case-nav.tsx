@@ -19,10 +19,10 @@ function BackLinkView({ fromProjects, byDate = false }: { fromProjects: boolean;
   return (
     <Link
       href={fromProjects ? (byDate ? "/projects?sort=date" : "/projects") : "/"}
-      className="inline-flex items-center gap-1.5 self-start py-1 font-mono text-[13px] text-subtle hover:text-fg"
+      className="inline-flex items-center gap-1.5 text-sm text-subtle transition-colors hover:text-fg"
     >
       <ArrowLeftIcon size={14} />
-      {fromProjects ? "all projects" : "home"}
+      {fromProjects ? "All projects" : "Home"}
     </Link>
   );
 }

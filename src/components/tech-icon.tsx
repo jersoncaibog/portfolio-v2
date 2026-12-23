@@ -51,3 +51,11 @@ export function TechIcon({ name, size = 13, className }: { name: string; size?: 
     </svg>
   );
 }
+
+// Brand colour for a tech name. Near-black logos use the text colour so they stay visible in dark mode.
+export function techColor(name: string) {
+  const hex = ICONS[name]?.hex;
+  if (!hex) return "var(--fg)";
+  const brightest = Math.max(...[0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)));
+  return brightest < 80 ? "var(--fg)" : `#${hex}`;
+}

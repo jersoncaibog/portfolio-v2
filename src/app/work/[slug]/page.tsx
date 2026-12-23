@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { Gallery } from "@/components/gallery";
 import { BackLink, NextProjectLink } from "@/components/case-nav";
-import { ArrowRightIcon, ArrowUpRightIcon, FileTextIcon } from "@/components/icons";
-import { ButtonLink, Card, Chip, SectionLabel } from "@/components/ui";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
+import { PageShell } from "@/components/page-shell";
+import { Reveal } from "@/components/reveal";
+import { BUTTON_OUTLINE, BUTTON_SOLID, Heading, order, PAD, PANEL } from "@/components/ui";
 import { getNextWork, getWork, profile, work } from "@/lib/profile";
 
 export const dynamicParams = false;
@@ -25,118 +28,104 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
   if (!item) notFound();
   const next = getNextWork(slug);
 
+  const { live, document, admin, source } = item.links;
+
   return (
-    <main className="mx-auto grid w-full max-w-192 grid-cols-12 gap-3 px-3 py-3 sm:px-6 sm:py-6">
-      {/* Header */}
-      <Card className="col-span-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-        <div className="flex min-w-0 flex-col gap-2.5">
-          <BackLink />
-          <h1 className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">{item.title}</h1>
-          <p className="max-w-170 text-sm leading-normal text-muted md:text-[15px]">{item.summary}</p>
-        </div>
-        {(item.links.live || item.links.admin || item.links.source || item.links.document) && (
-          <div className="flex shrink-0 flex-wrap gap-2">
-            {item.links.live && (
-              <a
-                href={item.links.live}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-sm font-semibold text-bg hover:bg-[#b9a3fb]"
-              >
-                Live site <ArrowUpRightIcon size={15} strokeWidth={2.2} />
+    <PageShell>
+      <section className={`${PANEL} ${PAD} enter`} style={order(1)}>
+        <BackLink />
+        <h1 className="mt-5 text-[clamp(1.375rem,6vw,1.875rem)] leading-[1.2] font-medium tracking-[-0.03em] text-balance">{item.title}</h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-muted">{item.summary}</p>
+        {(live || document || admin || source) && (
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {live && (
+              <a href={live} target="_blank" rel="noreferrer" className={BUTTON_SOLID}>
+                Live site <ArrowUpRightIcon size={14} />
               </a>
             )}
-            {item.links.document && (
-              <a
-                href={item.links.document.href}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-sm font-semibold text-bg hover:bg-[#b9a3fb]"
-              >
-                <FileTextIcon size={15} strokeWidth={2.2} /> {item.links.document.label}
+            {document && (
+              <a href={document.href} target="_blank" rel="noreferrer" className={BUTTON_SOLID}>
+                {document.label} <ArrowUpRightIcon size={14} />
               </a>
             )}
-            {item.links.admin && (
-              <ButtonLink href={item.links.admin} target="_blank" rel="noreferrer">
-                Admin panel <ArrowUpRightIcon size={15} />
-              </ButtonLink>
+            {admin && (
+              <a href={admin} target="_blank" rel="noreferrer" className={BUTTON_OUTLINE}>
+                Admin panel <ArrowUpRightIcon size={14} />
+              </a>
             )}
-            {item.links.source && (
-              <ButtonLink href={item.links.source} target="_blank" rel="noreferrer">
-                Source <ArrowUpRightIcon size={15} />
-              </ButtonLink>
+            {source && (
+              <a href={source} target="_blank" rel="noreferrer" className={BUTTON_OUTLINE}>
+                Source <ArrowUpRightIcon size={14} />
+              </a>
             )}
           </div>
         )}
-      </Card>
+      </section>
 
-      {/* Images + details */}
-      <Gallery images={item.images} className="col-span-12 md:col-span-8" />
-      <Card className="col-span-12 flex flex-col gap-5 md:col-span-4">
-        {item.role && <Detail label="Role">{item.role}</Detail>}
-        {item.year && <Detail label="Year">{item.year}</Detail>}
-        <div className="flex flex-col gap-2">
-          <span className="font-mono text-xs text-subtle">STACK</span>
-          <ul className="flex flex-wrap gap-1.5">
-            {item.stack.map((tech) => (
-              <li key={tech}>
-                <Chip>{tech}</Chip>
-              </li>
-            ))}
-          </ul>
+      {item.images.length > 0 && (
+        <div className="enter" style={order(2)}>
+          <Gallery images={item.images} />
         </div>
-      </Card>
-
-      {/* Numbers */}
-      {item.stats.length > 0 && (
-        <ul className="col-span-12 grid grid-cols-2 gap-3 md:auto-cols-fr md:grid-flow-col md:grid-cols-none">
-          {item.stats.map((stat) => (
-            <li key={stat.label} className="flex flex-col gap-1 rounded-[10px] border border-line bg-surface px-5 py-4">
-              <span className="font-mono text-[22px] font-medium tracking-[-0.02em] text-accent">{stat.value}</span>
-              <span className="text-sm text-subtle">{stat.label}</span>
-            </li>
-          ))}
-        </ul>
       )}
 
-      {/* What I built */}
-      <Card className="col-span-12 flex flex-col gap-4">
-        <SectionLabel>What I built</SectionLabel>
-        <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
-          {item.points.map((point) => (
-            <li key={point.label} className="flex flex-col gap-1.5 border-t border-line-soft pt-3.5">
-              <h3 className="text-sm font-semibold">{point.label}</h3>
-              <p className="text-sm leading-relaxed text-muted">{point.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <Reveal>
+        <div className={`${PANEL} divide-y divide-line`}>
+          <dl className={`${PAD} grid grid-cols-[72px_minmax(0,1fr)] gap-y-3 text-sm sm:grid-cols-[120px_minmax(0,1fr)]`}>
+            {item.role && <Detail label="Role">{item.role}</Detail>}
+            {item.year && <Detail label="Year">{item.year}</Detail>}
+            <Detail label="Stack">{item.stack.join(", ")}</Detail>
+          </dl>
 
-      {/* Next */}
-      <NextProjectLink
-        slug={next.slug}
-        className="col-span-12 flex items-center justify-between gap-4 rounded-[10px] border border-line bg-surface px-5 py-4 transition-colors hover:border-accent/50 sm:px-6"
-      >
-        <span className="flex flex-col gap-1">
-          <span className="font-mono text-xs text-subtle">NEXT PROJECT</span>
-          <span className="text-base font-semibold">{next.name}</span>
-        </span>
-        <ArrowRightIcon size={20} className="shrink-0 text-accent" />
-      </NextProjectLink>
+          {item.stats.length > 0 && (
+            <ul className={`${PAD} grid grid-cols-2 gap-x-6 gap-y-6 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none`}>
+              {item.stats.map((stat) => (
+                <li key={stat.label}>
+                  <p className="text-xl font-medium tracking-[-0.025em]">{stat.value}</p>
+                  <p className="mt-0.5 text-[13px] leading-snug text-subtle">{stat.label}</p>
+                </li>
+              ))}
+            </ul>
+          )}
 
-      <footer className="col-span-12 flex flex-wrap justify-between gap-2 px-1 py-2.5 font-mono text-xs text-faint">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span>Built with Next.js · Hosted on Vercel</span>
-      </footer>
-    </main>
+          <Reveal>
+            <section className={PAD}>
+              <Heading>What I built</Heading>
+              <ul className="mt-6 flex flex-col gap-6">
+                {item.points.map((point) => (
+                  <li key={point.label}>
+                    <h3 className="text-[15px] font-medium tracking-tight">{point.label}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{point.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </Reveal>
+        </div>
+      </Reveal>
+
+      <Reveal>
+        <NextProjectLink
+          slug={next.slug}
+          className={`${PANEL} group flex items-center justify-between gap-4 px-5 py-5 sm:px-8`}
+        >
+          <span className="min-w-0">
+            <span className="block text-[13px] text-subtle">Next project</span>
+            <span className="mt-0.5 block text-[15px] font-medium tracking-tight">{next.name}</span>
+          </span>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line transition-colors group-hover:border-line-strong">
+            <ArrowRightIcon size={14} />
+          </span>
+        </NextProjectLink>
+      </Reveal>
+    </PageShell>
   );
 }
 
-function Detail({ label, children }: { label: string; children: React.ReactNode }) {
+function Detail({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-1">
-      <span className="font-mono text-xs text-subtle uppercase">{label}</span>
-      <span className="font-medium">{children}</span>
-    </div>
+    <>
+      <dt className="text-subtle">{label}</dt>
+      <dd>{children}</dd>
+    </>
   );
 }

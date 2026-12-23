@@ -40,7 +40,7 @@ export function ContributionGraph({ calendar }: { calendar: ContributionCalendar
 
           return (
             <div key={week[0].date} className={cx("flex min-w-0 flex-col gap-0.5 sm:gap-[3px]", mobileHidden && "hidden sm:flex")}>
-              <span className="h-3.5 overflow-visible font-mono text-[10px] leading-none whitespace-nowrap text-subtle">
+              <span className="h-3.5 overflow-visible text-[10px] leading-none whitespace-nowrap text-subtle">
                 {showMonth ? MONTHS[month] : ""}
               </span>
               {Array.from({ length: 7 }, (_, weekday) => {
@@ -60,7 +60,7 @@ export function ContributionGraph({ calendar }: { calendar: ContributionCalendar
         })}
       </div>
 
-      <p className="font-mono text-[10px] text-subtle sm:text-[11px]">
+      <p className="text-[10px] text-subtle sm:text-[11px]">
         <span className="text-fg-3">{calendar.total.toLocaleString("en-US")}</span> contributions in the last year
       </p>
     </div>

@@ -1,0 +1,63 @@
+# Minimal design plan
+
+Branch: `minimal`, from `main`. Status: **built, not committed**.
+
+Items marked **?** are open and get filled in as we decide.
+
+## Goal
+
+A very simple, minimalist and clean portfolio. The reference sets the visual style only; the content and wording are Jerson's own.
+
+## Style taken from the reference
+
+- One narrow centred column (660px) on a near-white page
+- Rounded, thin-bordered cards; sections inside a card split by hairlines
+- Plain sans throughout (the reference's serif headings are not used)
+- Black, white and grey
+- Lots of space, few words, icons only for skills
+- One solid button and one outlined button
+
+## Content
+
+What exists today: 40 projects (6 featured), 2 roles, 1 degree, 18 featured skills, 4 awards, GitHub graph.
+
+| Section | Proposal | Status |
+|---|---|---|
+| Nav | Projects, Experience, Skills, Contact, plus the theme toggle | Decided |
+| Intro | Photo, name, title, one headline, two buttons | Decided |
+| Projects | 6 featured projects as image cards, link to all 40 | Decided |
+| Experience | Prostrive BV roles and ESSU degree, one line each | Decided |
+| Skills | The 18 featured technologies as flat, thin-bordered rounded tiles with grey icons that turn brand colour on hover; name shown on hover, keyboard focus and tap | Decided |
+| Contact | Text links: email, GitHub, LinkedIn (no phone) | Decided |
+
+### Headline
+
+"Engineer. Strategist. Building software end to end."
+
+### Main buttons
+
+- Get in touch: opens an email
+- View projects: opens the project list
+
+## Design
+
+| Decision | Proposal | Status |
+|---|---|---|
+| Theme | Light by default, dark through a toggle in the nav | Decided |
+| Fonts | One sans everywhere; headings stand out by size and weight | Decided |
+| Accent colour | None; brand colours appear only on skill hover | Proposed |
+| Project display | Two-column image cards: screenshot, name, one line | Decided |
+| Motion | Hover states; sections arrive with a blur fade, staggered on page load and then on scroll; all off for reduced motion | Decided |
+
+## Pages
+
+- Home
+- All projects (`/projects`)
+- Project detail (`/work/[slug]`)
+
+## Decisions
+
+- The GitHub contribution graph is left out of this version.
+- Sans headings instead of the reference's condensed serif.
+- No About section: too much text.
+- Content blurs out progressively at the bottom edge of the screen, on every page.
