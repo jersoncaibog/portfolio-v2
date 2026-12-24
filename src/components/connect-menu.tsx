@@ -1,29 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { profile } from "@/lib/profile";
-import { ArrowUpRightIcon, ChevronRightIcon, FileTextIcon, GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from "./icons";
+import { ArrowUpRightIcon, ChevronRightIcon, FileTextIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 import { BUTTON_SOLID, cx, order } from "./ui";
 
-const { email, phone } = profile.contact;
-const { github, linkedin } = profile.links;
-const resume = profile.links.resume as string | null;
+type Props = { email: string; github: string; linkedin: string; resume: string | null };
 
-// Until links.resume is set in profile.json, Resume opens an email asking for it.
-const OPTIONS = [
-  { label: "Email", href: `mailto:${email}`, detail: email, Icon: MailIcon },
-  { label: "Phone", href: `tel:${phone.replace(/\s/g, "")}`, detail: phone, Icon: PhoneIcon },
-  { label: "GitHub", href: github, detail: null, Icon: GitHubIcon },
-  { label: "LinkedIn", href: linkedin, detail: null, Icon: LinkedInIcon },
-  {
-    label: "Resume",
-    href: resume ?? `mailto:${email}?subject=${encodeURIComponent("Resume request")}`,
-    detail: resume ? null : "On request",
-    Icon: FileTextIcon,
-  },
-];
-
-export function ConnectMenu() {
+// Takes its links as props: importing profile.json here would send all of it to the browser.
+export function ConnectMenu({ email, github, linkedin, resume }: Props) {
+  const options = [
+    { label: "Email", href: `mailto:${email}`, detail: email, Icon: MailIcon },
+    { label: "GitHub", href: github, detail: null, Icon: GitHubIcon },
+    { label: "LinkedIn", href: linkedin, detail: null, Icon: LinkedInIcon },
+    // Until links.resume is set in profile.json, Resume opens an email asking for it.
+    {
+      label: "Resume",
+      href: resume ?? `mailto:${email}?subject=${encodeURIComponent("Resume request")}`,
+      detail: resume ? null : "On request",
+      Icon: FileTextIcon,
+    },
+  ];
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -75,7 +71,7 @@ export function ConnectMenu() {
           !open && "pointer-events-none opacity-0 motion-safe:-translate-y-1 motion-safe:scale-[0.98]",
         )}
       >
-        {OPTIONS.map(({ label, href, detail, Icon }, i) => (
+        {options.map(({ label, href, detail, Icon }, i) => (
           <li key={label} className={cx(open && "menu-row")} style={order(i)}>
             <a
               href={href}

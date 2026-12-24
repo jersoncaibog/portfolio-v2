@@ -36,7 +36,7 @@ export default function Home() {
         </p>
 
         <div className="mt-7 flex">
-          <ConnectMenu />
+          <ConnectMenu email={contact.email} github={links.github} linkedin={links.linkedin} resume={links.resume} />
         </div>
       </section>
 
