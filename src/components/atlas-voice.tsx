@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { buildFace, createMotion, type Mood } from "@/lib/atlas-face";
 import { type Phase, VoiceSession, type VoiceState } from "@/lib/voice-session";
 import { CloseIcon } from "./icons";
@@ -113,6 +114,7 @@ export function AtlasVoice({ email }: { email: string }) {
   }, [open]);
 
   const start = () => {
+    track("atlas_opened");
     session.current ??= new VoiceSession(email, setVoice);
     session.current.unlock();
     pendingStart.current = true;

@@ -6,6 +6,7 @@ import { BackLink, NextProjectLink } from "@/components/case-nav";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { PageShell } from "@/components/page-shell";
 import { Reveal } from "@/components/reveal";
+import { TrackedLink } from "@/components/tracked-link";
 import { BUTTON_OUTLINE, BUTTON_SOLID, Heading, order, PAD, PANEL } from "@/components/ui";
 import { getNextWork, getWork, profile, work } from "@/lib/profile";
 
@@ -39,24 +40,24 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         {(live || document || admin || source) && (
           <div className="mt-6 flex flex-wrap gap-2.5">
             {live && (
-              <a href={live} target="_blank" rel="noreferrer" className={BUTTON_SOLID}>
+              <TrackedLink event="project_link_clicked" details={{ project: item.slug, link: "Live site" }} href={live} target="_blank" rel="noreferrer" className={BUTTON_SOLID}>
                 Live site <ArrowUpRightIcon size={14} />
-              </a>
+              </TrackedLink>
             )}
             {document && (
-              <a href={document.href} target="_blank" rel="noreferrer" className={BUTTON_SOLID}>
+              <TrackedLink event="project_link_clicked" details={{ project: item.slug, link: document.label }} href={document.href} target="_blank" rel="noreferrer" className={BUTTON_SOLID}>
                 {document.label} <ArrowUpRightIcon size={14} />
-              </a>
+              </TrackedLink>
             )}
             {admin && (
-              <a href={admin} target="_blank" rel="noreferrer" className={BUTTON_OUTLINE}>
+              <TrackedLink event="project_link_clicked" details={{ project: item.slug, link: "Admin panel" }} href={admin} target="_blank" rel="noreferrer" className={BUTTON_OUTLINE}>
                 Admin panel <ArrowUpRightIcon size={14} />
-              </a>
+              </TrackedLink>
             )}
             {source && (
-              <a href={source} target="_blank" rel="noreferrer" className={BUTTON_OUTLINE}>
+              <TrackedLink event="project_link_clicked" details={{ project: item.slug, link: "Source" }} href={source} target="_blank" rel="noreferrer" className={BUTTON_OUTLINE}>
                 Source <ArrowUpRightIcon size={14} />
-              </a>
+              </TrackedLink>
             )}
           </div>
         )}

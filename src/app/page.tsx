@@ -6,6 +6,7 @@ import { ArrowRightIcon } from "@/components/icons";
 import { PageShell } from "@/components/page-shell";
 import { Reveal } from "@/components/reveal";
 import { TechIcon, techColor } from "@/components/tech-icon";
+import { TrackedLink } from "@/components/tracked-link";
 import { cx, Heading, ImagePlaceholder, order, PAD, PANEL } from "@/components/ui";
 import { featuredWork, formatRange, profile, timeline } from "@/lib/profile";
 
@@ -131,15 +132,15 @@ export default function Home() {
           </Reveal>
 
           <footer id="contact" className="flex scroll-mt-4 justify-center gap-8 px-5 py-7 text-sm text-muted">
-            <a href={`mailto:${contact.email}`} className="transition-colors hover:text-fg">
+            <TrackedLink event="contact_clicked" details={{ method: "Email", place: "footer" }} href={`mailto:${contact.email}`} className="transition-colors hover:text-fg">
               Email
-            </a>
-            <a href={links.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-fg">
+            </TrackedLink>
+            <TrackedLink event="contact_clicked" details={{ method: "GitHub", place: "footer" }} href={links.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-fg">
               GitHub
-            </a>
-            <a href={links.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-fg">
+            </TrackedLink>
+            <TrackedLink event="contact_clicked" details={{ method: "LinkedIn", place: "footer" }} href={links.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-fg">
               LinkedIn
-            </a>
+            </TrackedLink>
           </footer>
         </div>
       </Reveal>

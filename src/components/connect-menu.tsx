@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { ArrowUpRightIcon, ChevronRightIcon, FileTextIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 import { BUTTON_SOLID, cx, order } from "./ui";
 
@@ -56,7 +57,10 @@ export function ConnectMenu({ email, github, linkedin, resume }: Props) {
         type="button"
         aria-expanded={open}
         aria-controls="connect-options"
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          if (!open) track("connect_opened");
+          setOpen(!open);
+        }}
         className={cx(BUTTON_SOLID, "cursor-pointer")}
       >
         Connect
@@ -76,7 +80,10 @@ export function ConnectMenu({ email, github, linkedin, resume }: Props) {
             <a
               href={href}
               {...(detail ? {} : { target: "_blank", rel: "noreferrer" })}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                track("contact_clicked", { method: label, place: "connect" });
+                setOpen(false);
+              }}
               className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-surface-2"
             >
               <Icon size={16} className="shrink-0 text-muted" />
