@@ -30,18 +30,32 @@ export class Speaker {
   private stopping = new AbortController();
   // Kept here because Chrome can drop an utterance, and its end event, that nothing refers to.
   private utterance: SpeechSynthesisUtterance | null = null;
+  private warmed = false;
 
   /** Has to run inside a click: browsers let a page make sound only after one. */
   unlock() {
+    this.output().resume().catch(() => {});
+    if (this.warmed) return;
+    this.warmed = true;
+    // Loads the voice on the server, so it is ready by the first answer.
+    fetch("/api/voice").catch(() => {});
+  }
+
+  /** Whether the browser lets this page make sound yet. Most say no until the first click or key press. */
+  async allowed() {
+    const context = this.output();
+    await Promise.race([context.resume().catch(() => {}), sleep(300)]);
+    return context.state === "running";
+  }
+
+  private output() {
     if (!this.context) {
       this.context = new AudioContext({ sampleRate: RATE });
       this.meter = this.context.createAnalyser();
       this.meter.fftSize = this.samples.length;
       this.meter.connect(this.context.destination);
-      // Loads the voice on the server, so it is ready by the first answer.
-      fetch("/api/voice").catch(() => {});
     }
-    this.context.resume().catch(() => {});
+    return this.context;
   }
 
   /** How loud it is right now, 0 to 1. */
@@ -56,16 +70,22 @@ export class Speaker {
   prepare(text: string): Clip {
     const line = Object.entries(VOICE_LINES).find(([, words]) => words === text)?.[0];
     const { signal } = this.stopping;
+    const tts = () =>
+      fetch("/api/voice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+        signal,
+      });
+    let recorded = false;
     const request = line
-      ? fetch(`/voice/${line}.mp3`, { signal })
-      : fetch("/api/voice", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text }),
-          signal,
-        });
+      ? fetch(`/voice/${line}.mp3`, { signal }).then((r) => {
+          if (r.ok) { recorded = true; return r; }
+          return tts();
+        })
+      : tts();
     const response = request.then((r) => (r.ok && r.body ? r : null)).catch(() => null);
-    return { text, response, recorded: !!line };
+    return { text, response, get recorded() { return recorded; } };
   }
 
   /** Plays a clip and resolves when it is over or stopped. */
@@ -81,7 +101,7 @@ export class Speaker {
     };
     try {
       if (!response?.body || !context) throw new Error("No voice from the server");
-      // Listening can pause the sound on phones.
+      // Phones can pause the sound in between.
       if (context.state !== "running") await Promise.race([context.resume(), sleep(500)]);
       let until = 0;
       const add = (buffer: AudioBuffer) => {
