@@ -124,12 +124,18 @@ export function AtlasVoice({ email }: { email: string }) {
   useEffect(() => {
     const leaving = new AbortController();
     const written = hasMet() ? "" : writeWelcome(leaving.signal);
-    const show = async () => {
+    // Its sound is made while the page is still fading in.
+    const prepared = (async () => {
       const text = await written;
-      if (leaving.signal.aborted || used.current) return;
-      setMet();
+      if (leaving.signal.aborted || used.current) return "";
       session.current ??= new VoiceSession(email, setVoice);
       if (text) session.current.prepareWelcome(text);
+      return text;
+    })();
+    const show = async () => {
+      const text = await prepared;
+      if (leaving.signal.aborted || used.current) return;
+      setMet();
       setLine(text);
       setFaceReady(false);
       setShown(true);
@@ -199,6 +205,7 @@ export function AtlasVoice({ email }: { email: string }) {
     used.current = true;
     setWelcome(false);
     setOpen(true);
+    (session.current ??= new VoiceSession(email, setVoice)).warm();
     if (!shown) {
       setFaceReady(false);
       setShown(true);

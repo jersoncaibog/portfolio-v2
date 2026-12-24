@@ -35,9 +35,13 @@ export class Speaker {
   /** Has to run inside a click: browsers let a page make sound only after one. */
   unlock() {
     this.output().resume().catch(() => {});
+    this.warm();
+  }
+
+  /** Loads the voice on the server, so it is ready by the first answer. */
+  warm() {
     if (this.warmed) return;
     this.warmed = true;
-    // Loads the voice on the server, so it is ready by the first answer.
     fetch("/api/voice").catch(() => {});
   }
 

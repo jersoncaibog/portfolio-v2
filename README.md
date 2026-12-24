@@ -61,7 +61,7 @@ When the cap is reached, or without a key, ATLAS points visitors to email. Each 
 
 On a visitor's first page load, ATLAS pops up with a spoken welcome that Claude Sonnet 5.6 writes on the spot ([`src/app/api/welcome/route.ts`](src/app/api/welcome/route.ts)), then shrinks into its button. After that it only shows itself for 5 seconds, without speaking. Clicking it keeps it open. The welcome uses the same key and monthly cap as the answers. Browsers that block sound until the first click get it as text first, and it is spoken on that click.
 
-What ATLAS says without Claude, such as when it is busy, is in [`src/lib/voice-lines.ts`](src/lib/voice-lines.ts).
+What ATLAS says without Claude, such as when it is busy, is in [`src/lib/voice-lines.ts`](src/lib/voice-lines.ts), and so is the first sentence of the welcome. These lines are recorded in `public/voice/`, so they play at once. After changing one, run `node --experimental-strip-types scripts/record-lines.mjs` with the dev server on.
 
 ## Development
 

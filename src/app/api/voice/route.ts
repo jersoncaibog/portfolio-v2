@@ -26,6 +26,14 @@ function loadVoice() {
   return loading;
 }
 
+// The model leaves silence around every piece, which is heard as a pause between them.
+function withoutSilence(samples: Float32Array) {
+  const loud = (v: number) => Math.abs(v) > 0.01;
+  const from = samples.findIndex(loud);
+  if (from < 0) return samples;
+  return samples.subarray(Math.max(0, from - 1200), samples.findLastIndex(loud) + 3600); // 50 and 150 ms
+}
+
 // The model says one thing at a time.
 let queue: Promise<unknown> = Promise.resolve();
 
@@ -66,7 +74,7 @@ export async function POST(request: Request) {
           if (signal.aborted) return;
           const result = await tts.generate(spoken, { voice: "af_heart", speed: 1 });
           if (signal.aborted) return;
-          const samples = result.audio;
+          const samples = withoutSilence(result.audio);
           // Stream in ~80 ms chunks (24 kHz * 0.08 s = 1920 samples)
           const frameSize = 1920;
           for (let i = 0; i < samples.length; i += frameSize) {

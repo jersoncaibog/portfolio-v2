@@ -1,6 +1,6 @@
 import { CHAT_LIMITS } from "./chat-limits";
 import { type Clip, Speaker } from "./speaker";
-import { PLAIN_WELCOME, VOICE_LINES } from "./voice-lines";
+import { HELLO, PLAIN_WELCOME, VOICE_LINES } from "./voice-lines";
 
 // One conversation with ATLAS: a typed question goes to /api/chat and the answer is said out loud, with
 // each sentence on the screen while it is spoken. Speaking is in speaker.ts.
@@ -24,6 +24,23 @@ export async function writeWelcome(signal: AbortSignal) {
   }
 }
 
+// The voice needs longer to make a sentence than to say it, but makes several at the same time. So a
+// text is cut at the end of each sentence, and at commas once there are a few words to say.
+const FEWEST = 4; // words
+
+function cut(text: string) {
+  const pieces: string[] = [];
+  let piece = "";
+  for (const part of text.split(/(?<=[.!?,])\s+/)) {
+    piece = piece ? `${piece} ${part}` : part;
+    if (/[.!?]$/.test(part) || (part.endsWith(",") && piece.split(" ").length >= FEWEST)) {
+      pieces.push(piece);
+      piece = "";
+    }
+  }
+  return { pieces, rest: piece };
+}
+
 export class VoiceSession {
   private state: VoiceState = { phase: "idle", caption: "" };
   private messages: Message[] = [];
@@ -38,9 +55,15 @@ export class VoiceSession {
     private onChange: (state: VoiceState) => void,
   ) {}
 
-  /** Gets the sound of the welcome ready, sentence by sentence so the first one is there soon. */
+  /** Loads the voice on the server, so it is ready for the first answer. */
+  warm() {
+    this.speaker.warm();
+  }
+
+  /** Gets the sound of the welcome ready. */
   prepareWelcome(text: string) {
-    this.greeting = text.split(/(?<=[.!?])\s+/).map((sentence) => this.speaker.prepare(sentence));
+    const { pieces, rest } = cut(text.replace(HELLO, "").trim());
+    this.greeting = [...(text.startsWith(HELLO) ? [HELLO] : []), ...pieces, rest].filter(Boolean).map((piece) => this.speaker.prepare(piece));
   }
 
   /** Says the welcome. False when the browser doesn't allow sound yet. */
@@ -106,14 +129,14 @@ export class VoiceSession {
       }
       if (!response.ok || !response.body) throw new Error(`Chat replied ${response.status}`);
 
-      // Each sentence is spoken as soon as it is complete, while the rest is still being written.
+      // Each piece is spoken as soon as it is complete, while the rest is still being written.
       const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
       let answer = "";
       let rest = "";
       const queue = (sentence: string) => {
         const text = sentence.trim().slice(0, CHAT_LIMITS.sentence);
         if (!text) return;
-        // Asked for right away, so it is ready when the sentence before it ends.
+        // Asked for right away, so it is ready when the piece before it ends.
         const clip = this.speaker.prepare(text);
         speaking = speaking.then(() => this.play(clip, turn));
       };
@@ -124,12 +147,15 @@ export class VoiceSession {
         answer += value;
         rest += value;
         this.messages = [...history, { role: "assistant", content: answer }];
-        const parts = rest.split(/(?<=[.!?])\s+/);
-        rest = parts.pop()!;
-        parts.forEach(queue);
+        // Up to the last space: the word after it may still be coming in.
+        const end = rest.lastIndexOf(" ") + 1;
+        const ready = cut(rest.slice(0, end).trimEnd());
+        rest = ready.rest ? `${ready.rest} ${rest.slice(end)}` : rest.slice(end);
+        ready.pieces.forEach(queue);
       }
       if (!answer.trim()) throw new Error("Empty answer");
-      queue(rest);
+      const last = cut(rest);
+      [...last.pieces, last.rest].forEach(queue);
       await speaking;
       if (turn === this.turn) this.sleep();
     } catch {
