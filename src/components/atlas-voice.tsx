@@ -1,23 +1,40 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import { CHAT_LIMITS } from "@/lib/chat-limits";
 import { track } from "@/lib/analytics";
 import { buildFace, createMotion, type Mood } from "@/lib/atlas-face";
-import { type Phase, VoiceSession, type VoiceState } from "@/lib/voice-session";
-import { CloseIcon } from "./icons";
+import { type Phase, VoiceSession, type VoiceState, writeWelcome } from "@/lib/voice-session";
+import { ArrowUpIcon, CloseIcon } from "./icons";
 import { cx } from "./ui";
 
 const FACE = 208; // px
 
-const MOODS: Record<Phase, Mood> = { listening: "listen", thinking: "think", speaking: "speak", paused: "pause" };
-const LABELS: Record<Phase, string> = { listening: "Listening", thinking: "Thinking", speaking: "Speaking", paused: "Tap to talk" };
-const TAPS: Record<Phase, string> = {
-  listening: "Send what I said",
-  thinking: "Stop and listen",
-  speaking: "Stop and listen",
-  paused: "Talk to ATLAS",
-};
+const MOODS: Record<Phase, Mood> = { idle: "listen", thinking: "think", speaking: "speak" };
+const LABELS: Record<Phase, string> = { idle: "\u00a0", thinking: "Thinking", speaking: "Speaking" };
+
+// Shown on every page load, so nobody misses the button, but it only speaks on a visitor's first one.
+// It shrinks into the button this long after speaking, or after showing itself without a word.
+const AFTER_SPEAKING = 2000; // ms
+const QUIET_TIME = 5000; // ms
+const readingTime = (line: string) => Math.max(QUIET_TIME, line.length * 60); // when it can't be said aloud
+
+const MET = "atlas-met"; // in the visitor's own browser
+
+function hasMet() {
+  try {
+    return localStorage.getItem(MET) !== null;
+  } catch {
+    return false;
+  }
+}
+
+function setMet() {
+  try {
+    localStorage.setItem(MET, "1");
+  } catch {}
+}
 
 function Face({ phase, level, onReady }: { phase: Phase; level: () => number; onReady?: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -86,83 +103,131 @@ function Face({ phase, level, onReady }: { phase: Phase; level: () => number; on
 // In the layout, so a conversation survives moving between pages. A reload clears it.
 export function AtlasVoice({ email }: { email: string }) {
   const [open, setOpen] = useState(false);
+  const [welcome, setWelcome] = useState(false);
+  const [line, setLine] = useState(""); // what the welcome says, empty after the first load
+  const visible = open || welcome;
+  const [asked, setAsked] = useState(false); // until then an open panel invites a question
+  const [muted, setMuted] = useState(false); // the browser blocks sound, so the welcome is there to read
+  const [question, setQuestion] = useState("");
   const [shown, setShown] = useState(false); // stays true until the closing animation is over
-  const [voice, setVoice] = useState<VoiceState>({ phase: "paused", caption: "", notice: false });
+  const [voice, setVoice] = useState<VoiceState>({ phase: "idle", caption: "" });
   const [tooltip, setTooltip] = useState(false);
   const session = useRef<VoiceSession | null>(null);
   const opener = useRef<HTMLButtonElement>(null);
-  const face = useRef<HTMLButtonElement>(null);
+  const input = useRef<HTMLInputElement>(null);
   const [level] = useState(() => () => session.current?.level() ?? 0);
   const [faceReady, setFaceReady] = useState(false);
-  const pendingStart = useRef(false);
+  const used = useRef(false); // opened by the visitor, so no welcome any more
 
   useEffect(() => () => session.current?.sleep(), []);
 
-  // Show "Talk to Atlas" tooltip 3 seconds after page load, hide after 4 more seconds or on open.
   useEffect(() => {
-    const show = setTimeout(() => setTooltip(true), 3000);
-    const hide = setTimeout(() => setTooltip(false), 7000);
-    return () => { clearTimeout(show); clearTimeout(hide); };
-  }, []);
+    const leaving = new AbortController();
+    const written = hasMet() ? "" : writeWelcome(leaving.signal);
+    const show = async () => {
+      const text = await written;
+      if (leaving.signal.aborted || used.current) return;
+      setMet();
+      session.current ??= new VoiceSession(email, setVoice);
+      if (text) session.current.prepareWelcome(text);
+      setLine(text);
+      setFaceReady(false);
+      setShown(true);
+      setWelcome(true);
+    };
+    // After the page's own fade-in, and only once the 3D face is loaded.
+    const timer = setTimeout(() => import("@/lib/atlas-face-scene").then(show, show), 1500);
+    return () => { leaving.abort(); clearTimeout(timer); };
+  }, [email]);
+
+  // It says the welcome if there is one, at once or on the first click or key press, and then shrinks into the button,
+  // with the label next to it for a moment.
+  useEffect(() => {
+    if (!welcome || !faceReady) return;
+    const voice = (session.current ??= new VoiceSession(email, setVoice));
+    let timer = 0;
+    let gone = false;
+    let busy = false;
+    const minimizeIn = (ms: number) => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        setWelcome(false);
+        setTooltip(true);
+        setTimeout(() => setTooltip(false), 4000);
+      }, ms);
+    };
+    const speak = async () => {
+      if (busy || used.current) return;
+      busy = true;
+      const spoken = await voice.welcome(() => clearTimeout(timer));
+      busy = false;
+      if (gone) return;
+      setMuted(!spoken);
+      if (!spoken) return;
+      stopWaiting();
+      minimizeIn(AFTER_SPEAKING);
+    };
+    const stopWaiting = () => {
+      document.removeEventListener("click", speak);
+      document.removeEventListener("keydown", speak);
+    };
+    if (line) {
+      document.addEventListener("click", speak);
+      document.addEventListener("keydown", speak);
+      speak();
+    }
+    minimizeIn(readingTime(line));
+    return () => {
+      gone = true;
+      clearTimeout(timer);
+      stopWaiting();
+    };
+  }, [welcome, faceReady, email, line]);
   useEffect(() => { if (open) setTooltip(false); }, [open]);
 
   // The 3D drawing stops once the closing animation (300 ms) is over.
   useEffect(() => {
-    if (open) return;
+    if (visible) return;
     const timer = setTimeout(() => setShown(false), 300);
     return () => clearTimeout(timer);
-  }, [open]);
+  }, [visible]);
 
-  const start = () => {
+  // Also when the visitor clicks the panel or its message box while it shows itself: then it stays open.
+  const openPanel = () => {
+    if (open) return;
     track("atlas_opened");
-    session.current ??= new VoiceSession(email, setVoice);
-    session.current.unlock();
-    pendingStart.current = true;
-    setFaceReady(false);
-    setShown(true);
+    used.current = true;
+    setWelcome(false);
     setOpen(true);
+    if (!shown) {
+      setFaceReady(false);
+      setShown(true);
+    }
   };
 
-  // Start speaking only after the 3D face has drawn its first frame.
-  useEffect(() => {
-    if (faceReady && pendingStart.current) {
-      pendingStart.current = false;
-      session.current?.start();
-    }
-  }, [faceReady]);
+  const ask = (e: FormEvent) => {
+    e.preventDefault();
+    const text = question.trim();
+    if (!text) return;
+    openPanel();
+    setMuted(false);
+    setAsked(true);
+    setQuestion("");
+    session.current ??= new VoiceSession(email, setVoice);
+    session.current.ask(text);
+  };
 
+  // A conversation stays open while the visitor scrolls and clicks around: only the close button ends it.
   useEffect(() => {
     if (!open) return;
     const back = opener.current;
-    face.current?.focus({ preventScroll: true });
-    let holding = false;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setOpen(false); return; }
-      // Hold spacebar or Enter to talk (push-to-talk).
-      if ((e.key === " " || e.key === "Enter") && !e.repeat && !holding) {
-        e.preventDefault();
-        holding = true;
-        session.current?.tap();
-      }
-    };
-    const onKeyUp = (e: KeyboardEvent) => {
-      if ((e.key === " " || e.key === "Enter") && holding) {
-        e.preventDefault();
-        holding = false;
-        // Send what was heard by stopping recognition.
-        session.current?.tap();
-      }
-    };
-    // Never listens in a tab nobody is looking at.
+    // Not on phones, where the keyboard would cover the panel right away.
+    if (window.matchMedia("(pointer: fine)").matches) input.current?.focus({ preventScroll: true });
     const onHide = () => {
       if (document.hidden) session.current?.sleep();
     };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("keyup", onKeyUp);
     document.addEventListener("visibilitychange", onHide);
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("keyup", onKeyUp);
       document.removeEventListener("visibilitychange", onHide);
       session.current?.sleep();
       back?.focus({ preventScroll: true });
@@ -176,57 +241,75 @@ export function AtlasVoice({ email }: { email: string }) {
         id="atlas-voice"
         role="dialog"
         aria-label="Talk to ATLAS about Jerson"
-        inert={!open}
+        inert={!visible}
+        onClick={(e) => {
+          if (!(e.target as Element).closest("button")) openPanel();
+        }}
         className={cx(
           "absolute right-0 bottom-0 flex w-72 origin-bottom-right flex-col items-center rounded-3xl border border-line bg-surface px-5 pt-5 pb-4 text-center shadow-xl shadow-black/10 transition dark:shadow-black/40 duration-300 ease-out",
-          !open && "pointer-events-none opacity-0 motion-safe:scale-50",
+          !visible && "pointer-events-none opacity-0 motion-safe:scale-50",
         )}
       >
         <button
           type="button"
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            used.current = true;
+            session.current?.sleep();
+            setWelcome(false);
+            setMuted(false);
+            setOpen(false);
+          }}
           aria-label="Close ATLAS"
           className="absolute top-3 right-3 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-fg"
         >
           <CloseIcon size={18} />
         </button>
 
-        <button
-          ref={face}
-          type="button"
-          onClick={() => session.current?.tap()}
-          aria-label={TAPS[voice.phase]}
-          title={TAPS[voice.phase]}
-          style={{ width: FACE, height: FACE }}
-          className="flex cursor-pointer rounded-full focus-visible:outline-line-strong"
-        >
+        <div style={{ width: FACE, height: FACE }} className="flex">
           {shown && <Face phase={voice.phase} level={level} onReady={() => setFaceReady(true)} />}
-        </button>
+        </div>
 
         <p key={voice.phase} className="menu-row mt-2 text-xs text-subtle">
-          {/* A notice says itself what to do. */}
-          {voice.notice ? "\u00a0" : LABELS[voice.phase]}
+          {LABELS[voice.phase]}
         </p>
-        {/* What is being said, for a noisy room or a muted phone. Two lines are kept free for it. */}
+        {/* Captions: only what is being said right now. Two lines are kept free for it. */}
         <p
-          role={voice.notice ? "status" : undefined}
-          className={cx("mt-1.5 min-h-10 text-sm leading-5 wrap-anywhere", voice.phase !== "speaking" && "text-muted")}
+          role="status"
+          className="mt-1.5 max-h-40 min-h-10 overflow-y-auto text-sm leading-5 wrap-anywhere"
         >
-          {voice.caption}
+          {voice.caption || (muted ? line : !asked && (open || !line) && "What would you like to know?")}
         </p>
-        <p className="mt-3 text-xs text-subtle">
-          AI, can make mistakes.{" "}
-          <a href={`mailto:${email}`} className="text-muted underline decoration-line-strong underline-offset-3 transition-colors hover:decoration-fg">
-            Email Jerson
-          </a>
-        </p>
+
+        <form onSubmit={ask} className="mt-4 flex w-full items-center gap-1 rounded-full border border-line bg-bg py-1 pr-1 pl-4 transition-colors focus-within:border-fg/50">
+          {/* 16px on phones, or iOS zooms in on it. */}
+          <input
+            ref={input}
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+            onFocus={openPanel}
+            maxLength={CHAT_LIMITS.question}
+            placeholder="Ask about Jerson"
+            aria-label="Your message to ATLAS"
+            autoComplete="off"
+            enterKeyHint="send"
+            className="min-w-0 flex-1 bg-transparent text-base outline-none! placeholder:text-subtle sm:text-sm"
+          />
+          <button
+            type="submit"
+            disabled={!question.trim()}
+            aria-label="Send"
+            className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-fg text-bg transition-opacity disabled:cursor-default disabled:opacity-30"
+          >
+            <ArrowUpIcon size={16} />
+          </button>
+        </form>
       </section>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
         <div
           className={cx(
-            "rounded-xl bg-surface border border-line px-3 py-1.5 text-sm text-fg shadow-lg whitespace-nowrap transition-all duration-300 ease-out",
-            tooltip && !open ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4 pointer-events-none",
+            "rounded-xl bg-surface border border-line px-3 py-1.5 text-sm font-medium text-fg shadow-lg whitespace-nowrap transition-all duration-300 ease-out",
+            tooltip && !visible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4 pointer-events-none",
           )}
         >
           Talk to Atlas
@@ -234,13 +317,13 @@ export function AtlasVoice({ email }: { email: string }) {
         <button
           ref={opener}
           type="button"
-          onClick={start}
+          onClick={openPanel}
           aria-expanded={open}
           aria-controls="atlas-voice"
           aria-label="Talk to ATLAS about Jerson"
           className={cx(
             "flex size-13 cursor-pointer items-center justify-center rounded-2xl border border-line bg-surface shadow-lg shadow-black/15 transition duration-200 ease-out motion-safe:hover:-translate-y-0.5 dark:shadow-black/50",
-            open && "pointer-events-none opacity-0",
+            visible && "pointer-events-none opacity-0",
           )}
         >
           {/* The mark is drawn for dark backgrounds, so on the white button its colours are flipped. */}

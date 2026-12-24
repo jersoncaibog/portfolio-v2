@@ -49,7 +49,7 @@ Put project images in `public/work/<slug>/` as WebP (at most 1920px wide) and li
 
 ## ATLAS
 
-The icon at the bottom right opens ATLAS: a 3D character visitors talk to about Jerson, by voice only. Hearing uses the browser's own speech recognition, in English ([`src/lib/voice-session.ts`](src/lib/voice-session.ts)); browsers without it (Firefox) get a note and an email link. Speaking uses the real ATLAS's voice: [Phonon 31m](https://huggingface.co/gradium/phonon-31m-en) with the voice "Spencer" (Apache 2.0), run on the server in [`src/app/api/voice/route.ts`](src/app/api/voice/route.ts). [`scripts/get-voice.mjs`](scripts/get-voice.mjs) fetches its files (65 MB, not in git) before each build and dev start. If the voice is unavailable, the browser's own voice is used. The answers come from Claude Haiku 5.5 through [`src/app/api/chat/route.ts`](src/app/api/chat/route.ts), which knows only what is in `profile.json` (without the phone number and references). The instructions are in [`src/lib/atlas-prompt.ts`](src/lib/atlas-prompt.ts). It has no tools and no link to the real ATLAS.
+The icon at the bottom right opens ATLAS: a 3D character visitors can ask about Jerson. They type a question and ATLAS says the answer out loud, with captions while it speaks ([`src/lib/voice-session.ts`](src/lib/voice-session.ts)). Speaking uses [Kokoro 82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) with the voice "Heart" (Apache 2.0), run on the server in [`src/app/api/voice/route.ts`](src/app/api/voice/route.ts). [`scripts/get-voice.mjs`](scripts/get-voice.mjs) fetches its files (92 MB, not in git) before each build and dev start. If the voice is unavailable, the browser's own voice is used. The answers come from Claude Haiku 5.5 through [`src/app/api/chat/route.ts`](src/app/api/chat/route.ts), which knows only what is in `profile.json` (without the phone number and references). The instructions are in [`src/lib/atlas-prompt.ts`](src/lib/atlas-prompt.ts). It has no tools and no link to the real ATLAS.
 
 It needs an `ANTHROPIC_API_KEY`. The monthly cap is set on that key's workspace, not in the code:
 
@@ -57,7 +57,9 @@ It needs an `ANTHROPIC_API_KEY`. The monthly cap is set on that key's workspace,
 2. Under Spend limits, set that workspace's monthly spend limit to $10.
 3. Create an API key in that workspace. Add it to `.env.local` and to the Vercel project's environment variables.
 
-When the cap is reached, or without a key, ATLAS points visitors to email. Each visitor can ask 15 questions per 10 minutes.
+When the cap is reached, or without a key, ATLAS points visitors to email. Each visitor can ask 30 questions per 10 minutes.
+
+On a visitor's first page load, ATLAS pops up with a spoken welcome that Claude Sonnet 5.6 writes on the spot ([`src/app/api/welcome/route.ts`](src/app/api/welcome/route.ts)), then shrinks into its button. After that it only shows itself for 5 seconds, without speaking. Clicking it keeps it open. The welcome uses the same key and monthly cap as the answers. Browsers that block sound until the first click get it as text first, and it is spoken on that click.
 
 The fixed lines in [`src/lib/voice-lines.ts`](src/lib/voice-lines.ts) are recorded in `public/voice/`. After changing one, record it again with Phonon's Python package (`ptts`), voice Spencer, as `public/voice/<name>.mp3`.
 
@@ -70,6 +72,6 @@ npm run lint
 npm run build   # production build; every page is prerendered
 ```
 
-The homepage's GitHub section reads the public contribution calendar from the GitHub profile and refreshes it daily. It needs no token. Private work is counted only while "Include private contributions on my profile" is on in GitHub. If GitHub can't be read, the section is left out.
+The homepage's GitHub section reads the public contribution calendar from the GitHub profile and refreshes it daily. It needs no token. Private work is counted only while "Include private contributions on my profile" is on in GitHub. If GitHub can't be read, the section is left out. The number of repositories is not public, so it is set by hand in `profile.json` (`githubRepositories`).
 
 This project uses Next.js 16, which has breaking changes from earlier versions. See [`AGENTS.md`](AGENTS.md) and the bundled docs in `node_modules/next/dist/docs/` before changing framework code.

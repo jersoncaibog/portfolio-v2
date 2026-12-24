@@ -1,150 +1,89 @@
 import { CHAT_LIMITS } from "./chat-limits";
 import { type Clip, Speaker } from "./speaker";
-import { VOICE_LINES } from "./voice-lines";
+import { PLAIN_WELCOME, VOICE_LINES } from "./voice-lines";
 
-// One spoken conversation with ATLAS: listen, ask /api/chat, say the answer, listen again. Hearing is
-// the browser's own, so only the text reaches our server; speaking is in speaker.ts.
+// One conversation with ATLAS: a typed question goes to /api/chat and the answer is said out loud, with
+// each sentence on the screen while it is spoken. Speaking is in speaker.ts.
 
-export type Phase = "listening" | "thinking" | "speaking" | "paused";
-export type VoiceState = { phase: Phase; caption: string; notice: boolean };
+export type Phase = "idle" | "thinking" | "speaking";
+export type VoiceState = { phase: Phase; caption: string };
 
 type Message = { role: "user" | "assistant"; content: string };
 
-// Not in TypeScript's own browser types yet; only what is used here.
-type Recognition = {
-  lang: string;
-  interimResults: boolean;
-  start(): void;
-  stop(): void;
-  abort(): void;
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: ((e: { error: string }) => void) | null;
-  onend: (() => void) | null;
-};
-type RecognitionClass = new () => Recognition;
-
-function recognitionClass(): RecognitionClass | undefined {
-  const w = window as { SpeechRecognition?: RecognitionClass; webkitSpeechRecognition?: RecognitionClass };
-  return w.SpeechRecognition ?? w.webkitSpeechRecognition;
+/** A new welcome from Claude, or the plain one when that fails. */
+export async function writeWelcome(signal: AbortSignal) {
+  try {
+    const response = await fetch("/api/welcome", {
+      method: "POST",
+      signal: AbortSignal.any([signal, AbortSignal.timeout(6000)]),
+    });
+    if (!response.ok) throw new Error(`Welcome replied ${response.status}`);
+    return ((await response.json()) as { text: string }).text;
+  } catch {
+    return PLAIN_WELCOME;
+  }
 }
 
 export class VoiceSession {
-  private state: VoiceState = { phase: "paused", caption: "", notice: false };
+  private state: VoiceState = { phase: "idle", caption: "" };
   private messages: Message[] = [];
-  private recognition: Recognition | null = null;
   private request: AbortController | null = null;
   private speaker = new Speaker();
+  private greeting: Clip[] = [];
   // Goes up whenever something new starts, so late events from what was stopped are ignored.
   private turn = 0;
-  private quiet = 0;
-  private beat = 0;
 
   constructor(
     private email: string,
     private onChange: (state: VoiceState) => void,
   ) {}
 
-  /** Unlock audio output — must be called during a user gesture (click/tap). */
-  unlock() {
-    this.speaker.unlock();
+  /** Gets the sound of the welcome ready, sentence by sentence so the first one is there soon. */
+  prepareWelcome(text: string) {
+    this.greeting = text.split(/(?<=[.!?])\s+/).map((sentence) => this.speaker.prepare(sentence));
   }
 
-  /** Has to run inside a click or after unlock(): browsers let a page make sound only after one. */
-  async start() {
-    if (!recognitionClass()) {
-      this.sleep("I can only listen in Chrome, Edge or Safari. You can still email Jerson.");
-      return;
-    }
-    const turn = this.stopAll();
-    const again = this.messages.length > 0;
-    await this.say(again ? VOICE_LINES.again : VOICE_LINES.hello, turn);
-    if (turn === this.turn) this.listen();
+  /** Says the welcome. False when the browser doesn't allow sound yet. */
+  async welcome(onAllowed: () => void) {
+    const turn = this.turn;
+    if (!(await this.speaker.allowed()) || turn !== this.turn) return false;
+    onAllowed();
+    for (const clip of this.greeting) await this.play(clip, turn);
+    if (turn === this.turn) this.sleep();
+    return true;
   }
 
-  /** A tap on the face: cuts ATLAS off, sends what was heard so far, or wakes it up. */
-  tap() {
-    this.speaker.unlock();
-    if (this.state.phase === "listening") this.recognition?.stop();
-    else if (recognitionClass()) {
-      this.quiet = 0;
-      this.stopAll();
-      this.listen();
-    }
-  }
-
-  /** Stops the microphone and the voice. */
-  sleep(notice = "") {
+  /** Stops thinking and talking. */
+  sleep() {
     this.stopAll();
-    this.set("paused", notice, notice !== "");
+    this.set("idle", "");
   }
 
-  /** How loud it is, 0 to 1. The browser doesn't share the visitor's loudness, so that follows their words. */
+  /** How loud it is, 0 to 1. */
   level() {
-    if (this.state.phase === "listening") return 0.7 * Math.exp(-(performance.now() - this.beat) / 260);
     return this.state.phase === "speaking" ? this.speaker.level() : 0;
   }
 
-  private set(phase: Phase, caption: string, notice = false) {
-    this.state = { phase, caption, notice };
+  private set(phase: Phase, caption: string) {
+    this.state = { phase, caption };
     this.onChange(this.state);
   }
 
   private stopAll() {
     this.turn++;
-    this.recognition?.abort();
-    this.recognition = null;
     this.request?.abort();
     this.request = null;
     this.speaker.stop();
     return this.turn;
   }
 
-  private listen() {
+  /** Has to run inside a click or key press: browsers let a page make sound only after one. */
+  async ask(question: string) {
+    this.speaker.unlock();
     const turn = this.stopAll();
-    const Recognizer = recognitionClass()!;
-    const recognition = new Recognizer();
-    this.recognition = recognition;
-    recognition.lang = "en-US";
-    recognition.interimResults = true;
-
-    let heard = "";
-    let problem = "";
-    recognition.onresult = (e) => {
-      if (turn !== this.turn) return;
-      heard = Array.from(e.results, (r) => r[0].transcript).join(" ").replace(/\s+/g, " ").trim();
-      this.beat = performance.now();
-      this.set("listening", heard);
-    };
-    recognition.onerror = (e) => {
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-        problem = "I can't hear you. Allow the microphone, then tap me.";
-      } else if (e.error === "audio-capture") problem = "I can't find a microphone. You can still email Jerson.";
-      else if (e.error === "network") problem = "Your browser's speech service isn't answering. Tap me to try again.";
-    };
-    // The browser ends it by itself once the visitor stops talking.
-    recognition.onend = () => {
-      if (turn !== this.turn) return;
-      if (problem) this.sleep(problem);
-      else if (heard) {
-        this.quiet = 0;
-        this.answer(heard);
-      } else if (++this.quiet >= 2) this.sleep(); // nobody is talking, so the microphone goes off
-      else this.listen();
-    };
-
-    this.set("listening", "");
-    try {
-      recognition.start();
-    } catch {
-      this.sleep("Tap me to talk.");
-    }
-  }
-
-  private async answer(heard: string) {
-    const turn = this.stopAll();
-    this.set("thinking", heard);
+    this.set("thinking", "");
     const before = this.messages;
-    const history: Message[] = [...before, { role: "user", content: heard.slice(0, CHAT_LIMITS.question) }];
+    const history: Message[] = [...before, { role: "user", content: question }];
 
     // Only the latest part of a long chat is sent, and it has to start with a question.
     let sent = history.slice(-CHAT_LIMITS.history);
@@ -192,13 +131,14 @@ export class VoiceSession {
       if (!answer.trim()) throw new Error("Empty answer");
       queue(rest);
       await speaking;
-      if (turn === this.turn) this.listen();
+      if (turn === this.turn) this.sleep();
     } catch {
       if (turn !== this.turn) return;
       this.messages = before;
       await speaking;
       await this.say(VOICE_LINES.sorry, turn);
-      if (turn === this.turn) this.sleep(`I can't answer right now. You can email Jerson at ${this.email}.`);
+      // The one text that stays: the address isn't said out loud.
+      if (turn === this.turn) this.set("idle", `I can't answer right now. You can email Jerson at ${this.email}.`);
     }
   }
 
