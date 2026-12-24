@@ -57,8 +57,8 @@ export default async function Home() {
                   role="img"
                   aria-label={skill}
                   tabIndex={0}
-                  style={{ "--brand": techColor(skill) } as CSSProperties}
-                  className="relative flex aspect-square items-center justify-center rounded-lg border border-line bg-surface text-subtle transition duration-200 ease-out group-focus-within:z-10 group-focus-within:border-line-strong group-focus-within:text-(--brand) group-focus-within:shadow-lg group-hover:z-10 group-hover:border-line-strong group-hover:text-(--brand) group-hover:shadow-lg motion-safe:group-focus-within:-translate-y-1 motion-safe:group-hover:-translate-y-1 shadow-black/8 dark:shadow-black/50"
+                  style={{ "--brand": techColor(skill), "--i": i } as CSSProperties}
+                  className="wave relative flex aspect-square items-center justify-center rounded-lg border border-line bg-surface text-subtle transition duration-200 ease-out group-focus-within:z-10 group-focus-within:border-line-strong group-focus-within:text-(--brand) group-focus-within:shadow-lg group-hover:z-10 group-hover:border-line-strong group-hover:text-(--brand) group-hover:shadow-lg motion-safe:group-focus-within:-translate-y-1 motion-safe:group-hover:-translate-y-1 shadow-black/8 dark:shadow-black/50"
                 >
                   <TechIcon name={skill} className="size-5 sm:size-6" />
                   <span
