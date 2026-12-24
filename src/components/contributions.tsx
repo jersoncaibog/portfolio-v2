@@ -5,16 +5,16 @@ import { cx } from "@/components/ui";
 import type { ContributionDay, Contributions } from "@/lib/github";
 
 const PHONE_WEEKS = 27; // about half a year, so the squares stay readable on a phone
-const LEVELS = ["bg-fg/6", "bg-fg/35", "bg-fg/55", "bg-fg/78", "bg-fg"];
+const LEVELS = ["bg-fg/6", "bg-fg/64", "bg-fg/76", "bg-fg/88", "bg-fg"];
 
 const format = (date: string, options: Intl.DateTimeFormatOptions) =>
   new Date(date).toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
 const plural = (count: number) => `${count.toLocaleString("en-US")} ${count === 1 ? "contribution" : "contributions"}`;
 
 // One square per day. Hovering or tapping a square shows that day in the line below.
-export function ContributionGraph({ total, weeks }: Contributions) {
+export function ContributionGraph({ total, weeks, repositories }: Contributions & { repositories: string }) {
   const [day, setDay] = useState<ContributionDay | null>(null);
-  const summary = `${plural(total)} in the last year`;
+  const summary = `${plural(total)} across ${repositories} repositories in the last year`;
 
   return (
     <div>
@@ -36,7 +36,8 @@ export function ContributionGraph({ total, weeks }: Contributions) {
           );
         })}
       </div>
-      <p className="mt-4 text-[13px] text-subtle tabular-nums">
+      {/* Two lines are kept free on phones, so the page doesn't jump when a day is shown. */}
+      <p className="mt-4 text-[13px] text-subtle tabular-nums max-sm:min-h-10">
         {day ? `${day.count ? plural(day.count) : "No contributions"} on ${format(day.date, { month: "long", day: "numeric", year: "numeric" })}` : summary}
       </p>
     </div>

@@ -173,7 +173,7 @@ export default async function Home() {
               </TrackedLink>
             </div>
             <div className="mt-6">
-              <ContributionGraph {...contributions} />
+              <ContributionGraph {...contributions} repositories={profile.githubRepositories} />
             </div>
           </section>
         </Reveal>
