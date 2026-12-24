@@ -5,7 +5,7 @@ const KEY = "phc_qyePwDx3BpYAKB8hk2MBGBdqPjPjmUMoSidCChNcYwJB";
 const HOST = "https://us.i.posthog.com";
 
 // Only the live site is counted, not local or preview builds. Add a custom domain here.
-const LIVE_HOSTS = ["jersoncaibog.vercel.app"];
+const LIVE_HOSTS = ["jersondereal.vercel.app", "jersoncaibog.vercel.app"];
 
 export type Events = {
   connect_opened: undefined;

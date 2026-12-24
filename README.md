@@ -2,7 +2,7 @@
 
 Personal portfolio site: profile, skills, experience and 46 projects with case studies.
 
-**Live:** [jersoncaibog.vercel.app](https://jersoncaibog.vercel.app)
+**Live:** [jersondereal.vercel.app](https://jersondereal.vercel.app)
 
 ## Stack
 
