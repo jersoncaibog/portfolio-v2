@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The site's old address, still in links that were shared before.
+  redirects: async () => [
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "jersoncaibog.vercel.app" }],
+      destination: "https://jersondereal.vercel.app/:path*",
+      permanent: true,
+    },
+  ],
   // ATLAS's voice: Kokoro loads ONNX via native bindings, and the route reads model files by path.
   serverExternalPackages: ["kokoro-js", "onnxruntime-node", "@huggingface/transformers"],
   outputFileTracingIncludes: {
