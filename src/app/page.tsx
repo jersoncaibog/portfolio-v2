@@ -6,7 +6,7 @@ import { ContributionGraph } from "@/components/contributions";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { PageShell } from "@/components/page-shell";
 import { Reveal } from "@/components/reveal";
-import { SkillTag } from "@/components/skill-tag";
+import { SkillList } from "@/components/skill-list";
 import { TechIcon, techColor } from "@/components/tech-icon";
 import { TrackedLink } from "@/components/tracked-link";
 import { cx, Heading, ImagePlaceholder, order, PAD, PANEL } from "@/components/ui";
@@ -81,11 +81,9 @@ export default async function Home() {
       <Reveal>
         <section id="skills" className={`${PANEL} ${PAD} enter scroll-mt-4`} style={order(3)}>
           <Heading>Skills</Heading>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {profile.provenSkills.map((skill) => (
-              <SkillTag key={skill.name} name={skill.name} total={skill.total} projects={skill.projects.length} />
-            ))}
-          </ul>
+          <SkillList
+            skills={profile.provenSkills.map(({ name, total, projects }) => ({ name, total, projects: projects.length }))}
+          />
         </section>
       </Reveal>
 
