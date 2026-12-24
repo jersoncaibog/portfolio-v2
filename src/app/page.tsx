@@ -92,14 +92,21 @@ export default async function Home() {
           <Reveal>
             <section id="experience" className={`${PAD} scroll-mt-4`}>
               <Heading>Experience</Heading>
-              <ol className="mt-6 flex flex-col gap-5">
+              <ol className="mt-6 flex flex-col gap-8">
                 {timeline.map((item) => (
-                  <li key={`${item.title}-${item.start}`} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                    <div>
-                      <h3 className="text-[15px] font-medium tracking-tight">{item.title}</h3>
-                      <p className="text-sm text-subtle">{item.org}</p>
+                  <li key={`${item.title}-${item.start}`}>
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                      <div>
+                        <h3 className="text-[15px] font-medium tracking-tight">{item.title}</h3>
+                        <p className="text-sm text-subtle">{item.org}</p>
+                      </div>
+                      <p className="text-sm text-subtle tabular-nums">{formatRange(item.start, item.end)}</p>
                     </div>
-                    <p className="text-sm text-subtle tabular-nums">{formatRange(item.start, item.end)}</p>
+                    <ul className="mt-3 flex flex-col gap-1.5 rounded-xl border border-line bg-surface-2/40 px-4 py-3.5 text-[13px] leading-normal text-muted">
+                      {item.lines.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
               </ol>

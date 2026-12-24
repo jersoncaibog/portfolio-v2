@@ -35,7 +35,8 @@ export type TimelineItem = {
   end: string | null;
   title: string;
   org: string;
-  blurb: string;
+  /** Short lines shown under the entry. */
+  lines: string[];
 };
 
 export const profile = data;
@@ -97,13 +98,13 @@ export const timeline: TimelineItem[] = [
     end: e.end,
     title: e.role,
     org: e.company,
-    blurb: e.blurb,
+    lines: e.lines,
   })),
   ...data.education.map((e) => ({
     start: e.start,
     end: e.end,
     title: e.short.degree,
     org: e.short.school,
-    blurb: e.short.blurb,
+    lines: e.short.lines,
   })),
 ];

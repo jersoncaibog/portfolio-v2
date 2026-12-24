@@ -96,7 +96,14 @@
           ]
         }
       ],
-      "blurb": "Design and ship full-stack web applications end to end, from database schema and APIs to frontend and deployment. Remote, Netherlands."
+      "blurb": "Design and ship full-stack web applications end to end, from database schema and APIs to frontend and deployment. Remote, Netherlands.",
+      "lines": [
+        "Web apps, from database to launch",
+        "Fintech, trading and marketplace apps",
+        "Automated tests for new and existing features",
+        "Websites clients can edit themselves",
+        "Payment, email and CRM integrations"
+      ]
     }
   ],
   "projects": [
@@ -187,7 +194,14 @@
       "short": {
         "degree": "BS Information Technology",
         "school": "ESSU Guiuan",
-        "blurb": "Cum Laude, GWA 1.50. ITSO 2024 Programming and Webpage Design champion."
+        "blurb": "Cum Laude, GWA 1.50. ITSO 2024 Programming and Webpage Design champion.",
+        "lines": [
+          "Cum Laude, GWA 1.50",
+          "ITSO 2024 coding and web design champion",
+          "Student council system, ~6,000 students",
+          "Capstone: gesture-controlled smart home",
+          "Online entrance exam for the college"
+        ]
       }
     }
   ],
