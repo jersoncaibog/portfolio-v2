@@ -79,7 +79,7 @@ export default async function Home() {
       </Reveal>
 
       <Reveal>
-        <section id="skills" className={`${PANEL} ${PAD} scroll-mt-4`}>
+        <section id="skills" className={`${PANEL} ${PAD} enter scroll-mt-4`} style={order(3)}>
           <Heading>Skills</Heading>
           <ul className="mt-6 flex flex-wrap gap-2">
             {profile.provenSkills.map((skill) => (
@@ -90,7 +90,7 @@ export default async function Home() {
       </Reveal>
 
       <Reveal>
-        <section id="experience" className={`${PANEL} ${PAD} scroll-mt-4`}>
+        <section id="experience" className={`${PANEL} ${PAD} enter scroll-mt-4`} style={order(4)}>
           <Heading>Experience</Heading>
           <ol className="mt-6 flex flex-col gap-8">
             {timeline.map((item) => (
@@ -114,7 +114,7 @@ export default async function Home() {
       </Reveal>
 
       <Reveal>
-        <section id="projects" className={`${PANEL} ${PAD} scroll-mt-4`}>
+        <section id="projects" className={`${PANEL} ${PAD} enter scroll-mt-4`} style={order(5)}>
           <div className="flex items-center justify-between gap-4">
             <Heading>Projects</Heading>
             <Link href="/projects" className="group flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-fg">
@@ -155,7 +155,7 @@ export default async function Home() {
 
       {contributions && (
         <Reveal>
-          <section id="github" className={`${PANEL} ${PAD} scroll-mt-4`}>
+          <section id="github" className={`${PANEL} ${PAD} enter scroll-mt-4`} style={order(6)}>
             <div className="flex items-center justify-between gap-4">
               <Heading>GitHub activity</Heading>
               <TrackedLink
@@ -180,7 +180,7 @@ export default async function Home() {
       )}
 
       <Reveal>
-        <footer id="contact" className="flex scroll-mt-4 justify-center gap-8 px-5 pt-5 pb-7 text-sm text-muted">
+        <footer id="contact" className="enter flex scroll-mt-4 justify-center gap-8 px-5 pt-5 pb-7 text-sm text-muted" style={order(7)}>
           <TrackedLink event="contact_clicked" details={{ method: "Email", place: "footer" }} href={`mailto:${contact.email}`} className="transition-colors hover:text-fg">
             Email
           </TrackedLink>

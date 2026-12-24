@@ -72,7 +72,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
       )}
 
       <Reveal>
-        <div className={`${PANEL} divide-y divide-line`}>
+        <div className={`${PANEL} enter divide-y divide-line`} style={order(3)}>
           <dl className={`${PAD} grid grid-cols-[72px_minmax(0,1fr)] gap-y-3 text-sm sm:grid-cols-[120px_minmax(0,1fr)]`}>
             {item.role && <Detail label="Role">{item.role}</Detail>}
             {item.year && <Detail label="Year">{item.year}</Detail>}
@@ -116,7 +116,8 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
       <Reveal>
         <NextProjectLink
           slug={next.slug}
-          className={`${PANEL} group flex items-center justify-between gap-4 px-5 py-5 sm:px-8`}
+          className={`${PANEL} enter group flex items-center justify-between gap-4 px-5 py-5 sm:px-8`}
+          style={order(4)}
         >
           <span className="min-w-0">
             <span className="block text-[13px] text-subtle">Next project</span>
