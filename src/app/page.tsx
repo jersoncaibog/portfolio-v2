@@ -20,7 +20,7 @@ export default async function Home() {
   return (
     <PageShell>
       <section className={`${PANEL} ${PAD} enter`} style={order(1)}>
-        <div className="flex items-end gap-3.5">
+        <div className="flex items-center gap-3.5">
           <Image
             src={profile.photo}
             alt=""
@@ -29,15 +29,12 @@ export default async function Home() {
             priority
             className="size-14 rounded-xl bg-surface-2 object-cover"
           />
-          <div>
-            <h1 className="leading-tight font-medium tracking-tight sm:text-lg sm:leading-tight">{profile.name}</h1>
-            <p className="mt-1 text-sm leading-none text-subtle">{profile.title}</p>
-          </div>
+          <h1 className="leading-tight font-medium tracking-tight sm:text-lg sm:leading-tight">{profile.name}</h1>
         </div>
 
         <p className="mt-8 text-[clamp(1.375rem,6.4vw,2.25rem)] leading-[1.15] font-medium tracking-[-0.035em]">
-          Engineer. Strategist.
-          <span className="block text-subtle">Building software end to end.</span>
+          Full-stack Engineer.
+          <span className="block text-subtle">From Schema to Production.</span>
         </p>
 
         <div className="mt-7 flex">
