@@ -8,7 +8,7 @@ import { Reveal } from "@/components/reveal";
 import { TechIcon, techColor } from "@/components/tech-icon";
 import { TrackedLink } from "@/components/tracked-link";
 import { cx, Heading, ImagePlaceholder, order, PAD, PANEL } from "@/components/ui";
-import { featuredWork, formatRange, profile, timeline } from "@/lib/profile";
+import { featuredWork, formatRange, profile, timeline, work } from "@/lib/profile";
 
 export default function Home() {
   const { contact, links } = profile;
@@ -99,7 +99,7 @@ export default function Home() {
             <div className="flex items-center justify-between gap-4">
               <Heading>Projects</Heading>
               <Link href="/projects" className="group flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-fg">
-                View all
+                View all {work.length} projects
                 <span className="flex size-8 items-center justify-center rounded-full border border-line transition-colors group-hover:border-line-strong">
                   <ArrowRightIcon size={14} />
                 </span>
