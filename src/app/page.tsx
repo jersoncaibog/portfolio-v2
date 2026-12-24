@@ -9,7 +9,6 @@ import { Reveal } from "@/components/reveal";
 import { SkillList } from "@/components/skill-list";
 import { TechIcon, techColor } from "@/components/tech-icon";
 import { TrackedLink } from "@/components/tracked-link";
-import { Unfold, UnfoldList } from "@/components/unfold-list";
 import { cx, Heading, ImagePlaceholder, order, PAD, PANEL } from "@/components/ui";
 import { getContributions } from "@/lib/github";
 import { featuredWork, formatRange, profile, timeline, work } from "@/lib/profile";
@@ -91,8 +90,8 @@ export default async function Home() {
       <Reveal>
         <section id="experience" className={`${PANEL} ${PAD} enter scroll-mt-4`} style={order(4)}>
           <Heading>Experience</Heading>
-          <UnfoldList className="mt-6 flex flex-col gap-8">
-            {timeline.map((item, i) => (
+          <ol className="mt-6 flex flex-col gap-8">
+            {timeline.map((item) => (
               <li key={`${item.title}-${item.start}`}>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                   <div>
@@ -101,16 +100,14 @@ export default async function Home() {
                   </div>
                   <p className="text-sm text-subtle tabular-nums">{formatRange(item.start, item.end)}</p>
                 </div>
-                <Unfold index={i}>
-                  <ul className="mt-3 flex flex-col gap-1.5 rounded-xl border border-line bg-surface-2/40 px-4 py-3.5 text-[13px] leading-normal text-muted">
-                    {item.lines.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </Unfold>
+                <ul className="mt-3 flex flex-col gap-1.5 rounded-xl border border-line bg-surface-2/40 px-4 py-3.5 text-[13px] leading-normal text-muted">
+                  {item.lines.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
               </li>
             ))}
-          </UnfoldList>
+          </ol>
         </section>
       </Reveal>
 
