@@ -90,6 +90,14 @@ export function ArrowRightIcon(props: SVGProps<SVGSVGElement> & { size?: number 
   );
 }
 
+export function ArrowUpIcon(props: SVGProps<SVGSVGElement> & { size?: number }) {
+  return (
+    <Icon {...props}>
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </Icon>
+  );
+}
+
 export function ArrowLeftIcon(props: SVGProps<SVGSVGElement> & { size?: number }) {
   return (
     <Icon {...props}>

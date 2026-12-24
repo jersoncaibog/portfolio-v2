@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BackToTop } from "@/components/back-to-top";
 import { ArrowLeftIcon } from "@/components/icons";
 import { PageShell } from "@/components/page-shell";
 import { ProjectList } from "@/components/project-list";
@@ -22,6 +23,7 @@ export default function Projects() {
         <h1 className="mt-5 mb-7 text-[clamp(1.375rem,6.4vw,2.25rem)] leading-[1.15] font-medium tracking-[-0.035em]">All projects</h1>
         <ProjectList items={work} />
       </section>
+      <BackToTop />
     </PageShell>
   );
 }
