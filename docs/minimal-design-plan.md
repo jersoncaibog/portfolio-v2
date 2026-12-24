@@ -26,11 +26,11 @@ What exists today: 46 projects (6 featured), 2 roles, 1 degree, 18 featured skil
 | Nav | None: the page is short. The theme toggle sits in the corner of the first card | Decided |
 | Intro | Photo, name, title, one headline, two buttons | Decided |
 | Projects | 6 featured projects as image cards, link to all 46 | Decided |
-| GitHub activity | Contribution graph of the last year, half a year on phones; hover or tap shows a day | Decided |
+| GitHub activity | Contribution graph of the last year, half a year on phones; hover or tap shows a day. In its own card | Decided |
 | Experience | Prostrive BV role and ESSU degree, five short lines each | Decided |
 | Technologies | The 18 featured technologies as flat, thin-bordered rounded tiles with grey icons that turn brand colour on hover; name shown on hover, keyboard focus and tap | Decided |
 | Skills | 9 engineering skills as small bordered labels; total across all projects shown inside the box on hover, keyboard focus and tap | Decided |
-| Contact | Text links: email, GitHub, LinkedIn (no phone) | Decided |
+| Contact | Text links below the cards: email, GitHub, LinkedIn (no phone) | Decided |
 
 ### Headline
 
