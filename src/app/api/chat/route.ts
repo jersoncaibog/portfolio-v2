@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { ATLAS_PROMPT } from "@/lib/atlas-prompt";
+import { ATLAS_PROMPT, exampleProjects } from "@/lib/atlas-prompt";
 import { CHAT_LIMITS } from "@/lib/chat-limits";
 import { fromThisSite, rateLimit } from "@/lib/rate-limit";
 
@@ -10,7 +10,7 @@ const MODEL = "claude-haiku-5-5";
 export const maxDuration = 30;
 
 // The workspace limit is what stops the bill; this only slows down spam.
-const tooMany = rateLimit(15);
+const tooMany = rateLimit(30);
 
 // Returns the conversation, or null if it isn't one our own chat panel would send.
 function parseMessages(body: unknown): Anthropic.MessageParam[] | null {
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
         system: [
           // The same for every visitor, so it is cached and costs a tenth when read again.
           { type: "text", text: ATLAS_PROMPT, cache_control: { type: "ephemeral" } },
-          { type: "text", text: `Today is ${new Date().toISOString().slice(0, 10)}.` },
+          { type: "text", text: `Today is ${new Date().toISOString().slice(0, 10)}. ${exampleProjects(String(messages[messages.length - 1].content))}` },
         ],
         messages,
         stream: true,
