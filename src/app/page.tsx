@@ -5,6 +5,7 @@ import { ConnectMenu } from "@/components/connect-menu";
 import { ArrowRightIcon } from "@/components/icons";
 import { PageShell } from "@/components/page-shell";
 import { Reveal } from "@/components/reveal";
+import { SkillTag } from "@/components/skill-tag";
 import { TechIcon, techColor } from "@/components/tech-icon";
 import { TrackedLink } from "@/components/tracked-link";
 import { cx, Heading, ImagePlaceholder, order, PAD, PANEL } from "@/components/ui";
@@ -73,6 +74,17 @@ export default function Home() {
               ))}
             </ul>
           </section>
+
+          <Reveal>
+            <section id="skills" className={`${PAD} scroll-mt-4`}>
+              <Heading>Skills</Heading>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {profile.provenSkills.map((skill) => (
+                  <SkillTag key={skill.name} name={skill.name} total={skill.total} projects={skill.projects.length} />
+                ))}
+              </ul>
+            </section>
+          </Reveal>
 
           <Reveal>
             <section id="experience" className={`${PAD} scroll-mt-4`}>

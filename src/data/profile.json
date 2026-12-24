@@ -324,6 +324,130 @@
     "Sanity",
     "Claude Code"
   ],
+  "provenSkills": [
+    {
+      "name": "System architecture",
+      "total": "10 apps and services",
+      "projects": [
+        "vehisell",
+        "atlas",
+        "affiliate-giveaway-platform",
+        "ebanq-marketing-site"
+      ]
+    },
+    {
+      "name": "Database design",
+      "total": "310+ database tables",
+      "projects": [
+        "vehisell",
+        "fimpact",
+        "atlas",
+        "handson",
+        "affiliate-giveaway-platform",
+        "student-council-system",
+        "mern-chat-app",
+        "essu-ccs-entrance-exam",
+        "library-rfid-logbook",
+        "loan-management-system",
+        "appliance-installment-system",
+        "rfid-fare-payment-system",
+        "subscription-billing-system",
+        "medical-records-system",
+        "motor-parts-inventory",
+        "student-e-index",
+        "library-visit-tracker",
+        "appliance-repair-tracker",
+        "gym-attendance-system"
+      ]
+    },
+    {
+      "name": "API design",
+      "total": "940+ API endpoints",
+      "projects": [
+        "vehisell",
+        "atlas",
+        "handson",
+        "fimpact",
+        "affiliate-giveaway-platform",
+        "five-stairs",
+        "mern-chat-app"
+      ]
+    },
+    {
+      "name": "Authentication and access control",
+      "total": "80+ permissions",
+      "projects": [
+        "vehisell",
+        "handson",
+        "fimpact",
+        "atlas",
+        "affiliate-giveaway-platform",
+        "student-council-system",
+        "mern-chat-app",
+        "potatochat",
+        "rfid-fare-payment-system",
+        "essu-ccs-entrance-exam"
+      ]
+    },
+    {
+      "name": "Third-party integrations",
+      "total": "14 outside services",
+      "projects": [
+        "ebanq-marketing-site",
+        "five-stairs",
+        "fimpact",
+        "handson",
+        "spacem-online",
+        "effectzorg-recruitment-site",
+        "verzendnl",
+        "prostrive-io"
+      ]
+    },
+    {
+      "name": "Automated testing",
+      "total": "7,800+ automated tests",
+      "projects": [
+        "vehisell",
+        "handson",
+        "fimpact",
+        "five-stairs",
+        "atlas"
+      ]
+    },
+    {
+      "name": "AI agents",
+      "total": "90+ agent tools",
+      "projects": [
+        "atlas"
+      ]
+    },
+    {
+      "name": "Performance and SEO",
+      "total": "95+ pages",
+      "projects": [
+        "prostrive-io",
+        "ebanq-marketing-site",
+        "affiliate-giveaway-platform",
+        "five-stairs"
+      ]
+    },
+    {
+      "name": "CMS and content modeling",
+      "total": "100+ CMS blocks and types",
+      "projects": [
+        "ebanq-marketing-site",
+        "effectzorg-recruitment-site",
+        "five-stairs",
+        "prostrive-io",
+        "spacem-online",
+        "status-pro",
+        "dbi-professionals",
+        "goodrecruit",
+        "jit-staffing",
+        "ras-recruitment"
+      ]
+    }
+  ],
   "about": "Full Stack Engineer with hands-on experience designing and delivering end-to-end web applications. Skilled in architecture, scalable system design, and frontend-to-backend integration, with expertise in database modeling, API development, and performance optimization.",
   "work": [
     {
