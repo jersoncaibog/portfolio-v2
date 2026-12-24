@@ -471,25 +471,14 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "50+",
-          "label": "API endpoints"
-        },
-        {
-          "value": "19",
-          "label": "database tables"
-        },
-        {
-          "value": "60",
-          "label": "Svelte components"
-        },
-        {
-          "value": "177",
-          "label": "test files"
-        }
-      ],
+      "impact": "I can hand off coding, files and daily planning from any device, by voice or text. It does the work on its own, but asks before anything risky.",
+      "stats": [],
+      "contribution": null,
       "points": [
+        {
+          "label": "Any device",
+          "text": "One app on Mac, Windows and phone shares the same chats, memory and tasks. On computers, ATLAS can also open apps, work with files and control the screen."
+        },
         {
           "label": "Sandboxed execution",
           "text": "Coding tasks run in a Docker container with a network allowlist proxy, so the agent can install packages and run code without touching the host."
@@ -500,11 +489,31 @@
         },
         {
           "label": "Security model",
-          "text": "34 guardrail files gate every risky action. 4 task modes control which steps need approval. A passcode locks production deploys and guardrail merges."
+          "text": "28 guardrails limit what ATLAS can do on its own, from files and spending to deploys and screen control. 4 task modes control which steps need approval. A passcode locks production deploys and merging changes to the guardrails."
         },
         {
-          "label": "Multi-surface",
-          "text": "One codebase serves Telegram, a Svelte PWA with voice, a Tauri desktop app for Mac and Windows, and a CLI. Chat sessions, memory and spend are shared."
+          "label": "Coding agent",
+          "text": "Plans a change, writes it, runs type checks and tests, then opens a pull request. Plans and pushes can wait for approval."
+        },
+        {
+          "label": "Computer control",
+          "text": "Opens, reads and operates apps on Mac and Windows, showing each step live. It can be stopped at once."
+        },
+        {
+          "label": "Voice",
+          "text": "Speech is turned into text on the device, and ATLAS answers out loud with fast turn-taking."
+        },
+        {
+          "label": "Memory and schedules",
+          "text": "Encrypted, synced memory, chat history, reminders, scheduled runs and a daily brief."
+        },
+        {
+          "label": "Connectors",
+          "text": "Gmail, Google Calendar, Drive and GitHub, several accounts per service, and any MCP server."
+        },
+        {
+          "label": "Workspace",
+          "text": "Open and edit files next to the chat, with backups, undo and a view of everything that changed."
         }
       ],
       "images": [
@@ -522,7 +531,7 @@
       "title": "Fimpact: Non-Custodial Yield Platform",
       "tagline": "Yield app for euros and dollars",
       "summary": "An app where people and businesses deposit EUR or USD and earn yield without giving up custody, plus a staff admin app.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "SvelteKit 3",
@@ -537,40 +546,49 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "96",
-          "label": "API endpoints"
-        },
-        {
-          "value": "64",
-          "label": "pages across 2 apps"
-        },
-        {
-          "value": "32",
-          "label": "database tables"
-        },
-        {
-          "value": "146",
-          "label": "end-to-end tests"
-        }
-      ],
+      "impact": "Staff see a customer's full record in one place, and each role only sees what it should. Customers get guided tours and emails in their own language.",
+      "stats": [],
+      "contribution": "shared",
       "points": [
         {
-          "label": "Analytics",
-          "text": "Events are grouped into visits as they are stored, under a Postgres advisory lock, so reports don't rebuild sessions on every read."
+          "label": "Customer admin",
+          "text": "The staff pages for a customer's details, documents, payments, wallets and account status, including freezing an account."
         },
         {
-          "label": "Access control",
-          "text": "Admin routes name the staff roles they allow, and a guarded route that names none is closed. Viewers get a smaller, masked customer record."
+          "label": "Staff roles",
+          "text": "Owner, admin and viewer roles decide which pages and actions each person gets. Viewers see a smaller, masked customer record."
+        },
+        {
+          "label": "Product tours and analytics",
+          "text": "Tours that staff build in the admin and customers follow in the app, plus an Analytics page that shows how customers use it."
+        },
+        {
+          "label": "Customer app settings",
+          "text": "Customers choose which emails they get and in which language, and their choice is saved to their account."
+        },
+        {
+          "label": "Email system",
+          "text": "The app's emails, built with React Email in the Fimpact design and sent through Postmark."
+        },
+        {
+          "label": "Help centre",
+          "text": "Help articles come from the database and staff manage them in the admin app."
+        },
+        {
+          "label": "Products and yields",
+          "text": "Products live in the database with real yields from the provider, and a switched-off product can't take new investments."
+        },
+        {
+          "label": "Ledger and activity",
+          "text": "Admin pages that show real deposits, investments and volumes."
         },
         {
           "label": "Privacy",
           "text": "Error reports have emails, IBANs, wallet addresses and link tokens removed before they are sent."
         },
         {
-          "label": "Product tours",
-          "text": "Staff build and edit in-app tours in the admin app, and customers see them in the live product without a new deploy."
+          "label": "Browser tests",
+          "text": "End-to-end tests for staff roles, tours, help articles and analytics, including fixes for tests that failed at random."
         }
       ],
       "images": [
@@ -588,7 +606,7 @@
       "title": "HandsOn: Workshop Booking Marketplace",
       "tagline": "Marketplace for creative workshops in Portugal",
       "summary": "A bilingual marketplace where people in Portugal book creative workshops and teachers list and run them.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "SvelteKit",
@@ -603,40 +621,49 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "206",
-          "label": "pages across 4 apps"
-        },
-        {
-          "value": "574",
-          "label": "API endpoint handlers"
-        },
-        {
-          "value": "102",
-          "label": "custom database tables"
-        },
-        {
-          "value": "68",
-          "label": "test files added"
-        }
-      ],
+      "impact": "Guests can turn a booking into an account without losing it, and people get emails in their own language.",
+      "stats": [],
+      "contribution": "shared",
       "points": [
-        {
-          "label": "Architecture",
-          "text": "One Medusa backend serves 4 SvelteKit apps: storefront, student portal, teacher portal and admin dashboard."
-        },
-        {
-          "label": "My part",
-          "text": "Team project, joined in December 2026. My work covers guest accounts, the teacher agreement flow, email language and admin-managed settings."
-        },
         {
           "label": "Guest accounts",
           "text": "A signed email link lets a guest set a password and keeps their earlier bookings. Opening it never uses it up, so email scanners can't break it."
         },
         {
-          "label": "Agreement gate",
+          "label": "Teacher agreement",
           "text": "Teachers accept a versioned agreement. If a new version is published while they are accepting, they are asked again without a reload."
+        },
+        {
+          "label": "Changing a booking",
+          "text": "When a teacher can't make it or suggests a new date, an admin approves it first, and the student can then accept the new date."
+        },
+        {
+          "label": "Emails",
+          "text": "Booking, welcome, request and gift card emails, each sent in the recipient's own language. Admins set who on the team gets which notification."
+        },
+        {
+          "label": "Gift cards",
+          "text": "A printable gift card page, buyer and receiver emails, and rules for extending cards and sending physical ones. Admins see which card paid for an order."
+        },
+        {
+          "label": "Private and group requests",
+          "text": "Request details in the message thread, reply deadlines and expiry, and a private session offered when a group is too big."
+        },
+        {
+          "label": "Admin tools",
+          "text": "Admins can log in as a teacher, see a log of every change to a listing, and manage regions and support contacts."
+        },
+        {
+          "label": "Checkout",
+          "text": "Paid bookings are confirmed correctly, instant bookings say so right away, and prices have a minimum per ticket."
+        },
+        {
+          "label": "Search and listings",
+          "text": "Search alerts, workshop lists on phones, category cards and a blog that shows related workshops."
+        },
+        {
+          "label": "Tracking and consent",
+          "text": "Google Tag Manager with consent mode and ecommerce events for analytics."
         }
       ],
       "images": [
@@ -654,7 +681,7 @@
       "title": "Five Stairs: Made-to-Measure Stair Railing Webshop",
       "tagline": "Webshop for custom steel stair railings",
       "summary": "A webshop where Dutch homeowners and businesses configure, price and order made-to-measure steel stair railings.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "SvelteKit 2",
@@ -669,40 +696,49 @@
         "live": "https://fivestairs.nl",
         "source": null
       },
-      "stats": [
-        {
-          "value": "43",
-          "label": "page routes"
-        },
-        {
-          "value": "268",
-          "label": "priced product and part codes"
-        },
-        {
-          "value": "36",
-          "label": "editable page-text documents"
-        },
-        {
-          "value": "24",
-          "label": "test files added"
-        }
-      ],
+      "impact": "Customers see the exact price of a custom railing while they design it, and the shop's team can edit the site's text themselves.",
+      "stats": [],
+      "contribution": "shared",
       "points": [
-        {
-          "label": "Architecture",
-          "text": "A headless SvelteKit front end with no database of its own. Products, carts, customers and orders live in the Afosto commerce platform."
-        },
-        {
-          "label": "My part",
-          "text": "Team project. My work covers price calculation, the REST catalogue feed, CMS page text, ecommerce analytics and old-URL redirects."
-        },
         {
           "label": "Pricing",
           "text": "One function prices a railing by length, colour, brackets and extras. The server, product page and wizard share it, so they can't disagree."
         },
         {
-          "label": "Reliability",
-          "text": "Visitors get cached product data while a refresh runs behind them. Saved snapshots cover new servers and commerce API outages."
+          "label": "Catalogue",
+          "text": "Product listings come from the commerce platform's REST API, with a saved snapshot so a new server's first page matches the live one."
+        },
+        {
+          "label": "Editable content",
+          "text": "Every fixed text on the site can be edited in the CMS, with one document per page."
+        },
+        {
+          "label": "Sample box",
+          "text": "A page where customers pick colours and shapes, fill a sample box and order it."
+        },
+        {
+          "label": "Product configurator",
+          "text": "Live prices while typing a length, colour collections, bracket options and extra railings with their own length and price."
+        },
+        {
+          "label": "Discounts",
+          "text": "Campaign discounts shown the same way on products, listings, the homepage and in the cart."
+        },
+        {
+          "label": "Ecommerce analytics",
+          "text": "Google Analytics events for the steps from viewing a product to buying it, including purchases from the shop's own thank-you page."
+        },
+        {
+          "label": "Redirects and SEO",
+          "text": "Old shop addresses lead to the matching new page, and blog posts and categories have their own SEO fields."
+        },
+        {
+          "label": "Speed",
+          "text": "Product photos come from the commerce platform's image CDN, and the site runs in Frankfurt, close to its customers."
+        },
+        {
+          "label": "Quote and project pages",
+          "text": "The custom work, business projects, showroom and quote request pages, refined through several rounds of client feedback."
         }
       ],
       "images": [
@@ -735,25 +771,14 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "755",
-          "label": "API endpoints"
-        },
-        {
-          "value": "255",
-          "label": "database tables"
-        },
-        {
-          "value": "183",
-          "label": "pages"
-        },
-        {
-          "value": "4,760",
-          "label": "test cases"
-        }
-      ],
+      "impact": "Dealers can buy, sell, auction and share vehicles in one system. A vehicle's details carry over when it changes hands, so nobody has to enter it twice.",
+      "stats": [],
+      "contribution": null,
       "points": [
+        {
+          "label": "Full rebuild",
+          "text": "Built by me from the first commit, as a full rebuild of the older PHP platform."
+        },
         {
           "label": "Data model",
           "text": "A physical vehicle is stored once, and each organisation keeps its own record of it, so trades between dealers never duplicate the truck."
@@ -769,6 +794,30 @@
         {
           "label": "Delivery",
           "text": "Each push to main builds Docker images, deploys them, runs a smoke test and rolls back automatically if it fails."
+        },
+        {
+          "label": "Buying and selling",
+          "text": "Transfers between companies, partner reservations, leads and purchasing, with ownership passing only after the payment is processed."
+        },
+        {
+          "label": "Documents",
+          "text": "A visual document editor with merge fields, versioned templates and fill-in forms used on a vehicle."
+        },
+        {
+          "label": "Costs and payments",
+          "text": "Costs per vehicle, invoice intake, payment and result overviews, Excel exports and monthly subscription billing."
+        },
+        {
+          "label": "Portals",
+          "text": "Separate portals for buyers and fleet owners, who only reach the records shared with them."
+        },
+        {
+          "label": "Preparation and stock",
+          "text": "Work orders, checklists, parts and stock for getting a vehicle ready to sell."
+        },
+        {
+          "label": "Vehicle data",
+          "text": "Dutch vehicle register lookup by licence plate, market price comparison, and search by plate, VIN or serial number."
         }
       ],
       "images": [
@@ -786,7 +835,7 @@
       "title": "EBANQ V3 marketing website",
       "tagline": "Marketing site for a banking software company",
       "summary": "Marketing site for a white-label banking software company, with every page editable by its content team.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "SvelteKit 3",
@@ -800,24 +849,9 @@
         "live": "https://ebanq.com",
         "source": null
       },
-      "stats": [
-        {
-          "value": "19",
-          "label": "page routes"
-        },
-        {
-          "value": "26",
-          "label": "CMS document types"
-        },
-        {
-          "value": "136",
-          "label": "Svelte components"
-        },
-        {
-          "value": "42",
-          "label": "posts moved from WordPress"
-        }
-      ],
+      "impact": "The marketing team can change any page without a developer, and a lead still reaches them if the CRM fails.",
+      "stats": [],
+      "contribution": "shared",
       "points": [
         {
           "label": "Content model",
@@ -832,8 +866,28 @@
           "text": "Scripts convert WordPress HTML to structured content and rewrite internal links. Old post URLs reach the new ones in one 301 redirect."
         },
         {
+          "label": "Project setup",
+          "text": "Set up the SvelteKit site and Sanity Studio together in one repository."
+        },
+        {
+          "label": "Pages",
+          "text": "Built most of the site from Figma: home, About, Pricing, Connections, Modules, Core, Crypto Ramp, Mobile Apps, Use Cases, Contact, FAQ and legal pages."
+        },
+        {
+          "label": "News and search",
+          "text": "News listing, article and author pages, with a search that shows results as you type."
+        },
+        {
           "label": "Animation",
-          "text": "A small timeline class plays Figma keyframes through the Web Animations API on one shared clock, and stays still for reduced-motion users."
+          "text": "Animated product scenes that follow the Figma design and stay still for visitors who prefer less motion."
+        },
+        {
+          "label": "Consent and analytics",
+          "text": "Cookie consent, a cookie policy page and Google Analytics that respects the visitor's choice."
+        },
+        {
+          "label": "Technical SEO",
+          "text": "Sitemap, share tags, redirects managed by editors and a final SEO pass before launch."
         }
       ],
       "images": [
@@ -865,24 +919,9 @@
         "admin": "https://admin.hugotopg.com",
         "source": null
       },
-      "stats": [
-        {
-          "value": "2",
-          "label": "live deployments (site + admin)"
-        },
-        {
-          "value": "18",
-          "label": "Postgres tables with RLS"
-        },
-        {
-          "value": "65+",
-          "label": "typed API functions"
-        },
-        {
-          "value": "10",
-          "label": "admin screens"
-        }
-      ],
+      "impact": "Streamers can run their offers and giveaways themselves, with duplicate entries flagged so prizes go to real people. New brands can reuse the same platform.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Architecture",
@@ -899,6 +938,26 @@
         {
           "label": "Fraud & analytics",
           "text": "Duplicate entries flagged by IP and device fingerprint; click-through dashboard with server-rendered SVG sparklines."
+        },
+        {
+          "label": "Public site",
+          "text": "The casinos, giveaways, raffles, leaderboard and wheel pages of HugoToPG, built to the design."
+        },
+        {
+          "label": "Prize draws",
+          "text": "Staff play the real draw from the admin panel, and the reveal runs on the site behind an admin login."
+        },
+        {
+          "label": "Leaderboards",
+          "text": "Live leaderboards from an outside partner's API, with an example board until there is data."
+        },
+        {
+          "label": "Editable content",
+          "text": "Site wording, menus, social links, media and icons can be changed in the admin panel."
+        },
+        {
+          "label": "Sign-in",
+          "text": "One shared login for the site and admin, with sessions that renew safely when several requests arrive at once."
         }
       ],
       "images": [
@@ -922,7 +981,7 @@
       "title": "Prostrive Corporate Marketing Site",
       "tagline": "Marketing site for a software company",
       "summary": "A 53-page marketing site with a CMS, so the marketing team ships pages, posts and job listings without a developer.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "SvelteKit 2",
@@ -936,32 +995,18 @@
         "live": "https://prostrive.io",
         "source": null
       },
+      "impact": "The marketing team publishes pages, posts and job listings without waiting for a developer, on a site built to load fast and be found on Google.",
       "stats": [
-        {
-          "value": "53",
-          "label": "pages"
-        },
-        {
-          "value": "439",
-          "label": "components"
-        },
-        {
-          "value": "17",
-          "label": "Sanity schema types"
-        },
         {
           "value": "~300ms",
           "label": "less Total Blocking Time"
         }
       ],
+      "contribution": "shared",
       "points": [
         {
-          "label": "Build",
-          "text": "25 service pages, a blog, portfolio and careers, in a pnpm workspace alongside the CMS Studio."
-        },
-        {
           "label": "CMS",
-          "text": "17 Sanity schema types cover page copy, SEO metadata, blog posts and job listings, with reusable CTA blocks."
+          "text": "Page copy, SEO fields and call-to-action blocks are managed in Sanity, so the marketing team can change them without a deploy."
         },
         {
           "label": "Performance",
@@ -970,6 +1015,30 @@
         {
           "label": "Technical SEO",
           "text": "JSON-LD, a sitemap built from live routes and CMS content, breadcrumbs and 301 redirects, to an external agency's audits."
+        },
+        {
+          "label": "Service pages",
+          "text": "Most of the service and hiring pages, including a rebuild of ten service pages from the client's new copy."
+        },
+        {
+          "label": "Team configurator",
+          "text": "A step-by-step tool where visitors put together the development team they need."
+        },
+        {
+          "label": "Careers",
+          "text": "The job listing pages with departments, filters and a \"load more\" button, managed in the CMS."
+        },
+        {
+          "label": "Portfolio and blog",
+          "text": "Portfolio overview and detail pages, author pages, and a blog with a table of contents and call-to-action banners."
+        },
+        {
+          "label": "Contact",
+          "text": "The contact form with email delivery and the contact page."
+        },
+        {
+          "label": "Accessible navigation",
+          "text": "A menu with its links in the server HTML, so it works without JavaScript, plus breadcrumbs that follow the page structure."
         }
       ],
       "images": [
@@ -1001,6 +1070,7 @@
         "live": "https://essu-ssc.vercel.app",
         "source": null
       },
+      "impact": "It replaced manual attendance and fine tracking for the student council, so officers spend far less time on paperwork.",
       "stats": [
         {
           "value": "~6,000",
@@ -1011,6 +1081,7 @@
           "label": "less admin work"
         }
       ],
+      "contribution": null,
       "points": [
         {
           "label": "Database",
@@ -1073,12 +1144,14 @@
           "href": "/work/gesture-smart-home/capstone-paper.pdf"
         }
       },
+      "impact": "People who find switches hard to reach or use can control their home with hand gestures they choose themselves, even without internet.",
       "stats": [
         {
           "value": "92.83",
           "label": "SUS usability score (Grade A)"
         }
       ],
+      "contribution": null,
       "points": [
         {
           "label": "Computer vision",
@@ -1132,7 +1205,7 @@
       "title": "Status Pro recruitment website",
       "tagline": "Recruitment site with 800+ vacancies",
       "summary": "Recruitment site with 800+ vacancies grouped by professional domain, where candidates search, save and apply for jobs.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "WordPress",
@@ -1146,40 +1219,21 @@
         "live": "https://status-pro.paddap.dev",
         "source": null
       },
-      "stats": [
-        {
-          "value": "802",
-          "label": "vacancies"
-        },
-        {
-          "value": "41",
-          "label": "content blocks"
-        },
-        {
-          "value": "42",
-          "label": "field groups"
-        },
-        {
-          "value": "10",
-          "label": "domain landing pages"
-        }
-      ],
+      "impact": "Candidates can browse jobs by professional field and get an alert when new ones come in.",
+      "stats": [],
+      "contribution": "shared",
       "points": [
         {
-          "label": "Integrations",
-          "text": "Applications go to Bullhorn through a Gravity Forms integration. The RecruitNow form switches on per job once the job has a RecruitNow ID."
+          "label": "Theme setup",
+          "text": "Set up the site's first theme version, with page sections as reusable blocks."
         },
         {
-          "label": "Content model",
-          "text": "Each professional domain is a taxonomy term with its own landing page, kept in sync when terms are added or removed."
+          "label": "Homepage",
+          "text": "A homepage that snaps from section to section while scrolling, with the header laid over the first one."
         },
         {
-          "label": "Job detail",
-          "text": "Job pages show a travel-time block using Google Directions, so candidates see the commute before they apply."
-        },
-        {
-          "label": "Architecture",
-          "text": "Full Site Editing theme with 41 ACF blocks whose fields are defined in code, styled with Tailwind 4 compiled by Vite."
+          "label": "Job alerts and content",
+          "text": "The job alert, content and events sections, with the alert managed from the site settings."
         }
       ],
       "images": [
@@ -1196,7 +1250,7 @@
       "title": "Space'M Online agency website rebuild",
       "tagline": "Marketing site for an SEO agency",
       "summary": "Marketing site for an SEO agency with services, case studies, listicles, events and downloadable resources.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "WordPress",
@@ -1210,40 +1264,45 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "88",
-          "label": "content blocks"
-        },
-        {
-          "value": "26",
-          "label": "render components"
-        },
-        {
-          "value": "5",
-          "label": "content types"
-        },
-        {
-          "value": "246",
-          "label": "commits"
-        }
-      ],
+      "impact": "The agency's team can change menus, forms and call-to-action buttons themselves, and track sign-ups from every newsletter form.",
+      "stats": [],
+      "contribution": "shared",
       "points": [
         {
-          "label": "Architecture",
-          "text": "Block theme where each of the 88 blocks is a folder with its own fields, template and styles, auto-loaded at boot. No block is registered by hand."
+          "label": "Lead forms",
+          "text": "Newsletter and proposal forms connected to Kit and Jotform, with sign-up tracking. Any button can open the proposal form in a popup."
         },
         {
-          "label": "Migration",
-          "text": "Rebuilt from a job-board theme one module at a time, with the old code kept in legacy folders so the site stayed usable during the switch."
+          "label": "Editable menus",
+          "text": "The mega menu, its columns and its call-to-action are managed from the WordPress menu screen."
         },
         {
-          "label": "Content",
-          "text": "Long-form article pages with a sticky table of contents, scroll-spy highlighting, footnote anchors and a per-article sidebar CTA."
+          "label": "Speed and SEO",
+          "text": "Self-hosted fonts, WebP images and cacheable assets, plus a schema markup field on every page and post."
         },
         {
-          "label": "Design",
-          "text": "Built from Figma with the design cached in the repo, so every module can be checked against the source without new design API calls."
+          "label": "Pages from Figma",
+          "text": "About, Contact, Team, Social Channels, Events, legal and 404 pages, built for desktop and phones."
+        },
+        {
+          "label": "Navigation",
+          "text": "The desktop mega menu and the mobile menu, with animated opening and a header that hides while scrolling down."
+        },
+        {
+          "label": "Case studies and listicles",
+          "text": "Index pages for case studies and listicles, with cards built from what each item stores."
+        },
+        {
+          "label": "Authors",
+          "text": "Author profiles with their own page, a summary box under each post and links to the team page."
+        },
+        {
+          "label": "Article tools",
+          "text": "Ten call-to-action blocks for articles, tables, a sticky table of contents and a sidebar chosen per article."
+        },
+        {
+          "label": "Testimonials",
+          "text": "One shared list of client testimonials that every page section can use."
         }
       ],
       "images": [
@@ -1274,24 +1333,9 @@
         "live": "https://haystackpeople.nl",
         "source": null
       },
-      "stats": [
-        {
-          "value": "3,348",
-          "label": "vacancies"
-        },
-        {
-          "value": "2",
-          "label": "languages"
-        },
-        {
-          "value": "44",
-          "label": "content templates"
-        },
-        {
-          "value": "21",
-          "label": "page modules"
-        }
-      ],
+      "impact": "Candidates and employers each get their own path, in Dutch or English, with vacancies that come straight from the recruitment system.",
+      "stats": [],
+      "contribution": "unconfirmed",
       "points": [
         {
           "label": "Integration",
@@ -1335,16 +1379,9 @@
         "live": null,
         "source": "https://github.com/jersoncaibog/essu-ccs-entrance-exam"
       },
-      "stats": [
-        {
-          "value": "20",
-          "label": "random questions per attempt"
-        },
-        {
-          "value": "10 min",
-          "label": "timed exam"
-        }
-      ],
+      "impact": "Applicants take the entrance exam online and get their result right away, so there are no papers to check.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Exam engine",
@@ -1403,24 +1440,9 @@
         "live": "https://elstar-dynamics.com",
         "source": null
       },
-      "stats": [
-        {
-          "value": "20",
-          "label": "pages"
-        },
-        {
-          "value": "199",
-          "label": "page sections"
-        },
-        {
-          "value": "162",
-          "label": "content templates"
-        },
-        {
-          "value": "11",
-          "label": "custom post types"
-        }
-      ],
+      "impact": "Editors can build pages without touching code, and candidates can save jobs, set alerts and estimate their salary in one place.",
+      "stats": [],
+      "contribution": "unconfirmed",
       "points": [
         {
           "label": "Architecture",
@@ -1449,7 +1471,7 @@
       "title": "VerzendNL",
       "tagline": "Client platform built at Prostrive",
       "summary": "Client platform built at Prostrive, from architecture to deployment.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2025",
       "stack": [
         "React",
@@ -1460,11 +1482,29 @@
         "live": "https://verzend-nl.vercel.app",
         "source": null
       },
+      "impact": "Visitors from any country can reach the company through one contact form that handles international phone numbers.",
       "stats": [],
+      "contribution": "shared",
       "points": [
         {
-          "label": "Full-stack delivery",
-          "text": "Built with React, Next.js and Tailwind CSS from architecture to deployment, in an Agile team with designers and QA."
+          "label": "Pages",
+          "text": "The home and contact pages in Next.js and Tailwind CSS, from reusable components, adapted for phones."
+        },
+        {
+          "label": "Contact form",
+          "text": "Validated form with a country code picker. Messages are sent by email through Postmark."
+        },
+        {
+          "label": "Cookie consent",
+          "text": "A consent dialog where visitors choose which cookies they allow."
+        },
+        {
+          "label": "Design system",
+          "text": "Shared colours, buttons, badges and cards that the pages are built from."
+        },
+        {
+          "label": "Launch details",
+          "text": "Page metadata, favicons, sharper images and fixes for iPhones."
         }
       ],
       "images": [
@@ -1496,16 +1536,9 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "276",
-          "label": "commits"
-        },
-        {
-          "value": "2",
-          "label": "ways to check in"
-        }
-      ],
+      "impact": "It showed that attendance could be taken with a quick scan instead of a paper list, and led to the version the student council uses.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Version 1",
@@ -1546,24 +1579,9 @@
         "live": "https://treffers-groep.paddap.dev",
         "source": null
       },
-      "stats": [
-        {
-          "value": "58",
-          "label": "page modules"
-        },
-        {
-          "value": "140",
-          "label": "content templates"
-        },
-        {
-          "value": "44",
-          "label": "query views"
-        },
-        {
-          "value": "11",
-          "label": "custom post types"
-        }
-      ],
+      "impact": "Candidates can estimate their salary before they apply and don't need a CV ready, because the site makes one from their answers.",
+      "stats": [],
+      "contribution": "unconfirmed",
       "points": [
         {
           "label": "Integration",
@@ -1603,7 +1621,9 @@
         "live": "https://lumatask.vercel.app",
         "source": null
       },
+      "impact": null,
       "stats": [],
+      "contribution": "unconfirmed",
       "points": [
         {
           "label": "Full-stack delivery",
@@ -1638,16 +1658,9 @@
         "live": null,
         "source": "https://github.com/jersoncaibog/temp-forecast-simulator-webapp"
       },
-      "stats": [
-        {
-          "value": "123",
-          "label": "years of temperature records"
-        },
-        {
-          "value": "2",
-          "label": "prediction models"
-        }
-      ],
+      "impact": "It turns more than a century of climate records into a chart anyone can read, with a forecast for the year they pick.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Models",
@@ -1700,7 +1713,9 @@
         "live": "https://grace-v1.vercel.app",
         "source": "https://github.com/jersoncaibog/grace-portfolio"
       },
+      "impact": "She can update her own experience and skills in one file, without changing any code.",
       "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Animation",
@@ -1759,24 +1774,9 @@
         "live": "https://effectzorg.nl",
         "source": null
       },
-      "stats": [
-        {
-          "value": "37",
-          "label": "ACF blocks"
-        },
-        {
-          "value": "13",
-          "label": "reusable components"
-        },
-        {
-          "value": "8",
-          "label": "site templates"
-        },
-        {
-          "value": "7",
-          "label": "job taxonomies"
-        }
-      ],
+      "impact": "Healthcare workers can search for jobs within a distance they are willing to travel, and save them without making an account.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Module system",
@@ -1793,6 +1793,26 @@
         {
           "label": "Saved jobs",
           "text": "Visitors save vacancies to localStorage with no account. A JS card builder mirrors the PHP one so saved and live listings render identically."
+        },
+        {
+          "label": "Recruiter system link",
+          "text": "The RecruitNow application form, restyled to match the site, with its events logged."
+        },
+        {
+          "label": "Job pages",
+          "text": "Vacancy pages editors can change, with recruiter profiles, recently viewed jobs and related sections."
+        },
+        {
+          "label": "Site settings",
+          "text": "Footer, forms, map key and review widget are managed in one settings screen."
+        },
+        {
+          "label": "Job alerts",
+          "text": "A job alert form that opens in a popup and works on phones."
+        },
+        {
+          "label": "Block generator",
+          "text": "A script that creates a new page block with all its files, so new sections start the same way."
         }
       ],
       "images": [
@@ -1825,16 +1845,9 @@
         "live": null,
         "source": "https://github.com/jersoncaibog/MERN-Chat-App"
       },
-      "stats": [
-        {
-          "value": "5",
-          "label": "MongoDB models"
-        },
-        {
-          "value": "12",
-          "label": "API routes"
-        }
-      ],
+      "impact": "A learning project that covers what most apps need: secure sign-in, a database and an API behind a simple interface.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Data model",
@@ -1877,24 +1890,9 @@
         "live": "https://werkenbijcentiv.nl",
         "source": null
       },
-      "stats": [
-        {
-          "value": "52",
-          "label": "page modules"
-        },
-        {
-          "value": "32",
-          "label": "query views"
-        },
-        {
-          "value": "6",
-          "label": "custom post types"
-        },
-        {
-          "value": "6",
-          "label": "custom taxonomies"
-        }
-      ],
+      "impact": "Candidates find the right job with one search box, and vacancies reach job boards automatically.",
+      "stats": [],
+      "contribution": "unconfirmed",
       "points": [
         {
           "label": "Architecture",
@@ -1941,12 +1939,9 @@
         "live": null,
         "source": "https://github.com/jersoncaibog/PotatoChat"
       },
-      "stats": [
-        {
-          "value": "7",
-          "label": "days from first to last commit"
-        }
-      ],
+      "impact": "Messages show up the moment they are sent, so a conversation feels live.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Real-time",
@@ -1979,7 +1974,9 @@
         "live": null,
         "source": null
       },
+      "impact": "The car protects itself: it stops before it hits something, even if the driver keeps going.",
       "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Safety stop",
@@ -2014,7 +2011,7 @@
       "title": "RAS Recruitment website",
       "tagline": "Recruitment agency site with jobs by sector",
       "summary": "Recruitment agency site where candidates browse jobs by sector and apply, and employers learn about the agency's services.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "WordPress",
@@ -2028,36 +2025,25 @@
         "live": "https://ras-recruitment.paddap.dev",
         "source": null
       },
-      "stats": [
-        {
-          "value": "44",
-          "label": "content blocks"
-        },
-        {
-          "value": "42",
-          "label": "field groups"
-        },
-        {
-          "value": "15",
-          "label": "render components"
-        },
-        {
-          "value": "3",
-          "label": "ATS connectors"
-        }
-      ],
+      "impact": "The agency got a redesigned site that works better on phones, with a blog it can update itself.",
+      "stats": [],
+      "contribution": "shared",
       "points": [
         {
-          "label": "Integration",
-          "text": "ATS plugin with a connector registry covering 3 applicant tracking systems, syncing jobs every hour through WP-Cron."
+          "label": "Redesign",
+          "text": "A redesign of the theme's pages and sections, with layouts fixed for both phones and desktop."
         },
         {
-          "label": "Search",
-          "text": "Job filters run through a custom REST endpoint with sanitised parameters, so the results update without a page reload."
+          "label": "Blog",
+          "text": "A blog with its own content type, managed in WordPress."
         },
         {
-          "label": "Architecture",
-          "text": "Full Site Editing theme with ACF blocks whose fields are defined in code, plus Tailwind 4 compiled by Vite into one committed stylesheet."
+          "label": "Forms",
+          "text": "Improved application and callback forms."
+        },
+        {
+          "label": "Job cards and 404",
+          "text": "Updated job cards, an FAQ accordion and a custom 404 page."
         }
       ],
       "images": [
@@ -2087,24 +2073,9 @@
         "live": "https://werkenbijcuramare.nl",
         "source": null
       },
-      "stats": [
-        {
-          "value": "73",
-          "label": "vacancies"
-        },
-        {
-          "value": "58",
-          "label": "employee stories"
-        },
-        {
-          "value": "40",
-          "label": "content templates"
-        },
-        {
-          "value": "5",
-          "label": "taxonomies"
-        }
-      ],
+      "impact": "Candidates can narrow jobs down to a workplace near them and create a CV on the site, so applying takes less preparation.",
+      "stats": [],
+      "contribution": "unconfirmed",
       "points": [
         {
           "label": "Integration",
@@ -2147,24 +2118,9 @@
         "live": "https://clubgeist.nl",
         "source": null
       },
-      "stats": [
-        {
-          "value": "17",
-          "label": "pages"
-        },
-        {
-          "value": "44",
-          "label": "case studies"
-        },
-        {
-          "value": "288",
-          "label": "case modules"
-        },
-        {
-          "value": "2",
-          "label": "languages"
-        }
-      ],
+      "impact": "The agency can publish a new case in its own style by combining ready-made sections, without a developer.",
+      "stats": [],
+      "contribution": "unconfirmed",
       "points": [
         {
           "label": "Case studies",
@@ -2207,24 +2163,9 @@
         "live": "https://aureaimaging.com",
         "source": null
       },
-      "stats": [
-        {
-          "value": "10",
-          "label": "pages"
-        },
-        {
-          "value": "63",
-          "label": "blog modules"
-        },
-        {
-          "value": "6",
-          "label": "custom post types"
-        },
-        {
-          "value": "2",
-          "label": "languages"
-        }
-      ],
+      "impact": "The team can publish articles in two languages with mixed text, images and layouts, without a developer.",
+      "stats": [],
+      "contribution": "unconfirmed",
       "points": [
         {
           "label": "Blog system",
@@ -2249,7 +2190,7 @@
       "title": "GoodRecruit recruitment agency website",
       "tagline": "Recruitment site for finance, HR and sales",
       "summary": "Website for a recruitment agency in Finance, HR and Sales, with job listings, applications and job alerts.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "WordPress (block theme)",
@@ -2264,36 +2205,33 @@
         "live": "https://goodrecruit.paddap.dev",
         "source": null
       },
-      "stats": [
-        {
-          "value": "22",
-          "label": "block modules"
-        },
-        {
-          "value": "7",
-          "label": "page templates"
-        },
-        {
-          "value": "16",
-          "label": "shared components"
-        },
-        {
-          "value": "28",
-          "label": "commits"
-        }
-      ],
+      "impact": "Candidates can filter jobs and load more without a page reload, and set an alert for new ones.",
+      "stats": [],
+      "contribution": "shared",
       "points": [
         {
-          "label": "Architecture",
-          "text": "Each section is a self-contained block module that is loaded automatically, so new sections need no wiring."
+          "label": "Job search",
+          "text": "A job overview filtered by level, hours and location that loads more results without a page reload."
         },
         {
-          "label": "Content model",
-          "text": "Custom post types, options and seed content are defined in code, so a fresh install comes up with the full structure."
+          "label": "Job pages",
+          "text": "The single-job page with its application form, plus the recent jobs and job alert sections."
         },
         {
-          "label": "Job flow",
-          "text": "Job overviews, a single-job template, applications, open applications and job alerts make up the candidate journey."
+          "label": "Theme setup",
+          "text": "Set up the theme and the tool that fills a fresh install with starting content."
+        },
+        {
+          "label": "Homepage hero",
+          "text": "A heading that cycles through words, matching the style of the logo."
+        },
+        {
+          "label": "International phone field",
+          "text": "Application forms with a country picker that starts on the Netherlands."
+        },
+        {
+          "label": "Content sections",
+          "text": "Text and FAQ sections, and a hero on every inner page."
         }
       ],
       "images": [
@@ -2310,7 +2248,7 @@
       "title": "JIT Staffing staffing agency website",
       "tagline": "Staffing agency site with job listings",
       "summary": "Website for a staffing agency, where candidates browse jobs, save favourites and apply.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "WordPress (block theme)",
@@ -2325,32 +2263,25 @@
         "live": "https://jitstaffing.paddap.dev",
         "source": null
       },
-      "stats": [
-        {
-          "value": "35",
-          "label": "block modules"
-        },
-        {
-          "value": "8",
-          "label": "page templates"
-        },
-        {
-          "value": "14",
-          "label": "shared components"
-        }
-      ],
+      "impact": "Candidates apply step by step instead of facing one long form, and can set an alert for new jobs.",
+      "stats": [],
+      "contribution": "shared",
       "points": [
         {
-          "label": "Architecture",
-          "text": "35 block modules, the largest set in this theme family, covering carousels, sliders, expanding rows and tabbed job blocks."
+          "label": "Design system",
+          "text": "The site's colours, type and shared components, including its dark theme."
         },
         {
-          "label": "Job flow",
-          "text": "Job listings, job details, related jobs, favourites, a callback form and a step-by-step application process."
+          "label": "Page blocks",
+          "text": "New blocks for the pages, such as card carousels, accordions and media sections."
         },
         {
-          "label": "Integrations",
-          "text": "Google Reviews and Gravity Forms are built into the page modules."
+          "label": "Job alerts",
+          "text": "Job alerts that open in a popup from the page."
+        },
+        {
+          "label": "Application form",
+          "text": "A step-by-step application form built from shared form components."
         }
       ],
       "images": [
@@ -2367,7 +2298,7 @@
       "title": "DirectVacature job board",
       "tagline": "Job board for job seekers and employers",
       "summary": "Job board that connects job seekers with employers, with vacancy search, favourites and employer profiles.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "WordPress (block theme)",
@@ -2382,32 +2313,21 @@
         "live": "https://directvacature.paddap.dev",
         "source": null
       },
-      "stats": [
-        {
-          "value": "24",
-          "label": "block modules"
-        },
-        {
-          "value": "9",
-          "label": "page templates"
-        },
-        {
-          "value": "19",
-          "label": "shared components"
-        }
-      ],
+      "impact": "It gave the team a working base, with ready page sections and a content guide, to build the rest of the job board on.",
+      "stats": [],
+      "contribution": "shared",
       "points": [
         {
-          "label": "Two-sided",
-          "text": "Separate flows for job seekers and employers, including employer sign-up and an employer profile template."
+          "label": "Theme setup",
+          "text": "Set up the first version of the theme that the rest of the site was built on."
         },
         {
-          "label": "Job seeker tools",
-          "text": "Saved favourite jobs, similar-job suggestions, job alerts and open applications."
+          "label": "Page content guide",
+          "text": "A guide and a builder for filling pages with content from code, so each environment starts with the same pages."
         },
         {
-          "label": "Architecture",
-          "text": "24 self-contained block modules with dedicated templates for jobs, employers and content pages."
+          "label": "Stats section",
+          "text": "A rebuilt highlights section that shows key numbers in one row."
         }
       ],
       "images": [
@@ -2437,24 +2357,9 @@
         "live": "https://workinsociety.com",
         "source": null
       },
-      "stats": [
-        {
-          "value": "48",
-          "label": "content templates"
-        },
-        {
-          "value": "20",
-          "label": "page modules"
-        },
-        {
-          "value": "9",
-          "label": "query views"
-        },
-        {
-          "value": "24",
-          "label": "vacancies"
-        }
-      ],
+      "impact": "Candidates hear about new jobs through alerts, and editors can build pages without code.",
+      "stats": [],
+      "contribution": "unconfirmed",
       "points": [
         {
           "label": "Architecture",
@@ -2479,7 +2384,7 @@
       "title": "DBI Professionals website",
       "tagline": "Job board for finance and credit management",
       "summary": "Job board and company site for a finance and credit management staffing agency, built for candidates and hiring clients.",
-      "role": "Full Stack Developer, Prostrive BV",
+      "role": "Full Stack Developer, Prostrive BV (team project)",
       "year": "2026",
       "stack": [
         "WordPress",
@@ -2493,40 +2398,25 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "16",
-          "label": "content blocks"
-        },
-        {
-          "value": "2",
-          "label": "custom post types"
-        },
-        {
-          "value": "7",
-          "label": "taxonomies"
-        },
-        {
-          "value": "12",
-          "label": "data seeders"
-        }
-      ],
+      "impact": "Editors can build pages with cases, FAQs and job alerts themselves.",
+      "stats": [],
+      "contribution": "shared",
       "points": [
         {
-          "label": "Architecture",
-          "text": "Each page section is a self-registering ACF block: a folder with block.json, fields defined in PHP and a Tailwind template, so fields ship with the code."
+          "label": "Page sections",
+          "text": "The image and text, FAQ, selling points, content overview, logo and open application sections."
         },
         {
-          "label": "Job data",
-          "text": "Vacancies are a custom post type with 6 taxonomies. One card-data function feeds both the server-rendered lists and a filterable REST endpoint."
+          "label": "Cases",
+          "text": "A Cases section with sectors and employment types shared across content, and related items on each page."
         },
         {
-          "label": "Content seeding",
-          "text": "A wp-admin Seed Runner builds pages, menus, forms and demo jobs from code, so staging needs no shell access. Page seeds skip pages already edited."
+          "label": "Job alerts",
+          "text": "The job alert section, placed on its pages by the site's content seeder."
         },
         {
-          "label": "Integrations",
-          "text": "Applications run through the RecruitNow ATS widgets, which load only on pages that contain the apply or enrollment blocks."
+          "label": "Safe content setup",
+          "text": "The Cases page can create itself and its links on any environment, and is safe to run again."
         }
       ],
       "images": [
@@ -2558,7 +2448,9 @@
         "live": null,
         "source": null
       },
+      "impact": "Students check in with one tap, and staff see visits as they happen.",
       "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Check-in",
@@ -2592,12 +2484,9 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "6%",
-          "label": "interest on the balance"
-        }
-      ],
+      "impact": "Borrowers can request loans and see what they still owe without asking staff.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "RFID sign-in",
@@ -2631,12 +2520,9 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "4",
-          "label": "database tables"
-        }
-      ],
+      "impact": "The store can see at a glance who has paid, who is late and how much is still owed.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Installments",
@@ -2671,12 +2557,9 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "3",
-          "label": "user roles"
-        }
-      ],
+      "impact": "Passengers pay by tapping a card, so there is no cash or change to handle on the trip.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Fare cards",
@@ -2714,12 +2597,9 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "3",
-          "label": "subscription plans"
-        }
-      ],
+      "impact": "The business can see which customers still have to pay each month, instead of checking records by hand.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Plans",
@@ -2753,7 +2633,9 @@
         "live": null,
         "source": null
       },
+      "impact": "Staff open a patient's full history with one tap, instead of searching through folders.",
       "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Patients",
@@ -2787,7 +2669,9 @@
         "live": null,
         "source": null
       },
+      "impact": "Staff scan a part to see its price, shelf and stock, instead of searching for it.",
       "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Stock",
@@ -2822,12 +2706,9 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "4",
-          "label": "database tables"
-        }
-      ],
+      "impact": "Staff open a student's grades and attendance with one tap, instead of looking up the record.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "RFID lookup",
@@ -2861,12 +2742,9 @@
         "live": null,
         "source": null
       },
-      "stats": [
-        {
-          "value": "5 min",
-          "label": "duplicate check-in cooldown"
-        }
-      ],
+      "impact": "The library gets a clean visit record, because double taps are ignored and students can be added all at once.",
+      "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Check-in",
@@ -2900,7 +2778,9 @@
         "live": null,
         "source": null
       },
+      "impact": "Staff scan an appliance to see whose it is and how far the repair is, so nothing gets mixed up.",
       "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "RFID tags",
@@ -2935,7 +2815,9 @@
         "live": null,
         "source": null
       },
+      "impact": "Staff see right away if a membership has expired when someone checks in.",
       "stats": [],
+      "contribution": null,
       "points": [
         {
           "label": "Check-in",

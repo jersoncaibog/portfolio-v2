@@ -28,12 +28,15 @@ Then write one JSON object in exactly this shape:
   "slug": "kebab-case-url-name",
   "name": "Short card name",
   "title": "Full project title",
+  "tagline": "What it is in 3 to 7 words",
   "summary": "One sentence: what it is and who it's for.",
   "role": "My role, Company",
   "year": "2026",
   "stack": ["Framework 1", "Language", "Database", "Hosting"],
   "links": { "live": "https://… or null", "source": "https://… or null" },
-  "stats": [{ "value": "8", "label": "production deployments" }],
+  "impact": "One or two sentences: why it matters to the people who use it.",
+  "stats": [{ "value": "80%", "label": "less admin work" }],
+  "contribution": null,
   "points": [{ "label": "Architecture", "text": "One or two sentences." }],
   "skills": [
     {
@@ -69,11 +72,17 @@ Rules for each field:
   preview hosts. If you can't find one, set it to `null` and ask me for the
   live URL at the end. `source` only if the git remote is a public repo,
   otherwise `null`.
-- **stats**: 0 to 4 numbers that show scale, each counted from the code, such
-  as pages or routes, database tables, API endpoints, components, records in
-  a data file, or test count. Short lowercase labels. Only use numbers you
-  actually counted, and tell me at the end how you counted each one.
-- **points**: 1 to 4 items. Each has a 1–3 word label (Architecture, Data
+- **impact**: one or two plain sentences on what gets easier, faster or safer
+  for the people who use it. Only what the code or README supports. Don't
+  promise results nobody measured.
+- **stats**: 0 to 4 measured results, such as time saved, users served or load
+  time. Never how much was built (endpoints, tables, tests, components). Most
+  projects have none: use `[]`, and tell me where each number comes from.
+- **contribution**: check the git history. `null` if I built it (nearly) alone,
+  `"shared"` if others built part of it. For a shared project, points and
+  impact cover only things I made myself, most relevant first, backed by
+  my own commits. Never list a teammate's work.
+- **points**: 1 to 10 items, more for bigger projects. Each has a 1–3 word label (Architecture, Data
   pipeline, Security, Performance…) and one or two plain sentences, at most
   about 160 characters, about what was built and why it matters. Pick what
   an engineer reviewing my work would find interesting. Don't repeat the

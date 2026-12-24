@@ -18,7 +18,7 @@ Personal portfolio site: profile, skills, experience and 46 projects with case s
 |---|---|
 | `/` | Hero, about, skills, experience and education, and the featured projects |
 | `/projects` | Every project, sortable by relevance or date (`?sort=date`) |
-| `/work/<slug>` | Case study: links, image gallery, role, stack, stats and what was built |
+| `/work/<slug>` | Case study: links, image gallery, role, stack, the result and what was built |
 
 ## Editing content
 
@@ -31,7 +31,7 @@ Each entry in `work` becomes a card, a row in `/projects` and a case study page.
 - `slug`, `name`, `title`, `tagline` (a few words, shown on cards), `summary`, `role`, `year`, `org`
 - `stack`: the full stack on the case study. The projects list shows the logos of its first items.
 - `links`: `live`, `source`, and optionally `admin` and a `document` (label and href, for example a PDF)
-- `stats`: `{ value, label }` numbers. `points`: `{ label, text }` highlights.
+- `impact`: why it matters to the people who use it. `stats`: `{ value, label }` measured results only, not counts of what was built. `points`: `{ label, text }` highlights. `contribution`: `"shared"` for team projects, where points list only my own work.
 - `images`: `{ src, alt, caption? }`. The first image is the thumbnail.
 - `featured: true` puts a project on the homepage. Without any, the first 6 are shown.
 

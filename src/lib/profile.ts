@@ -18,7 +18,12 @@ export type Work = {
     source: string | null;
     document?: { label: string; href: string } | null;
   };
+  /** Why it matters to the people who use it. */
+  impact: string | null;
+  /** Measured results only, not how much was built. */
   stats: { value: string; label: string }[];
+  /** "shared": points list only Jerson's own work. "unconfirmed": his part isn't known yet, so the page doesn't claim it. null: built by him. */
+  contribution: "shared" | "unconfirmed" | null;
   points: { label: string; text: string }[];
   images: WorkImage[];
   featured?: boolean;

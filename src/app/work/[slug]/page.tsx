@@ -10,6 +10,8 @@ import { TrackedLink } from "@/components/tracked-link";
 import { BUTTON_OUTLINE, BUTTON_SOLID, Heading, order, PAD, PANEL } from "@/components/ui";
 import { getNextWork, getWork, profile, work } from "@/lib/profile";
 
+const POINTS_HEADING = { own: "What I built", shared: "My contribution", unconfirmed: "About the project" };
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -77,6 +79,13 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
             <Detail label="Stack">{item.stack.join(", ")}</Detail>
           </dl>
 
+          {item.impact && (
+            <section className={PAD}>
+              <Heading>The result</Heading>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted">{item.impact}</p>
+            </section>
+          )}
+
           {item.stats.length > 0 && (
             <ul className={`${PAD} grid grid-cols-2 gap-x-6 gap-y-6 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none`}>
               {item.stats.map((stat) => (
@@ -90,7 +99,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
 
           <Reveal>
             <section className={PAD}>
-              <Heading>What I built</Heading>
+              <Heading>{POINTS_HEADING[item.contribution ?? "own"]}</Heading>
               <ul className="mt-6 flex flex-col gap-6">
                 {item.points.map((point) => (
                   <li key={point.label}>
