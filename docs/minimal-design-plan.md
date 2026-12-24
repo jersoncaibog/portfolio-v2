@@ -27,7 +27,7 @@ What exists today: 40 projects (6 featured), 2 roles, 1 degree, 18 featured skil
 | Intro | Photo, name, title, one headline, two buttons | Decided |
 | Projects | 6 featured projects as image cards, link to all 40 | Decided |
 | Experience | Prostrive BV roles and ESSU degree, one line each | Decided |
-| Skills | The 18 featured technologies as flat, thin-bordered rounded tiles with grey icons that turn brand colour on hover; name shown on hover, keyboard focus and tap | Decided |
+| Technologies | The 18 featured technologies as flat, thin-bordered rounded tiles with grey icons that turn brand colour on hover; name shown on hover, keyboard focus and tap | Decided |
 | Contact | Text links: email, GitHub, LinkedIn (no phone) | Decided |
 
 ### Headline

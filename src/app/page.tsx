@@ -43,8 +43,8 @@ export default function Home() {
 
       <Reveal>
         <div className={`${PANEL} enter divide-y divide-line`} style={order(2)}>
-          <section id="skills" className={`${PAD} scroll-mt-4`}>
-            <Heading>Skills</Heading>
+          <section id="technologies" className={`${PAD} scroll-mt-4`}>
+            <Heading>Technologies</Heading>
             <ul className="mt-6 grid grid-cols-6 gap-2 sm:grid-cols-9">
               {profile.featuredSkills.map((skill, i) => (
                 // Hover is tracked here, not on the tile, so it doesn't flicker as the tile lifts off the cursor.
