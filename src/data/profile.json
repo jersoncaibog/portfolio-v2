@@ -387,7 +387,12 @@
           "text": "One codebase serves Telegram, a Svelte PWA with voice, a Tauri desktop app for Mac and Windows, and a CLI. Chat sessions, memory and spend are shared."
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/work/atlas/app.webp",
+          "alt": "ATLAS app in voice mode, with a chat, an open code file and the side panels"
+        }
+      ],
       "org": "Personal project",
       "featured": true
     },
@@ -452,7 +457,12 @@
           "text": "Staff build and edit in-app tours in the admin app, and customers see them in the live product without a new deploy."
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/work/fimpact/1.webp",
+          "alt": "Fimpact customer dashboard with the wallet balance and a pending investment"
+        }
+      ],
       "org": "Prostrive BV",
       "featured": true
     },
@@ -517,7 +527,12 @@
           "text": "Teachers accept a versioned agreement. If a new version is published while they are accepting, they are asked again without a reload."
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/work/handson/1.webp",
+          "alt": "HandsOn workshop search with results and a map of Portugal"
+        }
+      ],
       "org": "Prostrive BV",
       "featured": true
     },
@@ -652,7 +667,12 @@
           "text": "Each push to main builds Docker images, deploys them, runs a smoke test and rolls back automatically if it fails."
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/work/vehisell/1.webp",
+          "alt": "Vehisell overview with open tasks, transfer requests and vehicles per status"
+        }
+      ],
       "org": "Prostrive BV",
       "featured": true
     },
