@@ -42,94 +42,96 @@ export default function Home() {
       </section>
 
       <Reveal>
-        <section id="projects" className={`${PANEL} ${PAD} enter scroll-mt-4`} style={order(2)}>
-          <div className="flex items-center justify-between gap-4">
-            <Heading>Projects</Heading>
-            <Link href="/projects" className="group flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-fg">
-              View all
-              <span className="flex size-8 items-center justify-center rounded-full border border-line transition-colors group-hover:border-line-strong">
-                <ArrowRightIcon size={14} />
-              </span>
-            </Link>
-          </div>
-          <ul className="mt-6 grid gap-x-4 gap-y-7 sm:grid-cols-2">
-            {featuredWork.map((item) => {
-              const cover = item.images[0];
-              return (
-                <li key={item.slug}>
-                  <Link href={`/work/${item.slug}`} className="group block">
-                    <div className="relative aspect-16/10 overflow-hidden rounded-lg border border-line bg-surface-2">
-                      {cover ? (
-                        <Image
-                          src={cover.src}
-                          alt={cover.alt}
-                          fill
-                          sizes="(min-width: 640px) 290px, 100vw"
-                          className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02]"
-                        />
-                      ) : (
-                        <ImagePlaceholder className="size-full" />
+        <div className={`${PANEL} enter divide-y divide-line`} style={order(2)}>
+          <section id="skills" className={`${PAD} scroll-mt-4`}>
+            <Heading>Skills</Heading>
+            <ul className="mt-6 grid grid-cols-6 gap-2 sm:grid-cols-9">
+              {profile.featuredSkills.map((skill, i) => (
+                // Hover is tracked here, not on the tile, so it doesn't flicker as the tile lifts off the cursor.
+                <li key={skill} className="group">
+                  {/* Focusable so the name also shows on tap and with the keyboard. */}
+                  <span
+                    role="img"
+                    aria-label={skill}
+                    tabIndex={0}
+                    style={{ "--brand": techColor(skill) } as CSSProperties}
+                    className="relative flex aspect-square items-center justify-center rounded-lg border border-line bg-surface text-subtle transition duration-200 ease-out group-focus-within:z-10 group-focus-within:border-line-strong group-focus-within:text-(--brand) group-focus-within:shadow-lg group-hover:z-10 group-hover:border-line-strong group-hover:text-(--brand) group-hover:shadow-lg motion-safe:group-focus-within:-translate-y-1 motion-safe:group-hover:-translate-y-1 shadow-black/8 dark:shadow-black/50"
+                  >
+                    <TechIcon name={skill} className="size-5 sm:size-6" />
+                    <span
+                      aria-hidden="true"
+                      className={cx(
+                        "pointer-events-none absolute bottom-full z-10 mb-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-[13px] leading-none font-medium whitespace-nowrap text-fg opacity-0 shadow-lg shadow-black/5 transition duration-200 ease-out group-hover:opacity-100 group-focus-within:opacity-100 motion-safe:translate-y-1 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-within:translate-y-0 dark:shadow-black/40",
+                        // The last of the 6 phone columns lines up right, to stay on screen.
+                        i % 6 === 5 && "max-sm:right-0",
                       )}
-                    </div>
-                    <h3 className="mt-3 text-[15px] font-medium tracking-tight">{item.name}</h3>
-                    <p className="text-[13px] text-subtle">{item.cardStack.join(", ")}</p>
-                  </Link>
+                    >
+                      {skill}
+                    </span>
+                  </span>
                 </li>
-              );
-            })}
-          </ul>
-        </section>
+              ))}
+            </ul>
+          </section>
+
+          <Reveal>
+            <section id="experience" className={`${PAD} scroll-mt-4`}>
+              <Heading>Experience</Heading>
+              <ol className="mt-6 flex flex-col gap-5">
+                {timeline.map((item) => (
+                  <li key={`${item.title}-${item.start}`} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                    <div>
+                      <h3 className="text-[15px] font-medium tracking-tight">{item.title}</h3>
+                      <p className="text-sm text-subtle">{item.org}</p>
+                    </div>
+                    <p className="text-sm text-subtle tabular-nums">{formatRange(item.start, item.end)}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </Reveal>
+        </div>
       </Reveal>
 
       <Reveal>
         <div className={`${PANEL} divide-y divide-line`}>
-          <section id="experience" className={`${PAD} scroll-mt-4`}>
-            <Heading>Experience</Heading>
-            <ol className="mt-6 flex flex-col gap-5">
-              {timeline.map((item) => (
-                <li key={`${item.title}-${item.start}`} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                  <div>
-                    <h3 className="text-[15px] font-medium tracking-tight">{item.title}</h3>
-                    <p className="text-sm text-subtle">{item.org}</p>
-                  </div>
-                  <p className="text-sm text-subtle tabular-nums">{formatRange(item.start, item.end)}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <Reveal>
-            <section id="skills" className={`${PAD} scroll-mt-4`}>
-              <Heading>Skills</Heading>
-              <ul className="mt-6 grid grid-cols-6 gap-2 sm:grid-cols-9">
-                {profile.featuredSkills.map((skill, i) => (
-                  // Hover is tracked here, not on the tile, so it doesn't flicker as the tile lifts off the cursor.
-                  <li key={skill} className="group">
-                    {/* Focusable so the name also shows on tap and with the keyboard. */}
-                    <span
-                      role="img"
-                      aria-label={skill}
-                      tabIndex={0}
-                      style={{ "--brand": techColor(skill) } as CSSProperties}
-                      className="relative flex aspect-square items-center justify-center rounded-lg border border-line bg-surface text-subtle transition duration-200 ease-out group-focus-within:z-10 group-focus-within:border-line-strong group-focus-within:text-(--brand) group-focus-within:shadow-lg group-hover:z-10 group-hover:border-line-strong group-hover:text-(--brand) group-hover:shadow-lg motion-safe:group-focus-within:-translate-y-1 motion-safe:group-hover:-translate-y-1 shadow-black/8 dark:shadow-black/50"
-                    >
-                      <TechIcon name={skill} className="size-5 sm:size-6" />
-                      <span
-                        aria-hidden="true"
-                        className={cx(
-                          "pointer-events-none absolute bottom-full z-10 mb-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-[13px] leading-none font-medium whitespace-nowrap text-fg opacity-0 shadow-lg shadow-black/5 transition duration-200 ease-out group-hover:opacity-100 group-focus-within:opacity-100 motion-safe:translate-y-1 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-within:translate-y-0 dark:shadow-black/40",
-                          // The last of the 6 phone columns lines up right, to stay on screen.
-                          i % 6 === 5 && "max-sm:right-0",
+          <section id="projects" className={`${PAD} scroll-mt-4`}>
+            <div className="flex items-center justify-between gap-4">
+              <Heading>Projects</Heading>
+              <Link href="/projects" className="group flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-fg">
+                View all
+                <span className="flex size-8 items-center justify-center rounded-full border border-line transition-colors group-hover:border-line-strong">
+                  <ArrowRightIcon size={14} />
+                </span>
+              </Link>
+            </div>
+            <ul className="mt-6 grid gap-x-4 gap-y-7 sm:grid-cols-2">
+              {featuredWork.map((item) => {
+                const cover = item.images[0];
+                return (
+                  <li key={item.slug}>
+                    <Link href={`/work/${item.slug}`} className="group block">
+                      <div className="relative aspect-16/10 overflow-hidden rounded-lg border border-line bg-surface-2">
+                        {cover ? (
+                          <Image
+                            src={cover.src}
+                            alt={cover.alt}
+                            fill
+                            sizes="(min-width: 640px) 290px, 100vw"
+                            className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02]"
+                          />
+                        ) : (
+                          <ImagePlaceholder className="size-full" />
                         )}
-                      >
-                        {skill}
-                      </span>
-                    </span>
+                      </div>
+                      <h3 className="mt-3 text-[15px] font-medium tracking-tight">{item.name}</h3>
+                      <p className="text-[13px] text-subtle">{item.cardStack.join(", ")}</p>
+                    </Link>
                   </li>
-                ))}
-              </ul>
-            </section>
-          </Reveal>
+                );
+              })}
+            </ul>
+          </section>
 
           <footer id="contact" className="flex scroll-mt-4 justify-center gap-8 px-5 py-7 text-sm text-muted">
             <TrackedLink event="contact_clicked" details={{ method: "Email", place: "footer" }} href={`mailto:${contact.email}`} className="transition-colors hover:text-fg">

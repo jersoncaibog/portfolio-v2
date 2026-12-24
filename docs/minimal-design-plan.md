@@ -23,7 +23,7 @@ What exists today: 40 projects (6 featured), 2 roles, 1 degree, 18 featured skil
 
 | Section | Proposal | Status |
 |---|---|---|
-| Nav | Projects, Experience, Skills, Contact, plus the theme toggle | Decided |
+| Nav | None: the page is short. The theme toggle sits in the corner of the first card | Decided |
 | Intro | Photo, name, title, one headline, two buttons | Decided |
 | Projects | 6 featured projects as image cards, link to all 40 | Decided |
 | Experience | Prostrive BV roles and ESSU degree, one line each | Decided |
@@ -42,7 +42,7 @@ What exists today: 40 projects (6 featured), 2 roles, 1 degree, 18 featured skil
 
 | Decision | Proposal | Status |
 |---|---|---|
-| Theme | Light by default, dark through a toggle in the nav | Decided |
+| Theme | Light by default, dark through a toggle in the first card | Decided |
 | Fonts | One sans everywhere; headings stand out by size and weight | Decided |
 | Accent colour | None; brand colours appear only on skill hover | Proposed |
 | Project display | Two-column image cards: screenshot, name, one line | Decided |
