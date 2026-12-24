@@ -237,11 +237,19 @@ export function AtlasVoice({ email }: { email: string }) {
           aria-controls="atlas-voice"
           aria-label="Talk to ATLAS about Jerson"
           className={cx(
-            "flex size-13 cursor-pointer items-center justify-center rounded-2xl border border-line-strong bg-[#0c0c0c] shadow-lg shadow-black/15 transition duration-200 ease-out motion-safe:hover:-translate-y-0.5 dark:shadow-black/50",
+            "flex size-13 cursor-pointer items-center justify-center rounded-2xl border border-line bg-surface shadow-lg shadow-black/15 transition duration-200 ease-out motion-safe:hover:-translate-y-0.5 dark:shadow-black/50",
             open && "pointer-events-none opacity-0",
           )}
         >
-          <Image src="/brand/atlas-mark.svg" alt="" width={24} height={24} unoptimized className="size-3/5" />
+          {/* The mark is drawn for dark backgrounds, so on the white button its colours are flipped. */}
+          <Image
+            src="/brand/atlas-mark.svg"
+            alt=""
+            width={24}
+            height={24}
+            unoptimized
+            className="size-3/5 hue-rotate-180 invert dark:hue-rotate-0 dark:invert-0"
+          />
         </button>
       </div>
     </div>
