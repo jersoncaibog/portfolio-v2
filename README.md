@@ -1,6 +1,6 @@
 # Jerson Caibog — Portfolio
 
-Personal portfolio site: profile, skills, experience and 40 projects with case studies.
+Personal portfolio site: profile, skills, experience and 46 projects with case studies.
 
 **Live:** [jersoncaibog.vercel.app](https://jersoncaibog.vercel.app)
 

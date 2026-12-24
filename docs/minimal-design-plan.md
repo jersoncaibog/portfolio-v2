@@ -19,13 +19,13 @@ A very simple, minimalist and clean portfolio. The reference sets the visual sty
 
 ## Content
 
-What exists today: 40 projects (6 featured), 2 roles, 1 degree, 18 featured skills, 4 awards, GitHub graph.
+What exists today: 46 projects (6 featured), 2 roles, 1 degree, 18 featured skills, 4 awards, GitHub graph.
 
 | Section | Proposal | Status |
 |---|---|---|
 | Nav | None: the page is short. The theme toggle sits in the corner of the first card | Decided |
 | Intro | Photo, name, title, one headline, two buttons | Decided |
-| Projects | 6 featured projects as image cards, link to all 40 | Decided |
+| Projects | 6 featured projects as image cards, link to all 46 | Decided |
 | Experience | Prostrive BV roles and ESSU degree, one line each | Decided |
 | Technologies | The 18 featured technologies as flat, thin-bordered rounded tiles with grey icons that turn brand colour on hover; name shown on hover, keyboard focus and tap | Decided |
 | Contact | Text links: email, GitHub, LinkedIn (no phone) | Decided |

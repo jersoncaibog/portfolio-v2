@@ -766,6 +766,399 @@
       "org": "Prostrive BV"
     },
     {
+      "slug": "vehisell",
+      "name": "Vehisell 2.0",
+      "title": "Vehisell 2.0: Trading Platform for Used Trucks and Machinery",
+      "summary": "A platform where dealers of used trucks, trailers and machinery buy, sell, auction and share vehicles with each other.",
+      "role": "Full Stack Developer, Prostrive BV",
+      "year": "2026",
+      "stack": [
+        "SvelteKit",
+        "NestJS",
+        "TypeScript",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Supabase",
+        "Railway"
+      ],
+      "cardStack": [
+        "SvelteKit",
+        "NestJS",
+        "PostgreSQL"
+      ],
+      "links": {
+        "live": null,
+        "source": null
+      },
+      "stats": [
+        {
+          "value": "755",
+          "label": "API endpoints"
+        },
+        {
+          "value": "255",
+          "label": "database tables"
+        },
+        {
+          "value": "183",
+          "label": "pages"
+        },
+        {
+          "value": "4,760",
+          "label": "test cases"
+        }
+      ],
+      "points": [
+        {
+          "label": "Data model",
+          "text": "A physical vehicle is stored once, and each organisation keeps its own record of it, so trades between dealers never duplicate the truck."
+        },
+        {
+          "label": "Reliability",
+          "text": "Side effects run through a transactional outbox, so emails, webhooks and billing still happen after a crash between commit and delivery."
+        },
+        {
+          "label": "Access control",
+          "text": "Every endpoint must declare who may call it. An undeclared one is refused at runtime and fails CI, and each has a cross-tenant test."
+        },
+        {
+          "label": "Delivery",
+          "text": "Each push to main builds Docker images, deploys them, runs a smoke test and rolls back automatically if it fails."
+        }
+      ],
+      "images": [],
+      "org": "Prostrive BV"
+    },
+    {
+      "slug": "five-stairs",
+      "name": "Five Stairs",
+      "title": "Five Stairs: Made-to-Measure Stair Railing Webshop",
+      "summary": "A webshop where Dutch homeowners and businesses configure, price and order made-to-measure steel stair railings.",
+      "role": "Full Stack Developer, Prostrive BV",
+      "year": "2026",
+      "stack": [
+        "SvelteKit 2",
+        "Svelte 5",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "Afosto",
+        "Sanity",
+        "Vercel"
+      ],
+      "cardStack": [
+        "SvelteKit",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "links": {
+        "live": "https://fivestairs.nl",
+        "source": null
+      },
+      "stats": [
+        {
+          "value": "43",
+          "label": "page routes"
+        },
+        {
+          "value": "268",
+          "label": "priced product and part codes"
+        },
+        {
+          "value": "36",
+          "label": "editable page-text documents"
+        },
+        {
+          "value": "24",
+          "label": "test files added"
+        }
+      ],
+      "points": [
+        {
+          "label": "Architecture",
+          "text": "A headless SvelteKit front end with no database of its own. Products, carts, customers and orders live in the Afosto commerce platform."
+        },
+        {
+          "label": "My part",
+          "text": "Team project. My work covers price calculation, the REST catalogue feed, CMS page text, ecommerce analytics and old-URL redirects."
+        },
+        {
+          "label": "Pricing",
+          "text": "One function prices a railing by length, colour, brackets and extras. The server, product page and wizard share it, so they can't disagree."
+        },
+        {
+          "label": "Reliability",
+          "text": "Visitors get cached product data while a refresh runs behind them. Saved snapshots cover new servers and commerce API outages."
+        }
+      ],
+      "images": [
+        {
+          "src": "/work/five-stairs/1.webp",
+          "alt": "Five Stairs homepage with a steel railing along floating stairs"
+        }
+      ],
+      "org": "Prostrive BV"
+    },
+    {
+      "slug": "handson",
+      "name": "HandsOn",
+      "title": "HandsOn: Workshop Booking Marketplace",
+      "summary": "A bilingual marketplace where people in Portugal book creative workshops and teachers list and run them.",
+      "role": "Full Stack Developer, Prostrive BV",
+      "year": "2026",
+      "stack": [
+        "SvelteKit",
+        "Medusa 2",
+        "TypeScript",
+        "PostgreSQL",
+        "Tailwind CSS 4",
+        "Stripe",
+        "Vercel"
+      ],
+      "cardStack": [
+        "SvelteKit",
+        "Medusa",
+        "TypeScript"
+      ],
+      "links": {
+        "live": null,
+        "source": null
+      },
+      "stats": [
+        {
+          "value": "206",
+          "label": "pages across 4 apps"
+        },
+        {
+          "value": "574",
+          "label": "API endpoint handlers"
+        },
+        {
+          "value": "102",
+          "label": "custom database tables"
+        },
+        {
+          "value": "68",
+          "label": "test files added"
+        }
+      ],
+      "points": [
+        {
+          "label": "Architecture",
+          "text": "One Medusa backend serves 4 SvelteKit apps: storefront, student portal, teacher portal and admin dashboard."
+        },
+        {
+          "label": "My part",
+          "text": "Team project, joined in December 2026. My work covers guest accounts, the teacher agreement flow, email language and admin-managed settings."
+        },
+        {
+          "label": "Guest accounts",
+          "text": "A signed email link lets a guest set a password and keeps their earlier bookings. Opening it never uses it up, so email scanners can't break it."
+        },
+        {
+          "label": "Agreement gate",
+          "text": "Teachers accept a versioned agreement. If a new version is published while they are accepting, they are asked again without a reload."
+        }
+      ],
+      "images": [],
+      "org": "Prostrive BV"
+    },
+    {
+      "slug": "fimpact",
+      "name": "Fimpact",
+      "title": "Fimpact: Non-Custodial Yield Platform",
+      "summary": "An app where people and businesses deposit EUR or USD and earn yield without giving up custody, plus a staff admin app.",
+      "role": "Full Stack Developer, Prostrive BV",
+      "year": "2026",
+      "stack": [
+        "SvelteKit 3",
+        "NestJS 12",
+        "TypeScript",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Tailwind CSS 4",
+        "Cloudflare Workers"
+      ],
+      "cardStack": [
+        "SvelteKit",
+        "NestJS",
+        "PostgreSQL"
+      ],
+      "links": {
+        "live": null,
+        "source": null
+      },
+      "stats": [
+        {
+          "value": "96",
+          "label": "API endpoints"
+        },
+        {
+          "value": "64",
+          "label": "pages across 2 apps"
+        },
+        {
+          "value": "32",
+          "label": "database tables"
+        },
+        {
+          "value": "146",
+          "label": "end-to-end tests"
+        }
+      ],
+      "points": [
+        {
+          "label": "Analytics",
+          "text": "Events are grouped into visits as they are stored, under a Postgres advisory lock, so reports don't rebuild sessions on every read."
+        },
+        {
+          "label": "Access control",
+          "text": "Admin routes name the staff roles they allow, and a guarded route that names none is closed. Viewers get a smaller, masked customer record."
+        },
+        {
+          "label": "Privacy",
+          "text": "Error reports have emails, IBANs, wallet addresses and link tokens removed before they are sent."
+        },
+        {
+          "label": "Product tours",
+          "text": "Staff build and edit in-app tours in the admin app, and customers see them in the live product without a new deploy."
+        }
+      ],
+      "images": [],
+      "org": "Prostrive BV"
+    },
+    {
+      "slug": "ebanq-marketing-site",
+      "name": "EBANQ marketing site",
+      "title": "EBANQ V3 marketing website",
+      "summary": "Marketing site for a white-label banking software company, with every page editable by its content team.",
+      "role": "Full Stack Developer, Prostrive BV",
+      "year": "2026",
+      "stack": [
+        "SvelteKit 3",
+        "Svelte 5",
+        "TypeScript",
+        "Sanity",
+        "Tailwind CSS v4",
+        "Cloudflare Workers"
+      ],
+      "cardStack": [
+        "SvelteKit",
+        "Sanity",
+        "TypeScript"
+      ],
+      "links": {
+        "live": "https://ebanq.com",
+        "source": null
+      },
+      "stats": [
+        {
+          "value": "19",
+          "label": "page routes"
+        },
+        {
+          "value": "26",
+          "label": "CMS document types"
+        },
+        {
+          "value": "136",
+          "label": "Svelte components"
+        },
+        {
+          "value": "42",
+          "label": "posts moved from WordPress"
+        }
+      ],
+      "points": [
+        {
+          "label": "Content model",
+          "text": "One page list generates the Studio schemas and menu. Page sections, SEO and links are typed fields, so editors change copy without a deploy."
+        },
+        {
+          "label": "Lead pipeline",
+          "text": "Each form saves to the CRM, emails the visitor and notifies the team. If a step fails, the lead and error are emailed so it isn't lost."
+        },
+        {
+          "label": "Migration",
+          "text": "Scripts convert WordPress HTML to structured content and rewrite internal links. Old post URLs reach the new ones in one 301 redirect."
+        },
+        {
+          "label": "Animation",
+          "text": "A small timeline class plays Figma keyframes through the Web Animations API on one shared clock, and stays still for reduced-motion users."
+        }
+      ],
+      "images": [
+        {
+          "src": "/work/ebanq-marketing-site/1.webp",
+          "alt": "EBANQ homepage with a product preview and demo request form"
+        }
+      ],
+      "org": "Prostrive BV"
+    },
+    {
+      "slug": "atlas",
+      "name": "ATLAS",
+      "title": "ATLAS – Personal AI System",
+      "summary": "A self-building personal AI assistant and coding agent, operated through Telegram, a phone app and voice.",
+      "role": null,
+      "year": "2026",
+      "stack": [
+        "TypeScript",
+        "Mastra",
+        "Claude API",
+        "Svelte 5",
+        "Tauri",
+        "libSQL",
+        "Docker"
+      ],
+      "cardStack": [
+        "TypeScript",
+        "Claude API",
+        "Svelte 5"
+      ],
+      "links": {
+        "live": null,
+        "source": null
+      },
+      "stats": [
+        {
+          "value": "50+",
+          "label": "API endpoints"
+        },
+        {
+          "value": "19",
+          "label": "database tables"
+        },
+        {
+          "value": "60",
+          "label": "Svelte components"
+        },
+        {
+          "value": "177",
+          "label": "test files"
+        }
+      ],
+      "points": [
+        {
+          "label": "Sandboxed execution",
+          "text": "Coding tasks run in a Docker container with a network allowlist proxy, so the agent can install packages and run code without touching the host."
+        },
+        {
+          "label": "Spend control",
+          "text": "A hard monthly cap with daily pace warnings, per-task cost tracking and prompt caching keeps API costs predictable."
+        },
+        {
+          "label": "Security model",
+          "text": "34 guardrail files gate every risky action. 4 task modes control which steps need approval. A passcode locks production deploys and guardrail merges."
+        },
+        {
+          "label": "Multi-surface",
+          "text": "One codebase serves Telegram, a Svelte PWA with voice, a Tauri desktop app for Mac and Windows, and a CLI. Chat sessions, memory and spend are shared."
+        }
+      ],
+      "images": [],
+      "org": "Personal project"
+    },
+    {
       "slug": "haystack-people",
       "name": "Haystack People",
       "title": "Haystack People recruitment website",
