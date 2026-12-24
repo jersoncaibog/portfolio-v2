@@ -125,7 +125,7 @@ export default function Home() {
                         )}
                       </div>
                       <h3 className="mt-3 text-[15px] font-medium tracking-tight">{item.name}</h3>
-                      <p className="text-[13px] text-subtle">{item.cardStack.join(", ")}</p>
+                      <p className="mt-0.5 text-[13px] text-subtle">{item.tagline}</p>
                     </Link>
                   </li>
                 );

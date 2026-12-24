@@ -32,7 +32,6 @@ Then write one JSON object in exactly this shape:
   "role": "My role, Company",
   "year": "2026",
   "stack": ["Framework 1", "Language", "Database", "Hosting"],
-  "cardStack": ["Main tech", "Second", "Third"],
   "links": { "live": "https://… or null", "source": "https://… or null" },
   "stats": [{ "value": "8", "label": "production deployments" }],
   "points": [{ "label": "Architecture", "text": "One or two sentences." }],
@@ -63,7 +62,8 @@ Rules for each field:
 - **stack**: the main technologies from the manifests, 3 to 7 items, most
   important first. Use versions only when they matter, like "Next.js 16".
   Skip small libraries and dev tooling.
-- **cardStack**: the 2 or 3 most recognizable items from `stack`.
+- **tagline**: what the project is in 3 to 7 words, no period, like
+  "Webshop for custom steel stair railings".
 - **links**: `live` only if a production URL appears in the code or config
   (site URL, metadata base, sitemap, README). Ignore local, staging and
   preview hosts. If you can't find one, set it to `null` and ask me for the

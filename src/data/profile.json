@@ -330,6 +330,7 @@
       "slug": "atlas",
       "name": "ATLAS",
       "title": "ATLAS: Personal AI Assistant",
+      "tagline": "Personal AI assistant for every device",
       "summary": "A personal AI assistant and coding agent, controlled from its own app on Mac, Windows and phone, by voice or text.",
       "role": null,
       "year": "2026",
@@ -341,11 +342,6 @@
         "Tauri",
         "libSQL",
         "Docker"
-      ],
-      "cardStack": [
-        "TypeScript",
-        "Claude API",
-        "Svelte 5"
       ],
       "links": {
         "live": null,
@@ -400,6 +396,7 @@
       "slug": "fimpact",
       "name": "Fimpact",
       "title": "Fimpact: Non-Custodial Yield Platform",
+      "tagline": "Yield app for euros and dollars",
       "summary": "An app where people and businesses deposit EUR or USD and earn yield without giving up custody, plus a staff admin app.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -411,11 +408,6 @@
         "Drizzle ORM",
         "Tailwind CSS 4",
         "Cloudflare Workers"
-      ],
-      "cardStack": [
-        "SvelteKit",
-        "NestJS",
-        "PostgreSQL"
       ],
       "links": {
         "live": null,
@@ -470,6 +462,7 @@
       "slug": "handson",
       "name": "HandsOn",
       "title": "HandsOn: Workshop Booking Marketplace",
+      "tagline": "Marketplace for creative workshops in Portugal",
       "summary": "A bilingual marketplace where people in Portugal book creative workshops and teachers list and run them.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -481,11 +474,6 @@
         "Tailwind CSS 4",
         "Stripe",
         "Vercel"
-      ],
-      "cardStack": [
-        "SvelteKit",
-        "Medusa",
-        "TypeScript"
       ],
       "links": {
         "live": null,
@@ -540,6 +528,7 @@
       "slug": "five-stairs",
       "name": "Five Stairs",
       "title": "Five Stairs: Made-to-Measure Stair Railing Webshop",
+      "tagline": "Webshop for custom steel stair railings",
       "summary": "A webshop where Dutch homeowners and businesses configure, price and order made-to-measure steel stair railings.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -551,11 +540,6 @@
         "Afosto",
         "Sanity",
         "Vercel"
-      ],
-      "cardStack": [
-        "SvelteKit",
-        "TypeScript",
-        "Tailwind CSS"
       ],
       "links": {
         "live": "https://fivestairs.nl",
@@ -610,6 +594,7 @@
       "slug": "vehisell",
       "name": "Vehisell 2.0",
       "title": "Vehisell 2.0: Trading Platform for Used Trucks and Machinery",
+      "tagline": "Trading platform for used trucks and machinery",
       "summary": "A platform where dealers of used trucks, trailers and machinery buy, sell, auction and share vehicles with each other.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -621,11 +606,6 @@
         "Drizzle ORM",
         "Supabase",
         "Railway"
-      ],
-      "cardStack": [
-        "SvelteKit",
-        "NestJS",
-        "PostgreSQL"
       ],
       "links": {
         "live": null,
@@ -680,6 +660,7 @@
       "slug": "ebanq-marketing-site",
       "name": "EBANQ marketing site",
       "title": "EBANQ V3 marketing website",
+      "tagline": "Marketing site for a banking software company",
       "summary": "Marketing site for a white-label banking software company, with every page editable by its content team.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -690,11 +671,6 @@
         "Sanity",
         "Tailwind CSS v4",
         "Cloudflare Workers"
-      ],
-      "cardStack": [
-        "SvelteKit",
-        "Sanity",
-        "TypeScript"
       ],
       "links": {
         "live": "https://ebanq.com",
@@ -748,6 +724,7 @@
       "slug": "affiliate-giveaway-platform",
       "name": "Affiliate & Giveaway Platform",
       "title": "Multi-Tenant Affiliate & Giveaway Platform",
+      "tagline": "Affiliate offers and giveaways for streamers",
       "summary": "One codebase and database built to serve four streamer brands. The first, HugoToPG, is live with its public site and admin panel.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -758,11 +735,6 @@
         "Tailwind v4",
         "Turborepo",
         "Vercel"
-      ],
-      "cardStack": [
-        "Next.js",
-        "Supabase",
-        "Turborepo"
       ],
       "links": {
         "live": "https://www.hugotopg.com",
@@ -817,13 +789,14 @@
           "caption": "Admin panel overview"
         }
       ],
-      "featured": true,
-      "org": "Prostrive BV"
+      "org": "Prostrive BV",
+      "featured": true
     },
     {
       "slug": "prostrive-io",
       "name": "prostrive.io",
       "title": "Prostrive Corporate Marketing Site",
+      "tagline": "Marketing site for a software company",
       "summary": "A 53-page marketing site with a CMS, so the marketing team ships pages, posts and job listings without a developer.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -834,11 +807,6 @@
         "Tailwind v4",
         "Sanity CMS",
         "Vercel"
-      ],
-      "cardStack": [
-        "SvelteKit",
-        "Sanity",
-        "Cloudflare"
       ],
       "links": {
         "live": "https://prostrive.io",
@@ -892,6 +860,7 @@
       "slug": "student-council-system",
       "name": "Student Council Attendance & Fines",
       "title": "Student Council Attendance & Fines System",
+      "tagline": "Event attendance and fines for 6,000 students",
       "summary": "Users, events, attendance and fines for a student council serving about 6,000 students.",
       "role": "Full-stack developer",
       "year": "2025",
@@ -901,11 +870,6 @@
         "React Query",
         "React Hook Form",
         "Node.js",
-        "Express",
-        "PostgreSQL"
-      ],
-      "cardStack": [
-        "React",
         "Express",
         "PostgreSQL"
       ],
@@ -964,6 +928,7 @@
       "slug": "gesture-smart-home",
       "name": "Gesture-Controlled Smart Home",
       "title": "Gesture-Controlled Smart Home",
+      "tagline": "Touchless home control with hand gestures",
       "summary": "Capstone project: touchless smart home control with custom hand gestures, running offline on ESP32 hardware.",
       "role": "Capstone project",
       "year": "2025",
@@ -975,11 +940,6 @@
         "Tailwind CSS",
         "FastAPI",
         "WebSockets"
-      ],
-      "cardStack": [
-        "TensorFlow",
-        "ESP32",
-        "FastAPI"
       ],
       "links": {
         "live": null,
@@ -1046,6 +1006,7 @@
       "slug": "status-pro",
       "name": "Status Pro",
       "title": "Status Pro recruitment website",
+      "tagline": "Recruitment site with 800+ vacancies",
       "summary": "Recruitment site with 800+ vacancies grouped by professional domain, where candidates search, save and apply for jobs.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -1056,11 +1017,6 @@
         "Gravity Forms",
         "Tailwind CSS 4",
         "Vite"
-      ],
-      "cardStack": [
-        "WordPress",
-        "ACF Pro",
-        "Tailwind CSS 4"
       ],
       "links": {
         "live": "https://status-pro.paddap.dev",
@@ -1114,6 +1070,7 @@
       "slug": "spacem-online",
       "name": "Space'M Online website",
       "title": "Space'M Online agency website rebuild",
+      "tagline": "Marketing site for an SEO agency",
       "summary": "Marketing site for an SEO agency with services, case studies, listicles, events and downloadable resources.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -1124,11 +1081,6 @@
         "Tailwind CSS 4",
         "Vite",
         "Figma"
-      ],
-      "cardStack": [
-        "WordPress",
-        "ACF Pro",
-        "Tailwind CSS 4"
       ],
       "links": {
         "live": null,
@@ -1182,6 +1134,7 @@
       "slug": "haystack-people",
       "name": "Haystack People",
       "title": "Haystack People recruitment website",
+      "tagline": "Recruitment site for tech and SaaS roles",
       "summary": "Bilingual recruitment site for tech and SaaS roles, with separate journeys for candidates and employers.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -1192,11 +1145,6 @@
         "WPML",
         "MySQL",
         "Contact Form 7"
-      ],
-      "cardStack": [
-        "WordPress",
-        "Toolset",
-        "WPML"
       ],
       "links": {
         "live": "https://haystackpeople.nl",
@@ -1246,6 +1194,7 @@
       "slug": "essu-ccs-entrance-exam",
       "name": "ESSU CCS Entrance Exam",
       "title": "ESSU CCS entrance exam platform",
+      "tagline": "Online college entrance exam",
       "summary": "Online entrance exam for applicants to the College of Computer Studies at ESSU Guiuan, with an admin dashboard for questions and results.",
       "role": null,
       "year": "2026",
@@ -1257,11 +1206,6 @@
         "CSS",
         "html2pdf.js",
         "Resend"
-      ],
-      "cardStack": [
-        "PHP",
-        "MySQL",
-        "JavaScript"
       ],
       "links": {
         "live": null,
@@ -1318,6 +1262,7 @@
       "slug": "elstar-dynamics",
       "name": "eLstar Dynamics",
       "title": "eLstar Dynamics corporate and careers website",
+      "tagline": "Company and careers site for smart glass",
       "summary": "Corporate and careers site for a smart-glass manufacturer, covering its technology, target markets and vacancies.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -1329,11 +1274,6 @@
         "WP Rocket",
         "Redis",
         "DigitalOcean (Ploi)"
-      ],
-      "cardStack": [
-        "WordPress",
-        "Toolset",
-        "PHP"
       ],
       "links": {
         "live": "https://elstar-dynamics.com",
@@ -1383,15 +1323,12 @@
       "slug": "verzendnl",
       "name": "VerzendNL",
       "title": "VerzendNL",
+      "tagline": "Client platform built at Prostrive",
       "summary": "Client platform built at Prostrive, from architecture to deployment.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2025",
       "stack": [
         "React",
-        "Next.js",
-        "Tailwind CSS"
-      ],
-      "cardStack": [
         "Next.js",
         "Tailwind CSS"
       ],
@@ -1418,6 +1355,7 @@
       "slug": "presenxia",
       "name": "Presenxia (attendance app v1)",
       "title": "Presenxia — student council attendance app, version 1",
+      "tagline": "First version of the student attendance app",
       "summary": "The first version of the ESSU student council attendance app. It was built and tested, then replaced by a rebuilt version 2 before it went into use.",
       "role": "Full-stack developer",
       "year": "2024",
@@ -1429,11 +1367,6 @@
         "Material UI",
         "Capacitor",
         "Tesseract.js"
-      ],
-      "cardStack": [
-        "Next.js",
-        "Supabase",
-        "Capacitor"
       ],
       "links": {
         "live": null,
@@ -1474,6 +1407,7 @@
       "slug": "treffers-groep",
       "name": "Treffers Groep",
       "title": "Treffers Groep recruitment website",
+      "tagline": "Recruitment site with a salary calculator",
       "summary": "Recruitment site for candidates and employers, with vacancies, a salary calculator and online applications.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -1483,11 +1417,6 @@
         "Toolset",
         "MySQL",
         "Contact Form 7"
-      ],
-      "cardStack": [
-        "WordPress",
-        "Toolset",
-        "PHP"
       ],
       "links": {
         "live": "https://treffers-groep.paddap.dev",
@@ -1537,6 +1466,7 @@
       "slug": "lumatask",
       "name": "Lumatask",
       "title": "Lumatask",
+      "tagline": "Client platform built at Prostrive",
       "summary": "Client platform built at Prostrive, from architecture to deployment.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2025",
@@ -1544,10 +1474,6 @@
         "React",
         "Next.js",
         "Tailwind CSS"
-      ],
-      "cardStack": [
-        "React",
-        "Next.js"
       ],
       "links": {
         "live": "https://lumatask.vercel.app",
@@ -1572,6 +1498,7 @@
       "slug": "temperature-forecaster",
       "name": "Temperature Trend Forecaster",
       "title": "Philippine temperature trend forecaster",
+      "tagline": "Yearly temperature forecasts for the Philippines",
       "summary": "Web app that forecasts the Philippines' average annual temperature for a chosen year, from records going back to 1901.",
       "role": null,
       "year": "2025",
@@ -1582,11 +1509,6 @@
         "Chart.js",
         "Tailwind CSS",
         "shadcn/ui"
-      ],
-      "cardStack": [
-        "Next.js",
-        "Chart.js",
-        "Supabase"
       ],
       "links": {
         "live": null,
@@ -1639,6 +1561,7 @@
       "slug": "qa-engineer-portfolio",
       "name": "QA Engineer Portfolio",
       "title": "QA Engineer Portfolio Website",
+      "tagline": "Portfolio site for a QA engineer",
       "summary": "Portfolio website for a quality assurance engineer, presenting her experience, skills and a contact form.",
       "role": "Frontend developer",
       "year": "2025",
@@ -1648,11 +1571,6 @@
         "Tailwind CSS",
         "Framer Motion",
         "Vercel"
-      ],
-      "cardStack": [
-        "Next.js",
-        "Tailwind CSS",
-        "Framer Motion"
       ],
       "links": {
         "live": "https://grace-v1.vercel.app",
@@ -1701,6 +1619,7 @@
       "slug": "effectzorg-recruitment-site",
       "name": "Effectzorg recruitment site",
       "title": "Effectzorg — healthcare recruitment site",
+      "tagline": "Careers site for healthcare jobs",
       "summary": "Careers site for a Dutch healthcare recruitment agency, with radius-based vacancy search and ATS-linked applications.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -1711,11 +1630,6 @@
         "Tailwind CSS v4",
         "Vite",
         "Google Maps Platform"
-      ],
-      "cardStack": [
-        "WordPress",
-        "PHP",
-        "Tailwind CSS"
       ],
       "links": {
         "live": "https://effectzorg.nl",
@@ -1769,6 +1683,7 @@
       "slug": "mern-chat-app",
       "name": "MERN Chat App",
       "title": "MERN chat app",
+      "tagline": "Chat app with rooms and user accounts",
       "summary": "Chat app built on the MERN stack, with user accounts, chat rooms and token-based sign-in.",
       "role": null,
       "year": "2025",
@@ -1781,11 +1696,6 @@
         "TypeScript",
         "Chakra UI",
         "Zustand"
-      ],
-      "cardStack": [
-        "MongoDB",
-        "Express",
-        "React"
       ],
       "links": {
         "live": null,
@@ -1826,6 +1736,7 @@
       "slug": "werken-bij-centiv",
       "name": "Werken bij Centiv",
       "title": "Werken bij Centiv careers site",
+      "tagline": "Careers site for a mental health provider",
       "summary": "Careers site for a mental health care provider where candidates search vacancies, save favourites and apply online.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -1837,11 +1748,6 @@
         "Contact Form 7",
         "GSAP",
         "Nginx"
-      ],
-      "cardStack": [
-        "WordPress",
-        "PHP",
-        "Toolset"
       ],
       "links": {
         "live": "https://werkenbijcentiv.nl",
@@ -1895,6 +1801,7 @@
       "slug": "potatochat",
       "name": "PotatoChat",
       "title": "PotatoChat real-time chat app",
+      "tagline": "Live chat app with Google sign-in",
       "summary": "Chat app with Google or email sign-in, where messages appear live without refreshing.",
       "role": null,
       "year": "2024",
@@ -1905,11 +1812,6 @@
         "NextAuth.js",
         "Chakra UI",
         "Tailwind CSS"
-      ],
-      "cardStack": [
-        "Next.js",
-        "Supabase",
-        "NextAuth.js"
       ],
       "links": {
         "live": null,
@@ -1938,6 +1840,7 @@
       "slug": "arduino-smart-rc-car",
       "name": "Arduino Smart RC Car",
       "title": "Smart RC Car with Obstacle Detection",
+      "tagline": "Remote-controlled car that avoids obstacles",
       "summary": "IR remote-controlled car on an Arduino Uno that stops on its own when an obstacle is close ahead.",
       "role": "Embedded systems developer",
       "year": "2023",
@@ -1947,11 +1850,6 @@
         "HC-SR04 ultrasonic sensor",
         "L293D motor driver",
         "IR remote"
-      ],
-      "cardStack": [
-        "Arduino",
-        "C++",
-        "Ultrasonic sensor"
       ],
       "links": {
         "live": null,
@@ -1990,6 +1888,7 @@
       "slug": "ras-recruitment",
       "name": "RAS Recruitment",
       "title": "RAS Recruitment website",
+      "tagline": "Recruitment agency site with jobs by sector",
       "summary": "Recruitment agency site where candidates browse jobs by sector and apply, and employers learn about the agency's services.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -2000,11 +1899,6 @@
         "Gravity Forms",
         "Tailwind CSS 4",
         "Vite"
-      ],
-      "cardStack": [
-        "WordPress",
-        "ACF Pro",
-        "Tailwind CSS 4"
       ],
       "links": {
         "live": "https://ras-recruitment.paddap.dev",
@@ -2054,6 +1948,7 @@
       "slug": "werken-bij-curamare",
       "name": "Werken bij Curamare",
       "title": "Werken bij Curamare careers site",
+      "tagline": "Careers site for a care organisation",
       "summary": "Careers site for a regional care organisation, with vacancies by workplace, employee stories and online applications.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -2063,11 +1958,6 @@
         "Toolset",
         "MySQL",
         "Contact Form 7"
-      ],
-      "cardStack": [
-        "WordPress",
-        "Toolset",
-        "PHP"
       ],
       "links": {
         "live": "https://werkenbijcuramare.nl",
@@ -2117,6 +2007,7 @@
       "slug": "clubgeist",
       "name": "Clubgeist",
       "title": "Clubgeist creative agency website",
+      "tagline": "Bilingual site for an advertising agency",
       "summary": "Bilingual website for a creative advertising agency in Rotterdam, showing its services, cases and news.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -2127,11 +2018,6 @@
         "WPML",
         "MySQL",
         "DigitalOcean (Ploi)"
-      ],
-      "cardStack": [
-        "WordPress",
-        "Toolset",
-        "WPML"
       ],
       "links": {
         "live": "https://clubgeist.nl",
@@ -2181,6 +2067,7 @@
       "slug": "aurea-imaging",
       "name": "Aurea Imaging",
       "title": "Aurea Imaging TreeScout product website",
+      "tagline": "Bilingual product site for an agtech company",
       "summary": "Bilingual product site for an agtech company, presenting its TreeScout platform to growers.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -2191,11 +2078,6 @@
         "WPML",
         "MySQL",
         "DigitalOcean (Ploi)"
-      ],
-      "cardStack": [
-        "WordPress",
-        "Toolset",
-        "WPML"
       ],
       "links": {
         "live": "https://aureaimaging.com",
@@ -2241,6 +2123,7 @@
       "slug": "goodrecruit",
       "name": "GoodRecruit",
       "title": "GoodRecruit recruitment agency website",
+      "tagline": "Recruitment site for finance, HR and sales",
       "summary": "Website for a recruitment agency in Finance, HR and Sales, with job listings, applications and job alerts.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -2252,11 +2135,6 @@
         "Vite 6",
         "Gravity Forms",
         "MySQL"
-      ],
-      "cardStack": [
-        "WordPress",
-        "Tailwind CSS",
-        "ACF Pro"
       ],
       "links": {
         "live": "https://goodrecruit.paddap.dev",
@@ -2306,6 +2184,7 @@
       "slug": "jit-staffing",
       "name": "JIT Staffing",
       "title": "JIT Staffing staffing agency website",
+      "tagline": "Staffing agency site with job listings",
       "summary": "Website for a staffing agency, where candidates browse jobs, save favourites and apply.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -2317,11 +2196,6 @@
         "Vite 6",
         "Gravity Forms",
         "MySQL"
-      ],
-      "cardStack": [
-        "WordPress",
-        "Tailwind CSS",
-        "ACF Pro"
       ],
       "links": {
         "live": "https://jitstaffing.paddap.dev",
@@ -2367,6 +2241,7 @@
       "slug": "directvacature",
       "name": "DirectVacature",
       "title": "DirectVacature job board",
+      "tagline": "Job board for job seekers and employers",
       "summary": "Job board that connects job seekers with employers, with vacancy search, favourites and employer profiles.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -2378,11 +2253,6 @@
         "Vite 6",
         "Gravity Forms",
         "MySQL"
-      ],
-      "cardStack": [
-        "WordPress",
-        "Tailwind CSS",
-        "ACF Pro"
       ],
       "links": {
         "live": "https://directvacature.paddap.dev",
@@ -2428,6 +2298,7 @@
       "slug": "work-in-society",
       "name": "Work in Society",
       "title": "Work in Society recruitment website",
+      "tagline": "Recruitment site for technical and IT roles",
       "summary": "Recruitment site for technical and IT roles, with vacancies, an open application and job alerts.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -2437,11 +2308,6 @@
         "Toolset",
         "MySQL",
         "Contact Form 7"
-      ],
-      "cardStack": [
-        "WordPress",
-        "Toolset",
-        "PHP"
       ],
       "links": {
         "live": "https://workinsociety.com",
@@ -2487,6 +2353,7 @@
       "slug": "dbi-professionals",
       "name": "DBI Professionals",
       "title": "DBI Professionals website",
+      "tagline": "Job board for finance and credit management",
       "summary": "Job board and company site for a finance and credit management staffing agency, built for candidates and hiring clients.",
       "role": "Full Stack Developer, Prostrive BV",
       "year": "2026",
@@ -2497,11 +2364,6 @@
         "Tailwind CSS v4",
         "Vite",
         "Gravity Forms"
-      ],
-      "cardStack": [
-        "WordPress",
-        "Tailwind CSS",
-        "ACF Pro"
       ],
       "links": {
         "live": null,
@@ -2556,6 +2418,7 @@
       "slug": "library-rfid-logbook",
       "name": "Library RFID Logbook",
       "title": "Library RFID logbook",
+      "tagline": "Library check-in with RFID cards",
       "summary": "Library visit logbook where students check in with an RFID card, with a visit log, student records and CSV export.",
       "role": "Freelance developer",
       "year": "2025",
@@ -2566,11 +2429,6 @@
         "MySQL",
         "Tailwind CSS",
         "shadcn/ui"
-      ],
-      "cardStack": [
-        "Next.js",
-        "Prisma",
-        "MySQL"
       ],
       "links": {
         "live": null,
@@ -2594,6 +2452,7 @@
       "slug": "loan-management-system",
       "name": "Loan Management System",
       "title": "RFID loan management system",
+      "tagline": "Loan requests and payments with RFID sign-in",
       "summary": "Loan system where borrowers sign in with an RFID card to request loans, make payments and track their balance.",
       "role": "Freelance developer",
       "year": "2025",
@@ -2601,11 +2460,6 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Node.js",
-        "Express",
-        "MySQL"
-      ],
-      "cardStack": [
         "Node.js",
         "Express",
         "MySQL"
@@ -2637,6 +2491,7 @@
       "slug": "appliance-installment-system",
       "name": "Appliance Installment System",
       "title": "RFID appliance installment system",
+      "tagline": "Installment sales for an appliance store",
       "summary": "System for an appliance store that sells on installment, tracking customers, stock, loans and monthly payments.",
       "role": "Freelance developer",
       "year": "2025",
@@ -2644,11 +2499,6 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Node.js",
-        "Express",
-        "MySQL"
-      ],
-      "cardStack": [
         "Node.js",
         "Express",
         "MySQL"
@@ -2680,6 +2530,7 @@
       "slug": "rfid-fare-payment-system",
       "name": "RFID Fare Payment System",
       "title": "RFID fare payment system",
+      "tagline": "Prepaid fare cards for transport operators",
       "summary": "Prepaid fare card system, built for two transport operators: passengers load credit onto an RFID card and pay their fare by destination.",
       "role": "Freelance developer",
       "year": "2025",
@@ -2691,11 +2542,6 @@
         "Express",
         "MySQL",
         "JWT"
-      ],
-      "cardStack": [
-        "Node.js",
-        "Express",
-        "MySQL"
       ],
       "links": {
         "live": null,
@@ -2728,6 +2574,7 @@
       "slug": "subscription-billing-system",
       "name": "Subscription Billing System",
       "title": "RFID subscription billing system",
+      "tagline": "Billing for a subscription service",
       "summary": "Billing system for a subscription service, with customer plans, monthly due dates and payment records.",
       "role": "Freelance developer",
       "year": "2025",
@@ -2735,11 +2582,6 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Node.js",
-        "Express",
-        "MySQL"
-      ],
-      "cardStack": [
         "Node.js",
         "Express",
         "MySQL"
@@ -2771,6 +2613,7 @@
       "slug": "medical-records-system",
       "name": "Medical Records System",
       "title": "RFID medical records system",
+      "tagline": "Clinic patient records opened by RFID card",
       "summary": "Clinic records system where each patient has an RFID card that opens their visit history.",
       "role": "Freelance developer",
       "year": "2025",
@@ -2778,11 +2621,6 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Node.js",
-        "Express",
-        "MySQL"
-      ],
-      "cardStack": [
         "Node.js",
         "Express",
         "MySQL"
@@ -2809,6 +2647,7 @@
       "slug": "motor-parts-inventory",
       "name": "Motor Parts Inventory",
       "title": "RFID motor parts inventory system",
+      "tagline": "RFID stock tracking for a motor parts shop",
       "summary": "Inventory system for a motor parts shop, where each part is identified by an RFID tag and stock moves with every supply or sale.",
       "role": "Freelance developer",
       "year": "2025",
@@ -2816,11 +2655,6 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Node.js",
-        "Express",
-        "MySQL"
-      ],
-      "cardStack": [
         "Node.js",
         "Express",
         "MySQL"
@@ -2847,6 +2681,7 @@
       "slug": "student-e-index",
       "name": "Student E-Index System",
       "title": "RFID student e-index system",
+      "tagline": "Student records opened by RFID card",
       "summary": "Student record system where tapping an RFID card pulls up a student's subjects, grades and attendance.",
       "role": "Freelance developer",
       "year": "2025",
@@ -2855,11 +2690,6 @@
         "CSS",
         "JavaScript",
         "Bootstrap",
-        "Node.js",
-        "Express",
-        "MariaDB"
-      ],
-      "cardStack": [
         "Node.js",
         "Express",
         "MariaDB"
@@ -2891,6 +2721,7 @@
       "slug": "library-visit-tracker",
       "name": "Library Visit Tracker",
       "title": "RFID library visit tracking system",
+      "tagline": "Library visit tracking with RFID cards",
       "summary": "A second library check-in system built for a different library, with duplicate-scan protection and bulk student import.",
       "role": "Freelance developer",
       "year": "2025",
@@ -2898,11 +2729,6 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Node.js",
-        "Express",
-        "MySQL"
-      ],
-      "cardStack": [
         "Node.js",
         "Express",
         "MySQL"
@@ -2934,6 +2760,7 @@
       "slug": "appliance-repair-tracker",
       "name": "Appliance Repair Tracker",
       "title": "RFID appliance repair tracking system",
+      "tagline": "RFID repair tracking for a repair shop",
       "summary": "Repair shop system where each appliance carries an RFID tag, so staff can scan it to see and update the repair job.",
       "role": "Freelance developer",
       "year": "2025",
@@ -2941,11 +2768,6 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Node.js",
-        "Express",
-        "MySQL"
-      ],
-      "cardStack": [
         "Node.js",
         "Express",
         "MySQL"
@@ -2972,6 +2794,7 @@
       "slug": "gym-attendance-system",
       "name": "Gym Attendance System",
       "title": "RFID gym membership and attendance system",
+      "tagline": "Gym check-in and membership tracking",
       "summary": "Gym system where members check in with an RFID tag, with membership expiry tracking and attendance records.",
       "role": "Freelance developer",
       "year": "2025",
@@ -2980,11 +2803,6 @@
         "CSS",
         "JavaScript",
         "Bootstrap",
-        "Node.js",
-        "Express",
-        "MariaDB"
-      ],
-      "cardStack": [
         "Node.js",
         "Express",
         "MariaDB"

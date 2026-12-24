@@ -28,8 +28,8 @@ All content lives in one file: [`src/data/profile.json`](src/data/profile.json).
 
 Each entry in `work` becomes a card, a row in `/projects` and a case study page. The fields are:
 
-- `slug`, `name`, `title`, `summary`, `role`, `year`, `org`
-- `stack`: the full stack on the case study. `cardStack`: the 2–3 items shown on cards.
+- `slug`, `name`, `title`, `tagline` (a few words, shown on cards), `summary`, `role`, `year`, `org`
+- `stack`: the full stack on the case study. The projects list shows the logos of its first items.
 - `links`: `live`, `source`, and optionally `admin` and a `document` (label and href, for example a PDF)
 - `stats`: `{ value, label }` numbers. `points`: `{ label, text }` highlights.
 - `images`: `{ src, alt, caption? }`. The first image is the thumbnail.

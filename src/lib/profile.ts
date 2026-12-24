@@ -6,11 +6,12 @@ export type Work = {
   slug: string;
   name: string;
   title: string;
+  /** A few words on what it is, for the cards. */
+  tagline: string;
   summary: string;
   role: string | null;
   year: string | null;
   stack: string[];
-  cardStack: string[];
   links: {
     live: string | null;
     admin?: string | null;

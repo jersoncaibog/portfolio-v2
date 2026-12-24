@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import type { Work } from "@/lib/profile";
 import { Reveal } from "./reveal";
+import { TechRow } from "./tech-icon";
 import { cx, ImagePlaceholder } from "./ui";
 
 type Sort = "relevance" | "date";
@@ -72,8 +73,9 @@ function ProjectListView({ items, sort }: { items: Work[]; sort: Sort }) {
                   </div>
                   <div className="min-w-0">
                     <h2 className="text-[15px] leading-snug font-medium tracking-tight">{item.name}</h2>
-                    <p className="mt-1 hidden text-sm leading-relaxed text-muted sm:line-clamp-2">{item.summary}</p>
-                    <p className="mt-1 text-[13px] text-subtle">{[item.org, item.year].filter(Boolean).join(", ")}</p>
+                    <p className="mt-0.5 text-sm text-muted">{item.tagline}</p>
+                    <p className="mt-0.5 text-[13px] text-subtle">{[item.org, item.year].filter(Boolean).join(", ")}</p>
+                    <TechRow stack={item.stack} className="mt-2.5 flex flex-wrap items-center gap-2.5 text-subtle" />
                   </div>
                 </Link>
               </Reveal>
