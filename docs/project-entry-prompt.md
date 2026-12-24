@@ -4,6 +4,8 @@ Open Claude Code in the root of the project you want to add, and paste
 everything below the line. Claude reads the codebase and saves one JSON
 object to `~/portfolio-entries/<slug>.json`. Ask the portfolio session to add
 the files from that folder to the `work` array in `src/data/profile.json`.
+The `skills` field is evidence for choosing the homepage's Skills section, so
+it is not shown on the project page.
 Copying JSON out of the terminal can cut off lines, so use the files.
 
 ---
@@ -34,6 +36,14 @@ Then write one JSON object in exactly this shape:
   "links": { "live": "https://… or null", "source": "https://… or null" },
   "stats": [{ "value": "8", "label": "production deployments" }],
   "points": [{ "label": "Architecture", "text": "One or two sentences." }],
+  "skills": [
+    {
+      "name": "Database design",
+      "evidence": "One sentence: what was built that shows it.",
+      "files": ["path/to/file"],
+      "depth": "core"
+    }
+  ],
   "images": []
 }
 ```
@@ -68,6 +78,22 @@ Rules for each field:
   about 160 characters, about what was built and why it matters. Pick what
   an engineer reviewing my work would find interesting. Don't repeat the
   summary. Don't start with "I".
+- **skills**: 3 to 8 engineering skills this project proves, strongest first.
+  These are abilities, not tools: "Database design", not "PostgreSQL". Think
+  of system architecture, data modeling, API design, authentication and
+  permissions, security, performance, testing, deployment and CI,
+  integrations, real-time features, AI features, accessibility and SEO, but
+  use whatever the code really shows.
+  - `name`: 1–3 words, a common industry term.
+  - `evidence`: one concrete sentence, at most about 160 characters.
+  - `files`: 1 to 3 paths in this repo that prove it.
+  - `depth`: `core` if it was a large or difficult part of the project,
+    `used` if it is there but routine.
+  - Leave out anything you can't point to in the code, and anything that
+    comes only from a framework's or template's defaults. Fewer, well-proven
+    skills are better than a long list.
+  - Check `git log` authorship. If other people wrote the code behind a
+    skill, leave it out and tell me at the end.
 - **images**: leave it as an empty array. Instead, at the end, list the 3–5
   pages or screens most worth screenshotting, with their routes.
 
@@ -89,3 +115,5 @@ Then show me the JSON object. After it, give me:
 2. Any fields you left `null` and what you need from me to fill them. Always
    ask for `role`, and ask for the live URL whenever `links.live` is `null`.
 3. The screens to screenshot.
+4. Any skills you left out because someone else wrote that code, or because
+   the evidence was weak.
