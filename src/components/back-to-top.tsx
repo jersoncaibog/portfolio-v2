@@ -26,7 +26,7 @@ export function BackToTop() {
         onClick={() => window.scrollTo({ top: 0 })}
         className={cx(
           "flex size-10 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-muted shadow-lg shadow-black/8 transition-all duration-300 ease-out hover:border-line-strong hover:text-fg motion-reduce:transition-none dark:shadow-black/50",
-          shown ? "pointer-events-auto" : "invisible opacity-0 motion-safe:translate-y-2",
+          shown ? "pointer-events-auto" : "invisible opacity-0 motion-safe:blur-sm motion-safe:translate-y-2",
         )}
       >
         <ArrowUpIcon size={16} />

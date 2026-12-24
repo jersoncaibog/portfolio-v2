@@ -72,7 +72,7 @@ export function ConnectMenu({ email, github, linkedin, resume }: Props) {
         inert={!open}
         className={cx(
           "absolute top-full left-0 z-30 mt-2 w-72 origin-top-left rounded-2xl border border-line bg-surface p-1.5 shadow-lg shadow-black/5 transition duration-200 ease-out dark:shadow-black/40",
-          !open && "pointer-events-none opacity-0 motion-safe:-translate-y-1 motion-safe:scale-[0.98]",
+          !open && "pointer-events-none opacity-0 motion-safe:blur-sm motion-safe:-translate-y-1 motion-safe:scale-[0.98]",
         )}
       >
         {options.map(({ label, href, detail, Icon }, i) => (

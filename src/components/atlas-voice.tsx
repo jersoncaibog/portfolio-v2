@@ -254,7 +254,7 @@ export function AtlasVoice({ email }: { email: string }) {
         }}
         className={cx(
           "absolute right-0 bottom-0 flex w-72 origin-bottom-right flex-col items-center rounded-3xl border border-line bg-surface px-5 pt-5 pb-4 text-center shadow-xl shadow-black/10 transition dark:shadow-black/40 duration-300 ease-out",
-          !visible && "pointer-events-none opacity-0 motion-safe:scale-50",
+          !visible && "pointer-events-none opacity-0 motion-safe:scale-50 motion-safe:blur-md",
         )}
       >
         <button
@@ -316,7 +316,7 @@ export function AtlasVoice({ email }: { email: string }) {
         <div
           className={cx(
             "rounded-xl bg-surface border border-line px-3 py-1.5 text-sm font-medium text-fg shadow-lg whitespace-nowrap transition-all duration-300 ease-out",
-            tooltip && !visible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4 pointer-events-none",
+            tooltip && !visible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4 pointer-events-none motion-safe:blur-sm",
           )}
         >
           Talk to Atlas
@@ -330,7 +330,7 @@ export function AtlasVoice({ email }: { email: string }) {
           aria-label="Talk to ATLAS about Jerson"
           className={cx(
             "flex size-13 cursor-pointer items-center justify-center rounded-2xl border border-line bg-surface shadow-lg shadow-black/15 transition duration-200 ease-out motion-safe:hover:-translate-y-0.5 dark:shadow-black/50",
-            visible && "pointer-events-none opacity-0",
+            visible && "pointer-events-none opacity-0 motion-safe:blur-sm",
           )}
         >
           {/* The mark is drawn for dark backgrounds, so on the white button its colours are flipped. */}
