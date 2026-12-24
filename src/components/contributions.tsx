@@ -1,67 +1,43 @@
-import type { ContributionCalendar, ContributionLevel } from "@/lib/github";
-import { cx } from "./ui";
+"use client";
 
-// Empty days use the chip surface; active days step up through the accent.
-const LEVEL_CLASS: Record<ContributionLevel, string> = {
-  0: "bg-surface-2",
-  1: "bg-accent/25",
-  2: "bg-accent/50",
-  3: "bg-accent/75",
-  4: "bg-accent",
-};
+import { useState } from "react";
+import { cx } from "@/components/ui";
+import type { ContributionDay, Contributions } from "@/lib/github";
 
-// Phones only show the most recent weeks so the cells stay readable.
-const MOBILE_WEEKS = 22;
+const PHONE_WEEKS = 27; // about half a year, so the squares stay readable on a phone
+const LEVELS = ["bg-fg/6", "bg-fg/35", "bg-fg/55", "bg-fg/78", "bg-fg"];
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const format = (date: string, options: Intl.DateTimeFormatOptions) =>
+  new Date(date).toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
+const plural = (count: number) => `${count.toLocaleString("en-US")} ${count === 1 ? "contribution" : "contributions"}`;
 
-function formatDay(date: string, count: number) {
-  const label = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-  return `${count === 0 ? "No" : count} contribution${count === 1 ? "" : "s"} on ${label}`;
-}
-
-export function ContributionGraph({ calendar }: { calendar: ContributionCalendar }) {
-  const { weeks } = calendar;
+// One square per day. Hovering or tapping a square shows that day in the line below.
+export function ContributionGraph({ total, weeks }: Contributions) {
+  const [day, setDay] = useState<ContributionDay | null>(null);
+  const summary = `${plural(total)} in the last year`;
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="grid grid-flow-col auto-cols-fr gap-0.5 sm:gap-[3px]">
+    <div>
+      <div role="img" aria-label={`GitHub activity: ${summary}`} className="flex" onPointerLeave={() => setDay(null)}>
         {weeks.map((week, i) => {
-          const month = Number(week[0].date.slice(5, 7)) - 1;
-          const prevMonth = i > 0 ? Number(weeks[i - 1][0].date.slice(5, 7)) - 1 : -1;
-          // Label the first full week of each month; skip a partial first column.
-          const showMonth = i > 0 && month !== prevMonth && i < weeks.length - 2;
-          const mobileHidden = i < weeks.length - MOBILE_WEEKS;
-
+          const first = week.find((d) => d.date.endsWith("-01"));
           return (
-            <div key={week[0].date} className={cx("flex min-w-0 flex-col gap-0.5 sm:gap-[3px]", mobileHidden && "hidden sm:flex")}>
-              <span className="h-3.5 overflow-visible text-[10px] leading-none whitespace-nowrap text-subtle">
-                {showMonth ? MONTHS[month] : ""}
-              </span>
-              {Array.from({ length: 7 }, (_, weekday) => {
-                const day = week.find((d) => new Date(`${d.date}T00:00:00Z`).getUTCDay() === weekday);
-                return day ? (
-                  <span
-                    key={weekday}
-                    title={formatDay(day.date, day.count)}
-                    className={cx("aspect-square rounded-[2px]", LEVEL_CLASS[day.level])}
-                  />
-                ) : (
-                  <span key={weekday} className="aspect-square" />
-                );
-              })}
+            <div key={week[0].date} className={cx("relative min-w-0 flex-1 pt-5", i < weeks.length - PHONE_WEEKS && "max-sm:hidden")}>
+              {first && i < weeks.length - 2 && (
+                <span className="absolute top-0 left-px text-[11px] leading-none text-subtle">{format(first.date, { month: "short" })}</span>
+              )}
+              {week.map((d) => (
+                // The padding is part of the hover area, so the line doesn't flicker between squares.
+                <div key={d.date} className="group p-px" onPointerEnter={() => setDay(d)} onPointerDown={() => setDay(d)}>
+                  <div className={cx("aspect-square rounded-[2px] outline-fg/50 group-hover:outline", LEVELS[d.level])} />
+                </div>
+              ))}
             </div>
           );
         })}
       </div>
-
-      <p className="text-[10px] text-subtle sm:text-[11px]">
-        <span className="text-fg-3">{calendar.total.toLocaleString("en-US")}</span> contributions in the last year
+      <p className="mt-4 text-[13px] text-subtle tabular-nums">
+        {day ? `${day.count ? plural(day.count) : "No contributions"} on ${format(day.date, { month: "long", day: "numeric", year: "numeric" })}` : summary}
       </p>
     </div>
   );

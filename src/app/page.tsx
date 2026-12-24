@@ -2,17 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ConnectMenu } from "@/components/connect-menu";
-import { ArrowRightIcon } from "@/components/icons";
+import { ContributionGraph } from "@/components/contributions";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { PageShell } from "@/components/page-shell";
 import { Reveal } from "@/components/reveal";
 import { SkillTag } from "@/components/skill-tag";
 import { TechIcon, techColor } from "@/components/tech-icon";
 import { TrackedLink } from "@/components/tracked-link";
 import { cx, Heading, ImagePlaceholder, order, PAD, PANEL } from "@/components/ui";
+import { getContributions } from "@/lib/github";
 import { featuredWork, formatRange, profile, timeline, work } from "@/lib/profile";
 
-export default function Home() {
+export default async function Home() {
   const { contact, links } = profile;
+  const contributions = await getContributions(links.github);
 
   return (
     <PageShell>
@@ -144,6 +147,32 @@ export default function Home() {
               })}
             </ul>
           </section>
+
+          {contributions && (
+            <Reveal>
+              <section id="github" className={`${PAD} scroll-mt-4`}>
+                <div className="flex items-center justify-between gap-4">
+                  <Heading>GitHub activity</Heading>
+                  <TrackedLink
+                    event="contact_clicked"
+                    details={{ method: "GitHub", place: "activity" }}
+                    href={links.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-fg"
+                  >
+                    View profile
+                    <span className="flex size-8 items-center justify-center rounded-full border border-line transition-colors group-hover:border-line-strong">
+                      <ArrowUpRightIcon size={14} />
+                    </span>
+                  </TrackedLink>
+                </div>
+                <div className="mt-6">
+                  <ContributionGraph {...contributions} />
+                </div>
+              </section>
+            </Reveal>
+          )}
 
           <footer id="contact" className="flex scroll-mt-4 justify-center gap-8 px-5 py-7 text-sm text-muted">
             <TrackedLink event="contact_clicked" details={{ method: "Email", place: "footer" }} href={`mailto:${contact.email}`} className="transition-colors hover:text-fg">

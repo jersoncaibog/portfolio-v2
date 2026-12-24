@@ -9,7 +9,7 @@ const LIVE_HOSTS = ["jersoncaibog.vercel.app"];
 
 export type Events = {
   connect_opened: undefined;
-  contact_clicked: { method: string; place: "connect" | "footer" };
+  contact_clicked: { method: string; place: "connect" | "footer" | "activity" };
   project_link_clicked: { project: string; link: string };
   atlas_opened: undefined;
 };
